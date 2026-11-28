@@ -38,13 +38,21 @@ function Catalog() {
     <main className={styles.root}>
       <h1 className={styles.heading}>UI部品の確認</h1>
       <section className={styles.section} aria-label="基本部品">
-        {(["primary", "primary-container", "secondary", "outline", "ghost", "danger"] as const).map(
-          (variant) => (
-            <Button key={variant} variant={variant}>
-              {variant}
-            </Button>
-          ),
-        )}
+        {(
+          [
+            "primary",
+            "primary-container",
+            "secondary",
+            "outline",
+            "outline-variant",
+            "ghost",
+            "danger",
+          ] as const
+        ).map((variant) => (
+          <Button key={variant} variant={variant}>
+            {variant}
+          </Button>
+        ))}
         <Button asChild loading>
           <a href="#blocked">保存中のリンク</a>
         </Button>

@@ -59,15 +59,19 @@
     gap: var(--cl-space-tight);
     aspect-ratio: 1;
     min-height: var(--cl-size-target-min);
-    border: var(--cl-border-width) dashed var(--cl-color-border-input);
+    border: var(--cl-border-width) solid var(--cl-color-border-decorative);
     border-radius: var(--cl-radius-control);
     background: var(--cl-color-tertiary-container);
     color: var(--cl-color-on-tertiary-container);
     font-size: var(--cl-font-size-helper);
     font-weight: var(--cl-font-weight-medium);
   }
-  .add:hover {
-    border-color: var(--cl-color-tertiary);
+  .add:hover:not(:disabled) {
+    background: color-mix(
+      in srgb,
+      var(--cl-color-on-tertiary-container) 8%,
+      var(--cl-color-tertiary-container)
+    );
   }
   .file {
     position: absolute;
