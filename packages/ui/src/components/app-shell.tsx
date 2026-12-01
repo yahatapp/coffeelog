@@ -15,6 +15,7 @@ export type NavigationLinkProps = {
   className: string;
   children: ReactNode;
   "aria-current"?: "page";
+  viewTransition?: boolean;
 };
 export type BottomNavigationProps = {
   items: readonly NavigationItem[];
@@ -29,6 +30,7 @@ export function BottomNavigation({ items, renderLink }: BottomNavigationProps) {
             {renderLink(item, {
               className: styles.navigationLink,
               "aria-current": item.active ? "page" : undefined,
+              viewTransition: true,
               children: (
                 <>
                   <span className={styles.navigationIcon} aria-hidden="true">

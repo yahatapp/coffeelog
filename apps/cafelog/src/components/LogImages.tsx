@@ -36,10 +36,17 @@ export const LogImages = ({
     return () => urls.forEach((image) => URL.revokeObjectURL(image.url));
   }, [data, onCountChange]);
 
-  if (query.isPending) return <Loading label="写真を読み込み中..." />;
+  if (query.isPending)
+    return (
+      <div className={styles.statusRegion} data-compact={collapsible || undefined}>
+        <Loading label="写真を読み込み中..." />
+      </div>
+    );
   if (query.isError)
     return (
-      <ErrorState message="写真を取得できませんでした。" onRetry={() => void query.refetch()} />
+      <div className={styles.statusRegion} data-compact={collapsible || undefined}>
+        <ErrorState message="写真を取得できませんでした。" onRetry={() => void query.refetch()} />
+      </div>
     );
   if (!images.length) return null;
 

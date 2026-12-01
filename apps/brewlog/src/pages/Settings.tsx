@@ -66,7 +66,7 @@ const Settings = () => {
             >
               <span className={styles.foreground}>ドリッパー管理</span>
               <div className={styles.row}>
-                <span className={[styles.helper, styles.muted].join(" ")}>
+                <span className={[styles.helper, styles.muted, styles.tabular].join(" ")}>
                   {isLoading ? "-" : drippers.length}個
                 </span>
                 <Icon name="chevron_right" size="xs" className={styles.muted} />
@@ -79,7 +79,7 @@ const Settings = () => {
             >
               <span className={styles.foreground}>グラインダー管理</span>
               <div className={styles.row}>
-                <span className={[styles.helper, styles.muted].join(" ")}>
+                <span className={[styles.helper, styles.muted, styles.tabular].join(" ")}>
                   {isLoading ? "-" : grinders.length}個
                 </span>
                 <Icon name="chevron_right" size="xs" className={styles.muted} />
@@ -91,6 +91,7 @@ const Settings = () => {
 
       <Link
         to="/stores"
+        viewTransition
         className={[
           styles.surface,
           styles.border,

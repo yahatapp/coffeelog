@@ -27,7 +27,7 @@ const Home = () => {
     <div className={styles.stack}>
       <PageHeading variant="hero">こんにちは、{profile?.displayName || "ゲスト"}さん</PageHeading>
       <Button asChild fullWidth>
-        <Link to="/logs/new">
+        <Link to="/logs/new" viewTransition>
           <Icon name="add" size="sm" />
           抽出を記録する
         </Link>
@@ -35,86 +35,94 @@ const Home = () => {
       <Card>
         <RecentRecordsHeader
           title="最近登録した記録"
-          action={recentLogs.length > 0 ? <Link to="/logs">すべて見る</Link> : undefined}
+          action={
+            recentLogs.length > 0 ? (
+              <Link to="/logs" viewTransition>
+                すべて見る
+              </Link>
+            ) : undefined
+          }
         />
         <CardContent>
-          {logsQuery.isPending ? (
-            <Loading />
-          ) : logsQuery.isError ? (
-            <div className={styles.center}>
-              <ErrorState
-                message={<>記録の取得に失敗しました。</>}
-                onRetry={() => void logsQuery.refetch()}
-              />
-            </div>
-          ) : recentLogs.length === 0 ? (
-            <div className={styles.center}>
-              <p className={[styles.body, styles.muted, styles.separated].join(" ")}>
-                まだ記録がありません。
-              </p>
-            </div>
-          ) : (
-            <RecentRecords>
-              {recentLogs.map((log) => {
-                const date = log.brewDate || log.createdAt;
-                const isIced = log.tempType === "ice";
-                return (
-                  <RecentRecord key={log.id}>
-                    <Link to={`/logs/${log.id}`} data-return-card={log.id}>
-                      <div className={styles.grow}>
-                        <p
-                          className={[
-                            styles.body,
-                            styles.strong,
-                            styles.foreground,
-                            styles.wrap,
-                          ].join(" ")}
-                        >
-                          {log.bean.name}
-                        </p>
-                        <p
-                          className={[
-                            styles.row,
-                            styles.wrapping,
-                            styles.helper,
-                            styles.muted,
-                          ].join(" ")}
-                        >
-                          <time dateTime={date}>
-                            {!log.brewDate && "登録日 "}
-                            {formatDisplayDate(date)}
-                          </time>
-                          <span className={isIced ? styles.icedText : styles.hotText}>
-                            {isIced ? "アイス" : "ホット"}
-                          </span>
-                          {log.method && <span>• {log.method}</span>}
-                        </p>
-                      </div>
-                      {log.rating != null && (
-                        <div
-                          className={[styles.row, styles.muted, styles.fixed].join(" ")}
-                          role="img"
-                          aria-label={`評価 ${log.rating}`}
-                        >
-                          <Icon name="star" size="sm" filled className={styles.ratingFilled} />
-                          <span
-                            className={[styles.helper, styles.strong, styles.tabular].join(" ")}
+          <div className={styles.recentRegion}>
+            {logsQuery.isPending ? (
+              <Loading className={styles.recentFallback} />
+            ) : logsQuery.isError ? (
+              <div className={[styles.center, styles.recentFallback].join(" ")}>
+                <ErrorState
+                  message={<>記録の取得に失敗しました。</>}
+                  onRetry={() => void logsQuery.refetch()}
+                />
+              </div>
+            ) : recentLogs.length === 0 ? (
+              <div className={[styles.center, styles.recentFallback].join(" ")}>
+                <p className={[styles.body, styles.muted, styles.separated].join(" ")}>
+                  まだ記録がありません。
+                </p>
+              </div>
+            ) : (
+              <RecentRecords>
+                {recentLogs.map((log) => {
+                  const date = log.brewDate || log.createdAt;
+                  const isIced = log.tempType === "ice";
+                  return (
+                    <RecentRecord key={log.id}>
+                      <Link to={`/logs/${log.id}`} data-return-card={log.id} viewTransition>
+                        <div className={styles.grow}>
+                          <p
+                            className={[
+                              styles.body,
+                              styles.strong,
+                              styles.foreground,
+                              styles.wrap,
+                            ].join(" ")}
                           >
-                            {log.rating}
-                          </span>
+                            {log.bean.name}
+                          </p>
+                          <p
+                            className={[
+                              styles.row,
+                              styles.wrapping,
+                              styles.helper,
+                              styles.muted,
+                            ].join(" ")}
+                          >
+                            <time dateTime={date} className={styles.tabular}>
+                              {!log.brewDate && "登録日 "}
+                              {formatDisplayDate(date)}
+                            </time>
+                            <span className={isIced ? styles.icedText : styles.hotText}>
+                              {isIced ? "アイス" : "ホット"}
+                            </span>
+                            {log.method && <span>• {log.method}</span>}
+                          </p>
                         </div>
-                      )}
-                    </Link>
-                  </RecentRecord>
-                );
-              })}
-            </RecentRecords>
-          )}
+                        {log.rating != null && (
+                          <div
+                            className={[styles.row, styles.muted, styles.fixed].join(" ")}
+                            role="img"
+                            aria-label={`評価 ${log.rating}`}
+                          >
+                            <Icon name="star" size="sm" filled className={styles.ratingFilled} />
+                            <span
+                              className={[styles.helper, styles.strong, styles.tabular].join(" ")}
+                            >
+                              {log.rating}
+                            </span>
+                          </div>
+                        )}
+                      </Link>
+                    </RecentRecord>
+                  );
+                })}
+              </RecentRecords>
+            )}
+          </div>
         </CardContent>
       </Card>
 
       <section className={styles.tiles}>
-        <Link to="/beans" className={styles.entryLink}>
+        <Link to="/beans" className={styles.entryLink} viewTransition>
           <Card>
             <div className={[styles.content, styles.stack, styles.center].join(" ")}>
               <CoffeeBeansIcon size="lg" className={styles.tileIcon} aria-hidden="true" />
@@ -122,7 +130,7 @@ const Home = () => {
             </div>
           </Card>
         </Link>
-        <Link to="/logs" className={styles.entryLink}>
+        <Link to="/logs" className={styles.entryLink} viewTransition>
           <Card>
             <div className={[styles.content, styles.stack, styles.center].join(" ")}>
               <Icon name="coffee" size="xl" className={styles.tileIcon} />

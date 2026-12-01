@@ -56,6 +56,7 @@
     height: var(--cl-size-nav-icon);
     align-items: center;
     justify-content: center;
+    border: var(--cl-border-width) solid transparent;
     border-radius: var(--cl-radius-action);
     transition:
       background-color var(--cl-motion-fast) var(--cl-easing-standard),
@@ -141,5 +142,13 @@
     margin-bottom: var(--cl-space-section-gap);
     overflow-wrap: anywhere;
     color: var(--cl-color-on-surface-variant);
+  }
+  @media (forced-colors: active) {
+    .navigation {
+      border-top-color: currentColor;
+    }
+    .navigationLink[aria-current="page"] .navigationIcon {
+      border-color: currentColor;
+    }
   }
 }

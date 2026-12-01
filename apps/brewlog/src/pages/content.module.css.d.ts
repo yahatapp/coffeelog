@@ -41,6 +41,8 @@ declare const styles: {
   readonly pill: string;
   readonly primaryBadge: string;
   readonly ratingFilled: string;
+  readonly recentFallback: string;
+  readonly recentRegion: string;
   readonly relative: string;
   readonly roomy: string;
   readonly rounded: string;

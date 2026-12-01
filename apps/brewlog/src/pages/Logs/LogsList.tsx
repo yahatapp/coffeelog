@@ -151,6 +151,7 @@ const LogsList = () => {
                 data-return-card={log.id}
                 to={`/logs/${log.id}`}
                 className={styles.entryLink}
+                viewTransition
                 key={log.id}
               >
                 <Card>
@@ -167,7 +168,7 @@ const LogsList = () => {
                       >
                         <span className={styles.row}>
                           <Icon name="schedule" size="xs" />
-                          <time dateTime={date}>
+                          <time dateTime={date} className={styles.tabular}>
                             {!log.brewDate && "登録日 "}
                             {formatDisplayDate(date)}
                           </time>

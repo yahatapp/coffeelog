@@ -135,4 +135,9 @@
       transparent
     );
   }
+  @media (forced-colors: active) {
+    .toast {
+      border-color: currentColor;
+    }
+  }
 }

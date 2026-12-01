@@ -39,7 +39,17 @@
   }
   .count {
     font-size: var(--cl-font-size-helper);
+    font-variant-numeric: tabular-nums;
     color: var(--cl-color-text-muted);
+  }
+  .statusRegion {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-block-size: var(--cl-size-state-min);
+  }
+  .statusRegion[data-compact] {
+    min-block-size: var(--cl-size-textarea-min);
   }
   .chevron {
     margin-inline-start: auto;

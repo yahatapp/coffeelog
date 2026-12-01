@@ -28,6 +28,14 @@ import {
   notify,
   Field,
   LogListControls,
+  FloatingActionButton,
+  StoreLink,
+  ConfirmDialog,
+  FormNotice,
+  ConsentNotice,
+  SessionState,
+  SettingsProfile,
+  SettingsAbout,
   type LogTemperatureFilter,
   type LogSortOrder,
 } from "@yahatapp/ui";
@@ -36,6 +44,7 @@ function Catalog() {
   const [filter, setFilter] = useState<LogTemperatureFilter>("all");
   const [sort, setSort] = useState<"date" | "rating">("date");
   const [order, setOrder] = useState<LogSortOrder>("desc");
+  const [confirmOpen, setConfirmOpen] = useState(false);
   return (
     <main className={styles.root}>
       <h1 className={styles.heading}>UI部品の確認</h1>
@@ -215,9 +224,63 @@ function Catalog() {
         <ErrorState onRetry={() => {}} />
         <EmptyState title="記録がありません" description="最初の記録を追加してください。" />
       </section>
-      <Button onClick={() => notify({ variant: "warning", message: "確認用の通知" })}>
-        通知する
-      </Button>
+      <section className={styles.section} aria-label="店舗リンク">
+        <StoreLink href="https://www.instagram.com/example/" />
+        <StoreLink href="https://maps.google.com/?q=tokyo" showExternalIndicator />
+        <StoreLink href="https://example.com/" appearance="icon" />
+      </section>
+      <section className={styles.section} aria-label="通知と確認">
+        <FormNotice message="入力内容を確認してください。" />
+        <Button onClick={() => notify({ variant: "warning", message: "確認用の通知" })}>
+          通知する
+        </Button>
+        <Button variant="danger" onClick={() => setConfirmOpen(true)}>
+          確認ダイアログを開く
+        </Button>
+        <ConfirmDialog
+          open={confirmOpen}
+          onOpenChange={setConfirmOpen}
+          title="記録を削除しますか？"
+          description="この操作は取り消せません。"
+          confirmLabel="削除する"
+          confirmVariant="danger"
+          onConfirm={() => {
+            setConfirmOpen(false);
+            notify({ variant: "success", message: "削除しました" });
+          }}
+        />
+      </section>
+      <section className={styles.section} aria-label="設定と同意">
+        <ConsentNotice
+          servicesLabel="Google Analytics"
+          onAccept={() => notify({ variant: "success", message: "計測を許可しました" })}
+          onDecline={() =>
+            notify({ variant: "warning", message: "計測を許可しない設定にしました" })
+          }
+        />
+        <SettingsProfile
+          profile={{ displayName: "コーヒー太郎" }}
+          fallbackIcon={<Icon name="coffee" size="lg" />}
+        />
+        <SettingsAbout
+          appName="Brewlog"
+          logoutIcon={<Icon name="logout" size="md" />}
+          onLogout={() => notify({ variant: "warning", message: "ログアウトしました" })}
+        />
+      </section>
+      <section className={styles.section} aria-label="セッション状態">
+        <SessionState
+          status="error"
+          message="セッションの有効期限が切れました。"
+          onRelogin={() => notify({ variant: "warning", message: "再ログインを実行しました" })}
+        />
+      </section>
+      <FloatingActionButton
+        icon={<Icon name="add" />}
+        aria-label="記録を追加"
+        offsetForNav={false}
+        onClick={() => notify({ variant: "success", message: "FABからの追加操作" })}
+      />
     </main>
   );
 }

@@ -13,6 +13,7 @@
 - 取得中はLoading、失敗時はErrorStateと再試行、データがない場合はEmptyStateを使う。
 - エラーを空データと同じ表示にしない。
 - 絞り込みで0件になった場合は、元のデータがない場合と文言を分ける。
+- 非同期読込中の領域は`min-block-size`やプレースホルダー（`aria-busy="true"`と穏やかな`opacity`パルス、`prefers-reduced-motion: reduce`時は静止）で高さを確保し、読込完了時のCLS（レイアウトシフト）を抑える。
 - 読み込みや取得失敗のテスト用応答は[画面検証](../../scripts/ui/baseline.mjs)に追加する。
 
 ## 通知と確認
@@ -30,6 +31,13 @@
 - 固定ナビの高さ、セーフエリア、本文末尾の余白を揃える。
 - 末尾の入力・保存・フォーカスがナビに隠れないことを実際に操作して確認する。
 - 現在のナビ項目はaria-currentと塗り潰しアイコン（`activeIcon`）・アクティブピルで示す。装飾だけで選択状態を伝えない。
+- [BottomNavigation](../../packages/ui/src/components/app-shell.tsx)・[FloatingActionButton](../../packages/ui/src/components/fab.tsx)および主要な画面遷移`<Link>`には`viewTransition`を付与し、[base.css](../../packages/ui/src/styles/base.css)のM3 Fade Through遷移（`prefers-reduced-motion: reduce`時は`animation: none`）でプログレッシブエンハンスメントとして適用する。
+
+## 数値表示・高コントラスト・狭幅耐性
+
+- 件数・日付・評価・金額・抽出数値などの比較・整列する数値には`font-variant-numeric: tabular-nums`を適用する。
+- 320px幅および文字サイズ200%拡大時に選択肢や見出しがはみ出さないよう、固定高さや`white-space: nowrap`を避け、`min-height`・`flex-wrap: wrap`・`text-wrap: balance`・`word-break: auto-phrase`・`overflow-wrap: anywhere`で折り返し耐性を確保する。
+- `@media (forced-colors: active)`環境下でもフォーカスリング・アクティブナビピル・FAB・塗りボタン・Tonal/Elevatedカード・ダイアログの境界が失われないよう、フォーカス色と境界線の補強を維持する。
 
 ## カード内の情報整理
 

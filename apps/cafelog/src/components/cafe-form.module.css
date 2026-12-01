@@ -67,6 +67,7 @@
     color: var(--cl-color-action-primary);
     font-weight: var(--cl-font-weight-medium);
     font-size: var(--cl-font-size-label);
+    font-variant-numeric: tabular-nums;
   }
   .stars {
     display: flex;

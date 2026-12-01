@@ -11,6 +11,7 @@
   .option {
     position: relative;
     display: flex;
+    min-width: 0;
     align-items: center;
     justify-content: center;
     min-height: var(--cl-size-target-min);
@@ -19,6 +20,10 @@
     color: var(--cl-color-text-muted);
     font-size: var(--cl-font-size-label);
     font-weight: var(--cl-font-weight-medium);
+    text-align: center;
+    text-wrap: balance;
+    word-break: auto-phrase;
+    overflow-wrap: anywhere;
     cursor: pointer;
     touch-action: manipulation;
     user-select: none;
@@ -64,5 +69,11 @@
     overflow: hidden;
     clip-path: inset(50%);
     white-space: nowrap;
+  }
+  @media (forced-colors: active) {
+    .option[data-selected] {
+      outline: var(--cl-border-width) solid currentColor;
+      outline-offset: calc(-1 * var(--cl-border-width));
+    }
   }
 }

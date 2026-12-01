@@ -11,6 +11,8 @@ declare const styles: {
   readonly panel: string;
   readonly rating: string;
   readonly recentBody: string;
+  readonly recentFallback: string;
+  readonly recentRegion: string;
   readonly recordLink: string;
   readonly recordTitle: string;
   readonly section: string;

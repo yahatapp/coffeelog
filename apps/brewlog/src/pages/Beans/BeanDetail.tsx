@@ -144,7 +144,7 @@ const BeanDetail = () => {
                 淹れる
               </Button>
               <Button asChild variant="outline-variant" fullWidth>
-                <Link to={`/beans/new?parentBeanId=${bean.parentBeanId ?? bean.id}`}>
+                <Link to={`/beans/new?parentBeanId=${bean.parentBeanId ?? bean.id}`} viewTransition>
                   <Icon name="add" size="xs" />
                   バージョン追加
                 </Link>
@@ -164,7 +164,7 @@ const BeanDetail = () => {
               label="購入店"
               value={
                 bean.storeId ? (
-                  <Link to={`/stores/${bean.storeId}`} className={styles.storeLink}>
+                  <Link to={`/stores/${bean.storeId}`} viewTransition className={styles.storeLink}>
                     <span>{bean.purchaseStore || "店舗の記録を見る"}</span>
                     <Icon name="chevron_right" size="xs" />
                   </Link>

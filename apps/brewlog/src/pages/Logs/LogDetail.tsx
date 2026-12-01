@@ -60,7 +60,9 @@ const LogDetail = () => {
           title="記録が見つかりませんでした。"
           action={
             <Button asChild>
-              <Link to="/logs">履歴に戻る</Link>
+              <Link to="/logs" viewTransition>
+                履歴に戻る
+              </Link>
             </Button>
           }
         />
@@ -78,7 +80,7 @@ const LogDetail = () => {
           <PageHeading variant="page">抽出記録詳細</PageHeading>
         </div>
         <Button asChild size="sm" variant="outline-variant">
-          <Link to={`/logs/${log.id}/edit`}>
+          <Link to={`/logs/${log.id}/edit`} viewTransition>
             <Icon name="edit" size="xs" />
             編集
           </Link>
@@ -108,6 +110,7 @@ const LogDetail = () => {
             </div>
             <Link
               to={`/beans/${log.bean.id}`}
+              viewTransition
               className={styles.beanLink}
               aria-label={`${log.bean.name}の詳細を見る`}
             >

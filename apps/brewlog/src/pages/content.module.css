@@ -175,6 +175,17 @@
   .tabular {
     font-variant-numeric: tabular-nums;
   }
+  .recentRegion {
+    display: flex;
+    flex-direction: column;
+    min-block-size: calc(var(--cl-size-target-min) * 4);
+  }
+  .recentFallback {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
   .textLink {
     text-decoration: underline;
     min-height: var(--cl-size-target-min);

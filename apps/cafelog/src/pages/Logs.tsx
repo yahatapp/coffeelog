@@ -126,7 +126,7 @@ const LogsPage = () => {
           description="カフェで飲んだ一杯やお店の雰囲気を記録しましょう。"
           action={
             <Button asChild>
-              <Link to="/logs/new">
+              <Link to="/logs/new" viewTransition>
                 <Icon name="add" size="sm" />
                 最初の記録を追加
               </Link>
@@ -142,6 +142,7 @@ const LogsPage = () => {
               key={log.id}
               data-return-card={log.id}
               to={`/logs/${log.id}`}
+              viewTransition
               className={styles.recordLink}
               aria-label={distinctLabels[index]}
             >

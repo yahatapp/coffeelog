@@ -39,6 +39,7 @@ declare const styles: {
   readonly step: string;
   readonly stepTitle: string;
   readonly strong: string;
+  readonly tabular: string;
   readonly text: string;
   readonly textAction: string;
 };

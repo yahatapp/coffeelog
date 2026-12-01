@@ -7,6 +7,7 @@
   .filters {
     display: flex;
     flex-wrap: wrap;
+    min-width: 0;
     gap: var(--cl-space-field-gap);
     padding: var(--cl-space-tight);
     border-radius: var(--cl-radius-control);
@@ -15,17 +16,22 @@
   .option {
     display: flex;
     flex: 1 0 auto;
+    flex-wrap: wrap;
+    min-inline-size: 0;
     max-inline-size: 100%;
     align-items: center;
     justify-content: center;
     gap: var(--cl-space-tight);
     min-height: var(--cl-size-target-min);
     border-radius: var(--cl-radius-control-inner);
-    padding-inline: var(--cl-space-field-gap);
+    padding: var(--cl-space-tight) var(--cl-space-field-gap);
     color: var(--cl-color-text-muted);
     font-size: var(--cl-font-size-helper);
-    white-space: nowrap;
     font-weight: var(--cl-font-weight-medium);
+    text-align: center;
+    text-wrap: balance;
+    word-break: auto-phrase;
+    overflow-wrap: anywhere;
     cursor: pointer;
     touch-action: manipulation;
     user-select: none;
@@ -90,6 +96,7 @@
   }
   .count {
     padding-inline: var(--cl-space-tight);
+    font-variant-numeric: tabular-nums;
   }
   .sort {
     display: flex;
@@ -121,5 +128,11 @@
     padding: var(--cl-space-tight);
     border-radius: var(--cl-radius-control);
     background: var(--cl-color-surface-tonal);
+  }
+  @media (forced-colors: active) {
+    .option[aria-pressed="true"] {
+      outline: var(--cl-border-width) solid currentColor;
+      outline-offset: calc(-1 * var(--cl-border-width));
+    }
   }
 }

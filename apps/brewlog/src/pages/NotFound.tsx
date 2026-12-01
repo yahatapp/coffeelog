@@ -15,7 +15,7 @@ const NotFound = () => {
         お探しのページは削除されたか、URLが間違っている可能性があります。
       </p>
       <Button asChild type="button">
-        <Link to="/">
+        <Link to="/" viewTransition>
           <Icon name="home" size="sm" />
           ホームへ戻る
         </Link>

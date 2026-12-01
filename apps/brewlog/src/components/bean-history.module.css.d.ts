@@ -7,11 +7,14 @@ declare const styles: {
   readonly fixed: string;
   readonly grow: string;
   readonly helper: string;
+  readonly historyBody: string;
+  readonly historyFallback: string;
   readonly muted: string;
   readonly rounded: string;
   readonly row: string;
   readonly spread: string;
   readonly strong: string;
+  readonly tabular: string;
   readonly tonal: string;
   readonly wrap: string;
   readonly wrapping: string;

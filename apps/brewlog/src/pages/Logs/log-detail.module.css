@@ -33,6 +33,9 @@
     font-size: var(--cl-font-size-helper);
     color: var(--cl-color-text-muted);
   }
+  .date {
+    font-variant-numeric: tabular-nums;
+  }
   .badges {
     display: flex;
     align-items: center;
@@ -43,6 +46,7 @@
   }
   .ratingMax {
     font-weight: var(--cl-font-weight-regular);
+    font-variant-numeric: tabular-nums;
   }
   .beanLink {
     display: flex;
@@ -150,6 +154,7 @@
   .detailRow > dd {
     text-align: end;
     font-weight: var(--cl-font-weight-medium);
+    font-variant-numeric: tabular-nums;
   }
   .secondary {
     display: block;

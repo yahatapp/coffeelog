@@ -174,4 +174,12 @@
   .fullWidth {
     width: 100%;
   }
+  @media (forced-colors: active) {
+    .primary,
+    .primaryContainer,
+    .secondary,
+    .danger {
+      border-color: currentColor;
+    }
+  }
 }

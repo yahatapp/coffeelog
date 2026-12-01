@@ -178,7 +178,9 @@ const LogDetailPage = () => {
           title="データが見つかりませんでした。"
           action={
             <Button asChild>
-              <Link to="/logs">一覧へ戻る</Link>
+              <Link to="/logs" viewTransition>
+                一覧へ戻る
+              </Link>
             </Button>
           }
         />
@@ -251,7 +253,11 @@ const LogDetailPage = () => {
                       <span>{log.prefecture}</span>
                     </p>
                   )}
-                  <Link className={styles.storeHistoryLink} to={`/stores/${log.storeId}`}>
+                  <Link
+                    className={styles.storeHistoryLink}
+                    to={`/stores/${log.storeId}`}
+                    viewTransition
+                  >
                     <span>お店の記録</span>
                     <Icon name="chevron_right" size="xs" />
                   </Link>

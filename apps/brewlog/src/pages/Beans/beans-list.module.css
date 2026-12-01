@@ -11,4 +11,7 @@
     font-size: var(--cl-font-size-helper);
     cursor: pointer;
   }
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
 }

@@ -164,6 +164,7 @@ const BeansList = () => {
                     <Link
                       data-return-card={latestBean.id}
                       to={`/beans/${latestBean.id}`}
+                      viewTransition
                       className={styles.entryLink}
                     >
                       <div className={[styles.row, styles.grow].join(" ")}>
@@ -234,7 +235,7 @@ const BeansList = () => {
                                 ? "スペシャルティ"
                                 : "レギュラー"}
                             </span>
-                            <span className={styles.row}>
+                            <span className={[styles.row, beanListStyles.tabular].join(" ")}>
                               <Icon name="coffee" size="xs" />
                               {logsQuery.isPending
                                 ? "抽出回数を取得中"
@@ -242,7 +243,7 @@ const BeansList = () => {
                                   ? "抽出回数未取得"
                                   : `${brewCount}杯`}
                             </span>
-                            <span>
+                            <span className={beanListStyles.tabular}>
                               {displayDate
                                 ? `${latestBean.purchaseDate ? "" : "焙煎 "}${displayDate}`
                                 : "日付未設定"}

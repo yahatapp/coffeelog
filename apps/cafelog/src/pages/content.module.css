@@ -45,6 +45,17 @@
     min-width: 0;
     overflow-wrap: anywhere;
   }
+  .recentRegion {
+    display: flex;
+    flex-direction: column;
+    min-block-size: var(--cl-size-state-min);
+  }
+  .recentFallback {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
   .recentBody {
     display: flex;
     flex-direction: column;
@@ -58,6 +69,7 @@
     flex-shrink: 0;
     gap: var(--cl-space-tight);
     font-size: var(--cl-font-size-helper);
+    font-variant-numeric: tabular-nums;
     color: var(--cl-color-text-muted);
   }
   .star {
@@ -70,6 +82,7 @@
     gap: var(--cl-space-tight);
     flex-wrap: wrap;
     font-size: var(--cl-font-size-helper);
+    font-variant-numeric: tabular-nums;
     color: var(--cl-color-text-muted);
   }
   .recordLink {

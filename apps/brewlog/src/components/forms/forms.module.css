@@ -73,6 +73,22 @@
     min-height: var(--cl-size-input);
     border-radius: var(--cl-radius-control);
     background: var(--cl-color-surface-tonal);
+    animation: placeholderPulse calc(var(--cl-motion-loading) * 1.5) var(--cl-easing-standard)
+      infinite;
+  }
+  @keyframes placeholderPulse {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: var(--cl-opacity-disabled);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .placeholder {
+      animation: none;
+    }
   }
   .error {
     color: var(--cl-color-error);
@@ -197,6 +213,10 @@
     color: var(--cl-color-action-primary);
     font-weight: var(--cl-font-weight-medium);
     font-size: var(--cl-font-size-label);
+    font-variant-numeric: tabular-nums;
+  }
+  .tabular {
+    font-variant-numeric: tabular-nums;
   }
   .pourMode {
     grid-column: 1 / -1;

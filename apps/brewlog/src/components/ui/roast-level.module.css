@@ -10,7 +10,7 @@
   .dot {
     width: var(--cl-size-dot);
     height: var(--cl-size-dot);
-    border: var(--cl-border-width) solid var(--cl-color-outline-variant);
+    border: var(--cl-border-width) solid var(--cl-color-outline);
     border-radius: var(--cl-radius-action);
     background: var(--cl-color-text-muted);
     flex-shrink: 0;

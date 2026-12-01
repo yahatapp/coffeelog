@@ -63,6 +63,29 @@ input::-webkit-inner-spin-button {
 input[type="number"] {
   -moz-appearance: textfield;
 }
+@keyframes cl-view-transition-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@keyframes cl-view-transition-in {
+  0%,
+  30% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+::view-transition-old(root) {
+  animation: cl-view-transition-out var(--cl-motion-exit) var(--cl-easing-standard) both;
+}
+::view-transition-new(root) {
+  animation: cl-view-transition-in var(--cl-motion-enter) var(--cl-easing-standard) both;
+}
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -73,6 +96,16 @@ input[type="number"] {
     animation-iteration-count: 1 !important;
     transition-delay: 0ms !important;
     transition-duration: 0.01ms !important;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
+}
+@media (forced-colors: active) {
+  :focus-visible {
+    outline: var(--cl-focus-width) solid Highlight;
+    outline-offset: var(--cl-focus-offset);
   }
 }
 #root main :where(button, input, select, textarea, a, [tabindex]) {

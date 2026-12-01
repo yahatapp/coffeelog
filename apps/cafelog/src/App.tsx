@@ -82,7 +82,7 @@ const Layout = () => {
               icon: <Icon name={item.icon} size="lg" />,
               activeIcon: <Icon name={item.icon} size="lg" filled />,
             }))}
-            renderLink={(item, props) => <Link to={item.href} {...props} />}
+            renderLink={(item, props) => <Link to={item.href} viewTransition {...props} />}
           />
         }
       >

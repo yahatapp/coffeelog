@@ -1,6 +1,8 @@
 :root {
   /* Typography: Font families */
-  --cl-font-plain: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic UI", "Meiryo", system-ui, sans-serif;
+  --cl-font-plain:
+    -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP",
+    "Yu Gothic UI", "Meiryo", system-ui, sans-serif;
   --cl-font-brand: var(--cl-font-plain);
   --cl-font-body: var(--cl-font-plain);
 
@@ -150,12 +152,36 @@
   --cl-color-state-focus: color-mix(in srgb, var(--cl-color-on-surface) 10%, transparent);
   --cl-color-state-pressed: color-mix(in srgb, var(--cl-color-on-surface) 10%, transparent);
   --cl-color-state-dragged: color-mix(in srgb, var(--cl-color-on-surface) 16%, transparent);
-  --cl-color-state-primary-hover: color-mix(in srgb, var(--cl-color-action-primary) 8%, transparent);
-  --cl-color-state-primary-pressed: color-mix(in srgb, var(--cl-color-action-primary) 10%, transparent);
-  --cl-color-primary-container-hover: color-mix(in srgb, var(--cl-color-on-primary-container) 8%, var(--cl-color-primary-container));
-  --cl-color-primary-container-pressed: color-mix(in srgb, var(--cl-color-on-primary-container) 10%, var(--cl-color-primary-container));
-  --cl-color-tertiary-container-hover: color-mix(in srgb, var(--cl-color-on-tertiary-container) 8%, var(--cl-color-tertiary-container));
-  --cl-color-tertiary-container-pressed: color-mix(in srgb, var(--cl-color-on-tertiary-container) 10%, var(--cl-color-tertiary-container));
+  --cl-color-state-primary-hover: color-mix(
+    in srgb,
+    var(--cl-color-action-primary) 8%,
+    transparent
+  );
+  --cl-color-state-primary-pressed: color-mix(
+    in srgb,
+    var(--cl-color-action-primary) 10%,
+    transparent
+  );
+  --cl-color-primary-container-hover: color-mix(
+    in srgb,
+    var(--cl-color-on-primary-container) 8%,
+    var(--cl-color-primary-container)
+  );
+  --cl-color-primary-container-pressed: color-mix(
+    in srgb,
+    var(--cl-color-on-primary-container) 10%,
+    var(--cl-color-primary-container)
+  );
+  --cl-color-tertiary-container-hover: color-mix(
+    in srgb,
+    var(--cl-color-on-tertiary-container) 8%,
+    var(--cl-color-tertiary-container)
+  );
+  --cl-color-tertiary-container-pressed: color-mix(
+    in srgb,
+    var(--cl-color-on-tertiary-container) 10%,
+    var(--cl-color-tertiary-container)
+  );
   --cl-color-disabled-container: color-mix(in srgb, var(--cl-color-on-surface) 12%, transparent);
   --cl-color-disabled-content: color-mix(in srgb, var(--cl-color-on-surface) 38%, transparent);
   --cl-color-temperature-hot: #9a3412;

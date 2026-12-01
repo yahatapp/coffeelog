@@ -235,14 +235,7 @@ const sizeClasses: Record<IconSize, string> = {
 
 export const ICON_NAMES = Object.keys(ICON_PATHS) as readonly IconName[];
 
-export function Icon({
-  name,
-  size = "lg",
-  filled = false,
-  label,
-  className,
-  ...props
-}: IconProps) {
+export function Icon({ name, size = "lg", filled = false, label, className, ...props }: IconProps) {
   const glyph: IconPaths = ICON_PATHS[name];
   const path = filled && glyph.filled ? glyph.filled : glyph.outlined;
   const hasLabel = Boolean(label);

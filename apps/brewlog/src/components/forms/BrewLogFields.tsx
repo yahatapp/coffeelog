@@ -132,7 +132,7 @@ export const BrewLogFields = ({
                   >
                     {(control) =>
                       isFetchingMasters ? (
-                        <div className={styles.placeholder} />
+                        <div className={styles.placeholder} aria-busy="true" />
                       ) : (
                         <Select
                           {...control}
@@ -207,7 +207,7 @@ export const BrewLogFields = ({
                   >
                     {(control) =>
                       isFetchingMasters ? (
-                        <div className={styles.placeholder} />
+                        <div className={styles.placeholder} aria-busy="true" />
                       ) : (
                         <Select
                           {...control}
@@ -249,7 +249,7 @@ export const BrewLogFields = ({
                 {(control) => (
                   <>
                     {isFetchingMasters ? (
-                      <div className={styles.placeholder} />
+                      <div className={styles.placeholder} aria-busy="true" />
                     ) : (
                       <form.Field name="grinderId">
                         {(field) => (
@@ -284,7 +284,10 @@ export const BrewLogFields = ({
                     label={
                       <>
                         挽き目 (クリック数:{" "}
-                        <span className={styles.strong}>{field.state.value}</span>)
+                        <span className={cn(styles.strong, styles.tabular)}>
+                          {field.state.value}
+                        </span>
+                        )
                       </>
                     }
                     valueDescription={getGrindLabel(field.state.value, selectedGrinder)}

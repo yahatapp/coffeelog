@@ -8,7 +8,9 @@ export default function NotFoundPage() {
       <PageHeading variant="page">ページが見つかりません</PageHeading>
       <p className={styles.muted}>お探しのページは存在しないようです。</p>
       <Button asChild>
-        <Link to="/">ホームに戻る</Link>
+        <Link to="/" viewTransition>
+          ホームに戻る
+        </Link>
       </Button>
     </div>
   );

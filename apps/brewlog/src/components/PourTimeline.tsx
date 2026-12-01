@@ -16,7 +16,7 @@ export function PourTimeline({ pours, drawdownTime, waterAmount }: PourTimelineP
             <div className={styles.heading}>
               <span className={styles.stepTitle}>
                 {pour.pourNumber}投目
-                {pour.pourNumber === 1 && pour.duration > 0 && <Tag tone="warning">蒸らし</Tag>}
+                {pour.pourNumber === 1 && pour.duration > 0 && <Tag tone="tertiary">蒸らし</Tag>}
               </span>
               <span className={styles.amount}>
                 {pour.waterAmount}

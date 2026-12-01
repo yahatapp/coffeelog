@@ -13,6 +13,7 @@
     min-inline-size: var(--cl-size-floating-action);
     block-size: var(--cl-size-floating-action);
     padding: 0;
+    border: var(--cl-border-width) solid transparent;
     border-radius: var(--cl-radius-card);
     color: var(--cl-color-on-primary-container);
     background: var(--cl-color-primary-container);
@@ -61,5 +62,10 @@
     color: var(--cl-color-disabled-content);
     background: var(--cl-color-disabled-container);
     box-shadow: var(--cl-elevation-0);
+  }
+  @media (forced-colors: active) {
+    .root {
+      border-color: currentColor;
+    }
   }
 }

@@ -1,5 +1,13 @@
 # デザインシステムの変更記録
 
+## 2026年12月1日　M3 Styles Phase 3（数値整列・画面遷移・高コントラスト・狭幅耐性仕上げ）
+
+- **`tabular-nums` による数値・日付・件数・評価の整列**: 共通 UI（[LogListControls](../../packages/ui/src/components/log-list-controls.module.css)・[StoreHistory](../../packages/ui/src/components/store-history.module.css)・[RecentRecords](../../packages/ui/src/components/recent-records.module.css)）および Brewlog・Cafelog の数値・日付・件数・金額・評価表示に `font-variant-numeric: tabular-nums` を適用し、一覧や詳細での桁ズレを防止した。
+- **M3 View Transitions と `viewTransition` 対応**: [base.css](../../packages/ui/src/styles/base.css) に `::view-transition-old(root)` / `::view-transition-new(root)` による Fade Through 遷移（`--cl-motion-exit` / `--cl-motion-enter` + `--cl-easing-standard`、`prefers-reduced-motion: reduce` では `animation: none`）を定義し、[BottomNavigation](../../packages/ui/src/components/app-shell.tsx)・[FloatingActionButton](../../packages/ui/src/components/fab.tsx) および両アプリの主要画面遷移 `<Link>` に React Router v7 の `viewTransition` を適用した。
+- **高コントラスト（`forced-colors: active`）対応**: [base.css](../../packages/ui/src/styles/base.css)・[app-shell.module.css](../../packages/ui/src/components/app-shell.module.css)・[fab.module.css](../../packages/ui/src/components/fab.module.css)・[button.module.css](../../packages/ui/src/components/button.module.css)・[card.module.css](../../packages/ui/src/components/card.module.css) 等で `@media (forced-colors: active)` 環境下におけるフォーカスリング・アクティブナビピル・FAB・ボタン・Tonal カード・ダイアログ・通知の境界視認性を補強した。
+- **320px / 200% 拡大耐性・CLS 抑制・状態色整理**: [Segment](../../packages/ui/src/components/segment.module.css) への `text-wrap: balance; word-break: auto-phrase;` 追加、[LogListControls](../../packages/ui/src/components/log-list-controls.module.css) の狭幅・200% 拡大時の折り返し耐性強化に加え、両アプリの 200% 拡大耐性・焙煎度ドット境界コントラスト改善・工程タグの意味色整理・非同期読込時の CLS 抑制を反映した。
+- **部品カタログの拡充**: [部品一覧](../../scripts/ui/catalog.tsx) に `FloatingActionButton`・`StoreLink`・`ConfirmDialog` 起動トリガー・`FormNotice`・`ConsentNotice`・`SessionState`・`SettingsProfile`・`SettingsAbout` を追加した。
+
 ## 2026年12月1日　M3 Styles Phase 2（共通 UI 部品・Material Symbols Rounded・モバイル導線刷新）
 
 - **アイコン層の統一（[icons.tsx](../../packages/ui/src/components/icons.tsx)）**: Material Symbols Rounded ベースの共通 `<Icon>`（43 種、`xs` 16px〜`xl` 44px、`filled` 対応）を新設し、共通 UI および Brewlog・Cafelog の `lucide-react` 参照・Unicode 代用記号（`›`, `☕`, `❄️`, `🧊` 等）を一掃した（Brewlog の `CoffeeBeansIcon` も `filled` マスク対応）。

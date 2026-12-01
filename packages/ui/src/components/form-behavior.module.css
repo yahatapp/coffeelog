@@ -94,4 +94,9 @@
     color: var(--cl-color-warning);
     background: var(--cl-color-warning-surface);
   }
+  @media (forced-colors: active) {
+    .dialog {
+      border-color: currentColor;
+    }
+  }
 }

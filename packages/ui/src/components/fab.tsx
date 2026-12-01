@@ -49,10 +49,11 @@ export function FloatingActionButton(props: FloatingActionButtonProps) {
       className: _className,
       children: _children,
       to,
+      viewTransition = true,
       ...linkProps
     } = props;
     return (
-      <Link to={to} className={classes} {...linkProps}>
+      <Link to={to} viewTransition={viewTransition} className={classes} {...linkProps}>
         {content}
       </Link>
     );

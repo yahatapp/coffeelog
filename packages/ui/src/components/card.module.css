@@ -61,4 +61,10 @@
       --_card-padding: var(--cl-space-section-gap);
     }
   }
+  @media (forced-colors: active) {
+    .filled,
+    .elevated {
+      border-color: currentColor;
+    }
+  }
 }

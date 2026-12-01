@@ -77,7 +77,8 @@
     font-size: var(--cl-font-size-heading);
     font-weight: var(--cl-font-weight-strong);
     color: var(--cl-color-action-primary);
-    word-break: keep-all;
+    word-break: auto-phrase;
+    overflow-wrap: anywhere;
   }
   .metadata {
     display: flex;
@@ -114,6 +115,7 @@
     color: var(--cl-color-action-primary);
     font-weight: var(--cl-font-weight-medium);
     font-size: var(--cl-font-size-helper);
+    font-variant-numeric: tabular-nums;
   }
   .stars {
     display: flex;
@@ -190,6 +192,7 @@
     margin: 0;
     font-size: var(--cl-font-size-label);
     font-weight: var(--cl-font-weight-medium);
+    font-variant-numeric: tabular-nums;
     overflow-wrap: anywhere;
   }
   .dangerActions {

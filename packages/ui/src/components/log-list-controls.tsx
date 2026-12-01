@@ -86,7 +86,9 @@ export const SortControls = <T extends string>({
             onClick={() => onSortChange(option.value)}
           >
             {option.label}
-            {active && <Icon name={sortOrder === "desc" ? "arrow_downward" : "arrow_upward"} size="xs" />}
+            {active && (
+              <Icon name={sortOrder === "desc" ? "arrow_downward" : "arrow_upward"} size="xs" />
+            )}
           </button>
         );
       })}

@@ -29,7 +29,7 @@ const SettingsPage = () => {
         </PageHeading>
       </header>
       <SettingsProfile profile={profile} fallbackIcon={<Icon name="settings" size="xl" />} />
-      <Link to="/stores" className={`${styles.recordLink} ${styles.menuLink}`}>
+      <Link to="/stores" viewTransition className={`${styles.recordLink} ${styles.menuLink}`}>
         <span className={styles.menuLinkLabel}>
           <Icon name="storefront" size="md" />
           お店・コーヒー記録
