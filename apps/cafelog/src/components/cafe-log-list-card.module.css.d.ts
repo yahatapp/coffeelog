@@ -1,13 +1,18 @@
 declare const styles: {
   readonly detail: string;
   readonly details: string;
+  readonly hot: string;
+  readonly iced: string;
   readonly main: string;
+  readonly meta: string;
+  readonly metaItem: string;
   readonly muted: string;
   readonly origin: string;
   readonly rating: string;
   readonly root: string;
   readonly star: string;
   readonly summary: string;
+  readonly temperature: string;
   readonly title: string;
   readonly value: string;
   readonly visit: string;

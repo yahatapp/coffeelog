@@ -1,4 +1,5 @@
 import styles from "./log-list-controls.module.css";
+import { Icon } from "./icons";
 import { cn } from "../lib/cn";
 export type LogTemperatureFilter = "all" | "hot" | "iced";
 export type LogSortOrder = "asc" | "desc";
@@ -85,7 +86,9 @@ export const SortControls = <T extends string>({
             onClick={() => onSortChange(option.value)}
           >
             {option.label}
-            {active && <span aria-hidden="true">{sortOrder === "desc" ? "↓" : "↑"}</span>}
+            {active && (
+              <Icon name={sortOrder === "desc" ? "arrow_downward" : "arrow_upward"} size="xs" />
+            )}
           </button>
         );
       })}

@@ -63,7 +63,7 @@
     color: var(--cl-color-text);
   }
   .muted {
-    font-weight: normal;
+    font-weight: var(--cl-font-weight-regular);
     color: var(--cl-color-text-muted);
   }
   .compact {

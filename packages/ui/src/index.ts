@@ -1,7 +1,22 @@
 export { Button, cn, type ButtonProps } from "./components/button";
-export { Card, CardContent, CardFooter, CardHeader, CardTitle } from "./components/card";
+export {
+  Card,
+  CardContent,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+  type CardProps,
+  type CardVariant,
+} from "./components/card";
 export { Checkbox } from "./components/checkbox";
 export { Chip, ChipButton, ChipLink, type ChipProps } from "./components/chip";
+export {
+  FloatingActionButton,
+  type FloatingActionButtonProps,
+  type FloatingActionButtonLinkProps,
+  type FloatingActionButtonButtonProps,
+} from "./components/fab";
+export { Icon, ICON_NAMES, type IconName, type IconSize, type IconProps } from "./components/icons";
 export { Input } from "./components/input";
 export { Label } from "./components/label";
 export {
@@ -16,6 +31,7 @@ export {
 export { PageLayout, type PageLayoutProps } from "./components/layout";
 export { Select } from "./components/select";
 export { Segment, type SegmentOption, type SegmentProps } from "./components/segment";
+export { Tag, type TagProps, type TagTone } from "./components/tag";
 export { Textarea } from "./components/textarea";
 export { NoticeProvider } from "./components/notices";
 export { notify, useNotice, noticeManager, type Notice, type NoticeVariant } from "./lib/notices";
@@ -29,9 +45,12 @@ export {
   EmptyState,
   ErrorState,
   Loading,
+  Spinner,
   type EmptyStateProps,
   type ErrorStateProps,
   type LoadingProps,
+  type SpinnerProps,
+  type SpinnerSize,
 } from "./components/status";
 
 export { Field, type FieldProps, type FieldControl } from "./components/field";
@@ -41,6 +60,7 @@ export {
   BottomNavigation,
   ConsentNotice,
   SessionState,
+  type AppShellProps,
   type NavigationItem,
   type NavigationLinkProps,
   type BottomNavigationProps,
@@ -53,12 +73,20 @@ export { STORE_LINK_TYPES, classifyStoreLink, type StoreLinkType } from "./lib/s
 export { RecentRecord, RecentRecords, RecentRecordsHeader } from "./components/recent-records";
 export { SettingsAbout, SettingsProfile } from "./components/settings-sections";
 export { formatDisplayDate } from "./lib/display-date";
-export { FormNotice, focusFirstInvalidField, useUnsavedChanges } from "./components/form-behavior";
+export {
+  ConfirmDialog,
+  FormNotice,
+  focusFirstInvalidField,
+  useUnsavedChanges,
+  type ConfirmDialogProps,
+} from "./components/form-behavior";
 export {
   AppNavigation,
   PageHeading,
   PageStatus,
   useAppBack,
   usePreviousAppPath,
+  type PageHeadingProps,
+  type PageHeadingVariant,
 } from "./components/app-navigation";
 export { useListSearchParams, useStoreListOptions } from "./lib/list-search-params";

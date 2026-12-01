@@ -9,18 +9,47 @@
     color: var(--cl-color-text-muted);
   }
   .spinner {
-    width: var(--cl-size-target-min);
-    height: var(--cl-size-target-min);
-    border: var(--cl-focus-width) solid var(--cl-color-border-decorative);
-    border-top-color: var(--cl-color-action-primary);
-    border-radius: var(--cl-radius-action);
-    animation: spin var(--cl-motion-loading) linear infinite;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    animation: spinnerRotate var(--cl-motion-loading) var(--cl-easing-linear) infinite;
+  }
+  .spinnerSm {
+    inline-size: var(--cl-size-icon-sm);
+    block-size: var(--cl-size-icon-sm);
+    color: currentColor;
+  }
+  .spinnerMd {
+    inline-size: var(--cl-size-spinner);
+    block-size: var(--cl-size-spinner);
+    color: var(--cl-color-action-primary);
+  }
+  .spinnerSvg {
+    inline-size: 100%;
+    block-size: 100%;
+  }
+  .spinnerTrack {
+    stroke: color-mix(in srgb, currentColor var(--cl-state-pressed-percent), transparent);
+    stroke-width: 4;
+  }
+  .spinnerArc {
+    stroke: currentColor;
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-dasharray: 80, 120;
+    stroke-dashoffset: 0;
+    animation: spinnerDash calc(var(--cl-motion-loading) * 1.4) var(--cl-easing-standard) infinite;
+  }
+  .spinnerSm .spinnerTrack,
+  .spinnerSm .spinnerArc {
+    stroke-width: 5;
   }
   .text {
     font-size: var(--cl-font-size-label);
   }
   .title {
-    font-size: var(--cl-font-size-label);
+    font-size: var(--cl-font-size-title-medium);
     font-weight: var(--cl-font-weight-medium);
   }
   .error {
@@ -44,20 +73,39 @@
   }
   .description {
     margin-top: var(--cl-space-field-gap);
-    font-size: var(--cl-font-size-label);
+    font-size: var(--cl-font-size-body-medium);
     color: var(--cl-color-text-muted);
   }
   .action {
     margin-top: var(--cl-space-section-gap);
   }
-  @keyframes spin {
+  @keyframes spinnerRotate {
     to {
       transform: rotate(360deg);
     }
   }
+  @keyframes spinnerDash {
+    0% {
+      stroke-dasharray: 6, 120;
+      stroke-dashoffset: 0;
+    }
+    50% {
+      stroke-dasharray: 88, 120;
+      stroke-dashoffset: -28;
+    }
+    100% {
+      stroke-dasharray: 6, 120;
+      stroke-dashoffset: -118;
+    }
+  }
   @media (prefers-reduced-motion: reduce) {
-    .spinner {
+    .spinner,
+    .spinnerArc {
       animation: none;
+    }
+    .spinnerArc {
+      stroke-dasharray: 84, 120;
+      stroke-dashoffset: 0;
     }
   }
 }

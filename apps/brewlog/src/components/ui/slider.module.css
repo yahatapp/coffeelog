@@ -21,6 +21,7 @@
     background: var(--cl-color-surface-tonal);
     font-size: var(--cl-font-size-label);
     font-weight: var(--cl-font-weight-medium);
+    font-variant-numeric: tabular-nums;
   }
   .control {
     position: relative;
@@ -66,8 +67,8 @@
     position: absolute;
     pointer-events: none;
     top: 50%;
-    width: var(--cl-space-tight);
-    height: var(--cl-space-tight);
+    width: var(--cl-size-dot-sm);
+    height: var(--cl-size-dot-sm);
     transform: translate(-50%, -50%);
     border-radius: var(--cl-radius-action);
   }
@@ -80,7 +81,7 @@
   .labels {
     position: relative;
     margin-inline: var(--cl-space-slider-inline);
-    height: var(--cl-size-slider-labels);
+    min-height: var(--cl-size-slider-labels);
   }
   .markLabel {
     position: absolute;

@@ -34,10 +34,12 @@ declare const styles: {
   readonly starEmpty: string;
   readonly starFilled: string;
   readonly starHalf: string;
+  readonly starHalfFill: string;
   readonly stars: string;
   readonly step: string;
   readonly stepTitle: string;
   readonly strong: string;
+  readonly tabular: string;
   readonly text: string;
   readonly textAction: string;
 };

@@ -206,7 +206,7 @@ export async function verifyBrewPages(page, { baseURL, output, width, ids, reset
   await visit("/");
   const recent = page.getByRole("link", { name: /2026\.10\.31（土）/ });
   await expect(recent).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
-  await expect(recent.getByText("›", { exact: true })).toBeVisible();
+  await expect(recent.locator('svg[aria-hidden="true"]').last()).toBeVisible();
   await verifyRecentRecordsLayout(page, "最近登録した記録", recent);
   await recent.click();
   await expect(page).toHaveURL(baseURL + "/logs/" + ids.log);
@@ -334,7 +334,9 @@ export async function verifyBrewPages(page, { baseURL, output, width, ids, reset
     const card = page.getByRole("group", { name: `追加した${label}`, exact: true });
     for (const name of ["編集", "削除"]) {
       const action = card.getByRole("button", { name, exact: true });
-      await expect(action.locator(":scope > span")).toHaveCSS("padding-top", "2px");
+      await expect(action).toBeVisible();
+      const actionBox = await action.boundingBox();
+      expect(actionBox.height).toBeGreaterThanOrEqual(48);
     }
     await card.getByRole("button", { name: "デフォルトに設定", exact: true }).click();
     await expect(card.getByRole("button", { name: "デフォルト", exact: true })).toBeVisible();
@@ -346,14 +348,25 @@ export async function verifyBrewPages(page, { baseURL, output, width, ids, reset
       .click();
     await expect(page.getByRole("group", { name: `編集した${label}`, exact: true })).toBeVisible();
     const edited = page.getByRole("group", { name: `編集した${label}`, exact: true });
-    page.once("dialog", (dialog) => dialog.accept());
     await edited.getByRole("button", { name: "削除", exact: true }).click();
+    const deleteDialog = page.getByRole("alertdialog", {
+      name: `この${label}を削除しますか？`,
+      exact: true,
+    });
+    await expect(deleteDialog).toBeVisible();
+    await deleteDialog.getByRole("button", { name: "削除する", exact: true }).click();
     await expect(page.getByText(`編集した${label}`, { exact: true })).toHaveCount(0);
   }
   await visit("/settings");
+  await page.getByRole("button", { name: /ログアウト/ }).click();
+  const logoutDialog = page.getByRole("alertdialog", {
+    name: "ログアウトしますか？",
+    exact: true,
+  });
+  await expect(logoutDialog).toBeVisible();
   await Promise.all([
     page.waitForEvent("domcontentloaded"),
-    page.getByRole("button", { name: /ログアウト/ }).click(),
+    logoutDialog.getByRole("button", { name: "ログアウト", exact: true }).click(),
   ]);
   await expect
     .poll(() => page.evaluate(() => sessionStorage.getItem("fixture.logout")))
@@ -448,8 +461,13 @@ export async function verifyBrewPages(page, { baseURL, output, width, ids, reset
   }
   reset();
   await visit(`/beans/${ids.bean}`);
-  page.once("dialog", (dialog) => dialog.accept());
   await page.getByRole("button", { name: "削除する", exact: true }).click();
+  const beanDeleteDialog = page.getByRole("alertdialog", {
+    name: "この豆を削除しますか？",
+    exact: true,
+  });
+  await expect(beanDeleteDialog).toBeVisible();
+  await beanDeleteDialog.getByRole("button", { name: "削除する", exact: true }).click();
   await expect(page).toHaveURL(baseURL + "/beans");
 
   return records;

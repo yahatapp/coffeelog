@@ -1,15 +1,34 @@
 @layer components {
   .root {
-    border: var(--cl-border-width) solid var(--cl-color-border-decorative);
+    --_card-padding: var(--cl-space-page-inline);
+    border: var(--cl-border-width) solid transparent;
     border-radius: var(--cl-radius-card);
     color: var(--cl-color-text);
+    transition:
+      background-color var(--cl-motion-fast) var(--cl-easing-standard),
+      border-color var(--cl-motion-fast) var(--cl-easing-standard),
+      box-shadow var(--cl-motion-fast) var(--cl-easing-standard);
+  }
+  .outlined {
+    border-color: var(--cl-color-outline-variant);
     background: var(--cl-color-surface-container-lowest);
+    box-shadow: var(--cl-elevation-0);
+  }
+  .filled {
+    border-color: transparent;
+    background: var(--cl-color-surface-container-highest);
+    box-shadow: var(--cl-elevation-0);
+  }
+  .elevated {
+    border-color: transparent;
+    background: var(--cl-color-surface-container-low);
+    box-shadow: var(--cl-elevation-1);
   }
   .header {
     display: flex;
     flex-direction: column;
     gap: var(--cl-space-field-gap);
-    padding: var(--cl-space-section-gap);
+    padding: var(--_card-padding);
   }
   .compactHeader {
     padding-block: var(--cl-space-page-inline) 0;
@@ -23,18 +42,29 @@
     color: var(--cl-color-text);
   }
   .content {
-    padding: 0 var(--cl-space-section-gap) var(--cl-space-section-gap);
+    padding: 0 var(--_card-padding) var(--_card-padding);
   }
   .content:first-child {
-    padding-top: var(--cl-space-section-gap);
+    padding-top: var(--_card-padding);
   }
   .footer {
     display: flex;
     align-items: center;
-    padding: 0 var(--cl-space-section-gap) var(--cl-space-section-gap);
+    padding: 0 var(--_card-padding) var(--_card-padding);
   }
   .selected {
     border-color: var(--cl-color-focus);
     background: var(--cl-color-surface-tonal);
+  }
+  @media (min-width: 40rem) {
+    .root {
+      --_card-padding: var(--cl-space-section-gap);
+    }
+  }
+  @media (forced-colors: active) {
+    .filled,
+    .elevated {
+      border-color: currentColor;
+    }
   }
 }

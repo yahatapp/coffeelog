@@ -1,5 +1,27 @@
 # デザインシステムの変更記録
 
+## 2026年12月1日　M3 Styles Phase 3（数値整列・画面遷移・高コントラスト・狭幅耐性仕上げ）
+
+- **`tabular-nums` による数値・日付・件数・評価の整列**: 共通 UI（[LogListControls](../../packages/ui/src/components/log-list-controls.module.css)・[StoreHistory](../../packages/ui/src/components/store-history.module.css)・[RecentRecords](../../packages/ui/src/components/recent-records.module.css)）および Brewlog・Cafelog の数値・日付・件数・金額・評価表示に `font-variant-numeric: tabular-nums` を適用し、一覧や詳細での桁ズレを防止した。
+- **M3 View Transitions と `viewTransition` 対応**: [base.css](../../packages/ui/src/styles/base.css) に `::view-transition-old(root)` / `::view-transition-new(root)` による Fade Through 遷移（`--cl-motion-exit` / `--cl-motion-enter` + `--cl-easing-standard`、`prefers-reduced-motion: reduce` では `animation: none`）を定義し、[BottomNavigation](../../packages/ui/src/components/app-shell.tsx)・[FloatingActionButton](../../packages/ui/src/components/fab.tsx) および両アプリの主要画面遷移 `<Link>` に React Router v7 の `viewTransition` を適用した。
+- **高コントラスト（`forced-colors: active`）対応**: [base.css](../../packages/ui/src/styles/base.css)・[app-shell.module.css](../../packages/ui/src/components/app-shell.module.css)・[fab.module.css](../../packages/ui/src/components/fab.module.css)・[button.module.css](../../packages/ui/src/components/button.module.css)・[card.module.css](../../packages/ui/src/components/card.module.css) 等で `@media (forced-colors: active)` 環境下におけるフォーカスリング・アクティブナビピル・FAB・ボタン・Tonal カード・ダイアログ・通知の境界視認性を補強した。
+- **320px / 200% 拡大耐性・CLS 抑制・状態色整理**: [Segment](../../packages/ui/src/components/segment.module.css) への `text-wrap: balance; word-break: auto-phrase;` 追加、[LogListControls](../../packages/ui/src/components/log-list-controls.module.css) の狭幅・200% 拡大時の折り返し耐性強化に加え、両アプリの 200% 拡大耐性・焙煎度ドット境界コントラスト改善・工程タグの意味色整理・非同期読込時の CLS 抑制を反映した。
+- **部品カタログの拡充**: [部品一覧](../../scripts/ui/catalog.tsx) に `FloatingActionButton`・`StoreLink`・`ConfirmDialog` 起動トリガー・`FormNotice`・`ConsentNotice`・`SessionState`・`SettingsProfile`・`SettingsAbout` を追加した。
+
+## 2026年12月1日　M3 Styles Phase 2（共通 UI 部品・Material Symbols Rounded・モバイル導線刷新）
+
+- **アイコン層の統一（[icons.tsx](../../packages/ui/src/components/icons.tsx)）**: Material Symbols Rounded ベースの共通 `<Icon>`（43 種、`xs` 16px〜`xl` 44px、`filled` 対応）を新設し、共通 UI および Brewlog・Cafelog の `lucide-react` 参照・Unicode 代用記号（`›`, `☕`, `❄️`, `🧊` 等）を一掃した（Brewlog の `CoffeeBeansIcon` も `filled` マスク対応）。
+- **新規・拡張プリミティブ**: 非操作メタデータ用の [Tag](../../packages/ui/src/components/tag.tsx)（4px 角丸・最小 12px）、一覧追加導線用の [FloatingActionButton](../../packages/ui/src/components/fab.tsx)（56×56px `primary-container`・Elevation L3→L4）、SVG ベースの共通 [Spinner](../../packages/ui/src/components/status.tsx)（`prefers-reduced-motion: reduce` 対応）、`Card` バリアント（`outlined` / `filled` / `elevated`、Compact 16px / 640px+ 24px 余白）、`PageHeading` バリアント（`page` / `hero` / `toolbar`）を整備した。
+- **操作・サーフェス・オーバーレイ M3 刷新**: `Button` / `Chip`（8px 角丸・最小 12px・18px アイコン）/ `Input` / `Select` / `Textarea` / `Checkbox` / `Segment` に State Layer・M3 Disabled（12%/38%）・M3 Motion・3px フォーカスリング（`semantic.css`）を適用した。`NoticeProvider` を M3 暗色 Snackbar（`inverse-surface` / `inverse-on-surface` / `inverse-primary`）へ刷新し（スワイプ追従変数のスタイル例外を [exceptions.md](exceptions.md) に記録）、`StoreHistory` 記録モーダルを 640px 未満で Modal Bottom Sheet 化した。
+- **確認ダイアログ・ナビ・カード整理**: [ConfirmDialog](../../packages/ui/src/components/form-behavior.tsx) を新設し、両アプリ・`SettingsAbout` の `window.confirm()` やインライン確認枠を M3 Basic Dialog へ統一した。フォーム画面では `AppShell.hideNavigation` でボトムナビを非表示にし、一覧画面の `+ 追加` ボタンを右下 FAB（`hasFab`）へ移設した。また、`LogsList`・`BeansList`・`CafeLogListCard`・`Drippers`・`Grinders` から不要なカード内 `Chip` を撤去し、`Tag` と `·` 区切りの軽量メタデータ行へ整理した（Cafelog `LogDetail` の `h1` 22px >= `h2` 18px 階層是正を含む）。
+- **テスト・ガイド同期**: [UI検証スクリプト](../../scripts/ui/baseline.mjs) と [部品一覧](../../scripts/ui/catalog.tsx) を M3 Phase 2 仕様に合わせて更新し、静的検査・単体テスト・ビルドを通過させた。
+
+## 2026年12月1日　M3 Styles 基盤整備・48px タッチ領域・モバイル基本修正
+
+- Material Design 3 に沿ったトークン体系（5 段階 Surface Container、Secondary / Error Container / Inverse ロール、Scrim 32% 一元化、State Layer・Disabled トークン、Elevation 0〜5・レイヤー階層、7 段階 Shape スケール、50ms 刻み Motion Duration と Easing、日本語フォント・M3 Type Scale・ウェイト 400/500/600/700・行高・文字間、アイコン/スピナー/ドット専用寸法）を追加し、既存トークンはエイリアスで互換維持した。
+- アイコン・スピナー・ドットへの `--cl-size-target-min` 流用を解消したうえで、主要操作の最小タッチ領域（`--cl-size-target-min`）を 44px から M3 基準の 48px（`3rem`）へ引き上げた。
+- iOS/LIFF の自動ズーム防止のため入力欄の文字サイズを `1rem`（16px）へ揃え、全 `:hover` を `@media (hover: hover)` で保護し、4 辺セーフエリア・`overscroll-behavior: contain`・`inputMode`/`enterKeyHint`・`base.css` への日付全面タップ統合・`AddBean`/`EditBean` の未保存破棄確認・装飾アイコンの `aria-hidden`・見出し階層逆転修正を反映した。
+
 ## 2026年11月28日　両アプリの枠線
 
 - BrewlogとCafelogでは、入力欄やチェックボックスの境界に Outline を使う。

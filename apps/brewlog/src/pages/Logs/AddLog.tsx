@@ -1,5 +1,6 @@
 import {
   FormNotice,
+  Icon,
   focusFirstInvalidField,
   useUnsavedChanges,
   PageHeading,
@@ -13,7 +14,6 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useForm } from "@tanstack/react-form";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useNavigate, useSearchParams } from "react-router-dom";
-import { ArrowLeft, Save } from "lucide-react";
 import { logCreateSchema } from "@/contracts";
 import { beanQueries, dripperQueries, grinderQueries, mutations, queryKeys } from "@/lib/queries";
 import { getTodayJSTString, toLogCreateInput, type LogFormValues } from "@/lib/form-values";
@@ -127,9 +127,9 @@ const AddLog = () => {
           aria-label="戻る"
           disabled={createMutation.isPending}
         >
-          <ArrowLeft size={20} aria-hidden={true} />
+          <Icon name="arrow_back" size="md" />
         </Button>
-        <PageHeading className={styles.pageHeading}>抽出を記録する</PageHeading>
+        <PageHeading variant="toolbar">抽出を記録する</PageHeading>
       </div>
       {confirmation}
       <form
@@ -186,7 +186,7 @@ const AddLog = () => {
               "保存中..."
             ) : (
               <>
-                <Save size={18} className={styles.icon} aria-hidden={true} />
+                <Icon name="check" size="sm" />
                 記録を保存する
               </>
             )}

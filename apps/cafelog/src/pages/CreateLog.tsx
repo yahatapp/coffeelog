@@ -1,10 +1,9 @@
-import { Button, notify, PageHeading, useAppBack } from "@yahatapp/ui";
+import { Button, Icon, notify, PageHeading, useAppBack } from "@yahatapp/ui";
 import styles from "./create-log.module.css";
 import { cafeMutationError } from "@/lib/mutationNotices";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useMemo, useRef } from "react";
 import { useNavigate } from "react-router-dom";
-import { ArrowLeft } from "lucide-react";
 import { CafeLogForm } from "@/components/CafeLogForm";
 import { createCafeLogDefaults, type CafeLogFormValues } from "@/lib/cafeLogForm";
 import { cafelogQueries } from "@/lib/queries";
@@ -51,9 +50,11 @@ const CreateLogPage = () => {
           disabled={createMutation.isPending}
           onClick={goBack}
         >
-          <ArrowLeft size={20} aria-hidden="true" />
+          <Icon name="arrow_back" size="md" />
         </Button>
-        <PageHeading className={styles.heading}>記録を追加</PageHeading>
+        <PageHeading variant="toolbar" className={styles.heading}>
+          記録を追加
+        </PageHeading>
       </div>
 
       <CafeLogForm

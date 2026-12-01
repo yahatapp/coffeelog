@@ -1,17 +1,20 @@
-import { useListSearchParams, PageHeading, PageStatus } from "@yahatapp/ui";
+import {
+  Button,
+  EmptyState,
+  ErrorState,
+  FloatingActionButton,
+  Icon,
+  Loading,
+  LogListControls,
+  PageHeading,
+  PageStatus,
+  formatDisplayDate,
+  useListSearchParams,
+} from "@yahatapp/ui";
 import styles from "./content.module.css";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
-import {
-  Button,
-  Loading,
-  ErrorState,
-  EmptyState,
-  LogListControls,
-  formatDisplayDate,
-} from "@yahatapp/ui";
 import { cafelogQueries, type LogsResponse } from "@/lib/queries";
-import { ClipboardList, Plus } from "lucide-react";
 import { CafeLogListCard } from "@/components/CafeLogListCard";
 import { analytics } from "@/lib/analytics";
 
@@ -90,15 +93,11 @@ const LogsPage = () => {
     <div className={styles.listPage}>
       <header className={styles.header}>
         <div className={styles.titleRow}>
-          <ClipboardList size={24} aria-hidden="true" />
-          <PageHeading className={styles.heading}>記録一覧</PageHeading>
+          <Icon name="local_cafe" size="lg" />
+          <PageHeading variant="page" className={styles.heading}>
+            記録一覧
+          </PageHeading>
         </div>
-        <Button asChild variant="primary-container">
-          <Link to="/logs/new">
-            <Plus size={18} aria-hidden="true" />
-            追加
-          </Link>
-        </Button>
       </header>
       {logs.length > 0 && (
         <LogListControls
@@ -127,8 +126,8 @@ const LogsPage = () => {
           description="カフェで飲んだ一杯やお店の雰囲気を記録しましょう。"
           action={
             <Button asChild>
-              <Link to="/logs/new">
-                <Plus size={18} aria-hidden="true" />
+              <Link to="/logs/new" viewTransition>
+                <Icon name="add" size="sm" />
                 最初の記録を追加
               </Link>
             </Button>
@@ -143,6 +142,7 @@ const LogsPage = () => {
               key={log.id}
               data-return-card={log.id}
               to={`/logs/${log.id}`}
+              viewTransition
               className={styles.recordLink}
               aria-label={distinctLabels[index]}
             >
@@ -151,6 +151,7 @@ const LogsPage = () => {
           ))}
         </div>
       )}
+      <FloatingActionButton to="/logs/new" icon={<Icon name="add" />} aria-label="記録を追加" />
     </div>
   );
 };

@@ -25,6 +25,75 @@ test("required tokens, reference chains, cycles and types", () => {
     /Invalid color/,
   );
 });
+test("extended token types validate easing, modern color syntax and extended lengths", () => {
+  const extendedContract = {
+    "--cl-ease-linear": { type: "easing", required: true },
+    "--cl-ease-bezier": { type: "easing", required: true },
+    "--cl-ease-linear-fn": { type: "easing", required: true },
+    "--cl-color-mix": { type: "color", required: true },
+    "--cl-color-oklch": { type: "color", required: true },
+    "--cl-len-zero": { type: "length", required: true },
+    "--cl-len-neg-em": { type: "length", required: true },
+    "--cl-len-neg-px": { type: "length", required: true },
+  };
+  assert.deepEqual(
+    validateTokens(
+      extendedContract,
+      declarations("--ref-a: #242424; --ref-b: #ffffff;"),
+      declarations(`
+        --cl-ease-linear: linear;
+        --cl-ease-bezier: cubic-bezier(0.05, 0.7, 0.1, 1);
+        --cl-ease-linear-fn: linear(0, 0.25 75%, 1);
+        --cl-color-mix: color-mix(in srgb, var(--ref-a) 8%, transparent);
+        --cl-color-oklch: oklch(0.55 0.12 45 / 80%);
+        --cl-len-zero: 0;
+        --cl-len-neg-em: -0.01em;
+        --cl-len-neg-px: -0.25px;
+      `),
+    ),
+    [],
+  );
+  assert.match(
+    validateTokens(
+      { "--cl-ease": { type: "easing", required: true } },
+      new Map(),
+      declarations("--cl-ease: ease-invalid;"),
+    ).join(),
+    /Invalid easing/,
+  );
+  assert.match(
+    validateTokens(
+      { "--cl-ease": { type: "easing", required: true } },
+      new Map(),
+      declarations("--cl-ease: cubic-bezier(0.2, 0, 1);"),
+    ).join(),
+    /Invalid easing/,
+  );
+  assert.match(
+    validateTokens(
+      { "--cl-col": { type: "color", required: true } },
+      new Map(),
+      declarations("--cl-col: color-mix(in srgb, red 8%, transparent);"),
+    ).join(),
+    /Invalid color/,
+  );
+  assert.match(
+    validateTokens(
+      { "--cl-col": { type: "color", required: true } },
+      new Map(),
+      declarations("--cl-col: oklch(invalid);"),
+    ).join(),
+    /Invalid color/,
+  );
+  assert.match(
+    validateTokens(
+      { "--cl-len": { type: "length", required: true } },
+      new Map(),
+      declarations("--cl-len: 10;"),
+    ).join(),
+    /Invalid length/,
+  );
+});
 test("both repository themes meet the public contract", () => assert.ok(checkRepository() > 0));
 test("theme text pairs and input boundaries meet contrast requirements", async () => {
   const { readFileSync } = await import("node:fs");
@@ -72,8 +141,21 @@ test("theme text pairs and input boundaries meet contrast requirements", async (
       ["color-on-action-secondary", "color-action-secondary-hover"],
       ["color-on-action-secondary", "color-action-secondary"],
       ["color-on-primary-container", "color-primary-container"],
+      ["color-on-secondary", "color-secondary"],
+      ["color-on-secondary-container", "color-secondary-container"],
       ["color-on-tertiary", "color-tertiary"],
       ["color-on-tertiary-container", "color-tertiary-container"],
+      ["color-on-error-container", "color-error-container"],
+      ["color-inverse-on-surface", "color-inverse-surface"],
+      ["color-inverse-primary", "color-inverse-surface"],
+      ["color-on-surface", "color-surface-container-low"],
+      ["color-on-surface-variant", "color-surface-container-low"],
+      ["color-on-surface", "color-surface-container"],
+      ["color-on-surface-variant", "color-surface-container"],
+      ["color-on-surface", "color-surface-container-high"],
+      ["color-on-surface-variant", "color-surface-container-high"],
+      ["color-on-surface", "color-surface-container-highest"],
+      ["color-on-surface-variant", "color-surface-container-highest"],
       ["color-success", "color-success-surface"],
       ["color-warning", "color-warning-surface"],
       ["color-error", "color-error-surface"],
@@ -85,6 +167,10 @@ test("theme text pairs and input boundaries meet contrast requirements", async (
     for (const background of [
       "color-surface",
       "color-surface-container-lowest",
+      "color-surface-container-low",
+      "color-surface-container",
+      "color-surface-container-high",
+      "color-surface-container-highest",
       "color-surface-tonal",
       "color-tertiary-container",
     ])

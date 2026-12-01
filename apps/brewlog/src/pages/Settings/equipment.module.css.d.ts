@@ -4,6 +4,7 @@ declare const styles: {
   readonly center: string;
   readonly checkboxLabel: string;
   readonly compact: string;
+  readonly dangerButton: string;
   readonly dangerText: string;
   readonly divided: string;
   readonly fieldStack: string;
@@ -18,12 +19,12 @@ declare const styles: {
   readonly masterName: string;
   readonly muted: string;
   readonly rangeFields: string;
+  readonly rangeGuide: string;
   readonly rangeLegend: string;
+  readonly rangeList: string;
   readonly roomy: string;
-  readonly rounded: string;
   readonly row: string;
   readonly separated: string;
-  readonly spinner: string;
   readonly stack: string;
   readonly state: string;
   readonly strong: string;

@@ -11,6 +11,9 @@
   .rounded {
     border-radius: var(--cl-radius-card);
   }
+  .controlRadius {
+    border-radius: var(--cl-radius-control);
+  }
   .pill {
     border-radius: var(--cl-radius-action);
   }
@@ -53,8 +56,8 @@
     gap: var(--cl-space-page-inline);
   }
   .tileIcon {
-    width: var(--cl-size-target-min);
-    height: var(--cl-size-target-min);
+    width: var(--cl-size-icon-lg);
+    height: var(--cl-size-icon-lg);
     color: var(--cl-color-action-primary);
   }
   .spread {
@@ -137,7 +140,7 @@
   }
   .errorPanel {
     padding: var(--cl-space-page-inline);
-    border-radius: var(--cl-radius-card);
+    border-radius: var(--cl-radius-control);
     color: var(--cl-color-error);
     background: var(--cl-color-error-surface);
   }
@@ -168,6 +171,20 @@
   }
   .wrap {
     overflow-wrap: anywhere;
+  }
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+  .recentRegion {
+    display: flex;
+    flex-direction: column;
+    min-block-size: calc(var(--cl-size-target-min) * 4);
+  }
+  .recentFallback {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
   }
   .textLink {
     text-decoration: underline;
@@ -200,14 +217,6 @@
   .optionalDetails {
     display: none;
   }
-  .spinner {
-    animation: spin var(--cl-motion-loading) linear infinite;
-  }
-  .placeholder {
-    min-height: var(--cl-size-input);
-    border-radius: var(--cl-radius-control);
-    background: var(--cl-color-surface-tonal);
-  }
   .entryLink {
     display: block;
     flex: 1;
@@ -232,16 +241,6 @@
   .entryLink:focus-visible {
     outline: var(--cl-focus-width) solid var(--cl-color-focus);
     outline-offset: var(--cl-focus-offset);
-  }
-  @keyframes spin {
-    to {
-      transform: rotate(360deg);
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .spinner {
-      animation: none;
-    }
   }
   @media (min-width: 40rem) {
     .optionalDetails {

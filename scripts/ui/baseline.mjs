@@ -291,25 +291,36 @@ try {
               ["modal", "/stores/fixture-store"],
             ]) {
               await page.goto(`http://127.0.0.1:${portBase + index}${path}`);
-              await page.getByRole("navigation").waitFor();
-              await expect(page.locator("html")).toHaveCSS("background-color", "rgb(245, 245, 245)");
+              if (name === "form") {
+                await page.locator("form").waitFor();
+                await expect(page.getByRole("navigation")).toHaveCount(0);
+              } else {
+                await page.getByRole("navigation").waitFor();
+              }
+              await expect(page.locator("html")).toHaveCSS(
+                "background-color",
+                "rgb(245, 245, 245)",
+              );
               await expect(page.locator('[data-clarity-mask="True"]')).toHaveCSS(
                 "background-color",
                 "rgb(245, 245, 245)",
               );
               console.log(app, width, page.url());
               if (process.env.UI_SHELL === "1") {
-                const nav = page.getByRole("navigation");
-                if (
-                  Math.abs((await nav.evaluate((el) => el.getBoundingClientRect().height)) - 106) >
-                  1
-                )
-                  throw new Error("Safe-area not included in navigation height");
-                await expect(nav.locator('a[aria-current="page"]')).toHaveCount(1);
-                for (const link of await nav.getByRole("link").all()) {
-                  const box = await link.boundingBox();
-                  if (!box || box.height < 44 || box.width < 44)
-                    throw new Error("Navigation target too small");
+                if (name !== "form") {
+                  const nav = page.getByRole("navigation");
+                  if (
+                    Math.abs(
+                      (await nav.evaluate((el) => el.getBoundingClientRect().height)) - 106,
+                    ) > 1
+                  )
+                    throw new Error("Safe-area not included in navigation height");
+                  await expect(nav.locator('a[aria-current="page"]')).toHaveCount(1);
+                  for (const link of await nav.getByRole("link").all()) {
+                    const box = await link.boundingBox();
+                    if (!box || box.height < 48 || box.width < 48)
+                      throw new Error("Navigation target too small");
+                  }
                 }
                 if ((await page.locator('[data-clarity-mask="True"]').count()) !== 1)
                   throw new Error("Analytics mask missing");
@@ -375,10 +386,10 @@ try {
               if (name === "form" && process.env.UI_SHELL === "1") {
                 await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
                 const save = page.getByRole("button", { name: /保存/ }).last();
-                const navBox = await page.getByRole("navigation").boundingBox();
+                await expect(page.getByRole("navigation")).toHaveCount(0);
                 const saveBox = await save.boundingBox();
-                if (!saveBox || saveBox.y + saveBox.height > navBox.y)
-                  throw new Error("Save action obscured by navigation");
+                if (!saveBox || saveBox.y + saveBox.height > page.viewportSize().height)
+                  throw new Error("Save action obscured by viewport");
               }
               await page.waitForTimeout(700);
               await page.screenshot({
@@ -442,7 +453,10 @@ try {
               await nav.getByRole("link", { name: "記録", exact: true }).click();
               await page
                 .getByRole("main")
-                .getByRole(app === "brewlog" ? "button" : "link", { name: "追加", exact: true })
+                .getByRole("link", {
+                  name: app === "brewlog" ? "抽出を記録する" : "記録を追加",
+                  exact: true,
+                })
                 .click();
               const input = page.getByRole(app === "brewlog" ? "textbox" : "combobox", {
                 name: app === "brewlog" ? "抽出コメント" : "店舗名",
@@ -462,7 +476,7 @@ try {
               );
               expect(views).toBe(value === "enabled" ? 1 : 0);
               await input.fill("");
-              await page.getByRole("navigation").waitFor();
+              await expect(page.getByRole("navigation")).toHaveCount(0);
               if (
                 (await page.evaluate(
                   (app) => localStorage.getItem(`coffeelog.analytics.${app}.v1`),
@@ -627,7 +641,7 @@ try {
             await page.waitForLoadState("networkidle");
             await expect(page.getByText("ヘッダーなしの本文").locator("..")).toHaveCSS(
               "padding-top",
-              "24px",
+              "16px",
             );
             await expect(page.getByLabel("名前", { exact: true }).locator("..")).toHaveCSS(
               "padding-top",
@@ -659,8 +673,8 @@ try {
             const checkbox = page.locator("#catalog-check");
             await expect(checkbox.locator("+ span")).toHaveCSS("border-top-color", outline);
             const targetBox = await checkbox.boundingBox();
-            expect(targetBox.width).toBeGreaterThanOrEqual(44);
-            expect(targetBox.height).toBeGreaterThanOrEqual(44);
+            expect(targetBox.width).toBeGreaterThanOrEqual(48);
+            expect(targetBox.height).toBeGreaterThanOrEqual(48);
             const indicatorBox = await checkbox.locator("+ span").boundingBox();
             expect(indicatorBox.width).toBeLessThan(targetBox.width);
             await checkbox.click({ position: { x: 2, y: 2 } });
@@ -764,18 +778,18 @@ try {
               const box = await page
                 .getByRole("button", { name: `サイズ ${size}`, exact: true })
                 .boundingBox();
-              if (!box || box.height < 44) throw new Error(`Insufficient target size: ${size}`);
+              if (!box || box.height < 48) throw new Error(`Insufficient target size: ${size}`);
             }
             const outlineChip = page.getByRole("button", { name: "枠線のチップ", exact: true });
             const chipFace = outlineChip.locator(":scope > span");
             const chipTarget = await outlineChip.boundingBox();
-            expect(chipTarget.width).toBeGreaterThanOrEqual(44);
-            expect(chipTarget.height).toBeGreaterThanOrEqual(44);
+            expect(chipTarget.width).toBeGreaterThanOrEqual(48);
+            expect(chipTarget.height).toBeGreaterThanOrEqual(48);
             expect((await chipFace.boundingBox()).height).toBeLessThan(chipTarget.height);
             await expect(chipFace).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
             await expect(chipFace).toHaveCSS("border-top-style", "solid");
             await expect(chipFace).toHaveCSS("border-top-color", outlineVariant);
-            await expect(chipFace).toHaveCSS("font-size", "11px");
+            await expect(chipFace).toHaveCSS("font-size", "12px");
             await expect(
               page
                 .getByRole("button", { name: "背景ありのチップ", exact: true })
@@ -787,12 +801,22 @@ try {
               page.getByRole("button", { name: "利用不可のチップ", exact: true }),
             ).toBeDisabled();
             const primary = page.getByRole("button", { name: "primary", exact: true });
+            const expectedPrimaryHover = await primary.evaluate(() => {
+              const theme = getComputedStyle(document.documentElement);
+              const swatch = document.createElement("span");
+              document.body.appendChild(swatch);
+              swatch.style.backgroundColor = `color-mix(in srgb, ${theme.getPropertyValue("--cl-color-on-action-primary")} ${theme.getPropertyValue("--cl-state-hover-percent")}, ${theme.getPropertyValue("--cl-color-action-primary")})`;
+              const color = getComputedStyle(swatch).backgroundColor;
+              swatch.remove();
+              return color;
+            });
             await primary.hover();
             await expect
               .poll(() => primary.evaluate((el) => getComputedStyle(el).backgroundColor), {
                 timeout: 3000,
               })
-              .toBe(app === "brewlog" ? "rgb(93, 65, 46)" : "rgb(36, 65, 18)");
+              .toBe(expectedPrimaryHover);
+            await expect(primary).not.toHaveCSS("box-shadow", "none");
             await primary.focus();
             if ((await primary.evaluate((el) => parseFloat(getComputedStyle(el).outlineWidth))) < 2)
               throw new Error("Focus outline missing");

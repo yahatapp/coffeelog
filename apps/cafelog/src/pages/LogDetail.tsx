@@ -1,8 +1,10 @@
 import {
   Button,
+  ConfirmDialog,
   Loading,
   ErrorState,
   EmptyState,
+  Icon,
   StoreLink,
   formatDisplayDate,
   FormNotice,
@@ -17,17 +19,7 @@ import styles from "./log-detail.module.css";
 import { cafeMutationError, mutationNotices } from "@/lib/mutationNotices";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
-import {
-  ArrowLeft,
-  ArrowRight,
-  Calendar,
-  Edit2,
-  MessageSquare,
-  MapPin,
-  Star,
-  Trash2,
-} from "lucide-react";
+import { Link, useLocation, useNavigate, useOutletContext, useParams } from "react-router-dom";
 import { CafeLogForm } from "@/components/CafeLogForm";
 import { CoffeeAttributes } from "@/components/CoffeeAttributes";
 import { LogImages } from "@/components/LogImages";
@@ -62,10 +54,10 @@ const renderStars = (rating: number) => (
   <span className={styles.stars} aria-hidden="true">
     {Array.from({ length: 5 }, (_, index) => (
       <span key={index} className={styles.star}>
-        <Star className={styles.starEmpty} />
+        <Icon name="star" size="lg" className={styles.starEmpty} />
         {rating > index && (
           <span className={styles.starFill} data-half={rating < index + 1 || undefined}>
-            <Star />
+            <Icon name="star" size="lg" filled />
           </span>
         )}
       </span>
@@ -142,8 +134,12 @@ const LogDetailPage = () => {
   };
 
   const editButton = useRef<HTMLButtonElement>(null),
-    deleteButton = useRef<HTMLButtonElement>(null),
-    confirmation = useRef<HTMLHeadingElement>(null);
+    deleteButton = useRef<HTMLButtonElement>(null);
+  const setEditing = useOutletContext<((editing: boolean) => void) | undefined>();
+  useEffect(() => {
+    setEditing?.(isEditMode);
+    return () => setEditing?.(false);
+  }, [isEditMode, setEditing]);
   useEffect(() => {
     if (!isEditMode) return;
     const detailTitle = document.title;
@@ -154,18 +150,12 @@ const LogDetailPage = () => {
     };
   }, [isEditMode]);
 
-  const wasEditing = useRef(false),
-    wasConfirming = useRef(false);
+  const wasEditing = useRef(false);
   useEffect(() => {
     if (isEditMode) document.getElementById("cafe-name")?.focus();
     else if (wasEditing.current) editButton.current?.focus();
     wasEditing.current = isEditMode;
   }, [isEditMode]);
-  useEffect(() => {
-    if (showDeleteConfirm) confirmation.current?.focus();
-    else if (wasConfirming.current) deleteButton.current?.focus();
-    wasConfirming.current = showDeleteConfirm;
-  }, [showDeleteConfirm]);
   if (id && logQuery.isPending)
     return (
       <PageStatus>
@@ -188,7 +178,9 @@ const LogDetailPage = () => {
           title="データが見つかりませんでした。"
           action={
             <Button asChild>
-              <Link to="/logs">一覧へ戻る</Link>
+              <Link to="/logs" viewTransition>
+                一覧へ戻る
+              </Link>
             </Button>
           }
         />
@@ -208,13 +200,13 @@ const LogDetailPage = () => {
             disabled={isSubmitting}
             onClick={goBack}
           >
-            <ArrowLeft size={20} aria-hidden="true" />
+            <Icon name="arrow_back" size="md" />
           </Button>
-          <PageHeading className={styles.heading}>
+          <PageHeading variant={isEditMode ? "toolbar" : "page"} className={styles.heading}>
             {isEditMode ? "記録の編集" : "記録の詳細"}
           </PageHeading>
         </div>
-        {!isEditMode && !showDeleteConfirm && (
+        {!isEditMode && (
           <div className={styles.actions}>
             <Button
               ref={editButton}
@@ -228,60 +220,13 @@ const LogDetailPage = () => {
                 setIsEditMode(true);
               }}
             >
-              <Edit2 size={18} aria-hidden="true" />
-            </Button>
-            <Button
-              ref={deleteButton}
-              type="button"
-              variant="ghost"
-              size="icon"
-              aria-label="削除"
-              onClick={() => {
-                deleteMutation.reset();
-                setShowDeleteConfirm(true);
-              }}
-            >
-              <Trash2 size={18} aria-hidden="true" />
+              <Icon name="edit" size="sm" />
             </Button>
           </div>
         )}
       </header>
       {!isEditMode && queryError && <FormNotice message={queryError} />}
       {warning && <FormNotice message={warning} warning />}
-      {showDeleteConfirm && (
-        <section aria-labelledby="delete-confirmation-title" className={styles.confirmation}>
-          <h2
-            ref={confirmation}
-            id="delete-confirmation-title"
-            tabIndex={-1}
-            className={styles.confirmationTitle}
-          >
-            記録を削除しますか？
-          </h2>
-          <p>この操作は取り消せません。「{log.cafeName}」の記録を削除しますか？</p>
-          {deleteMutation.error && (
-            <FormNotice message={cafeMutationError(deleteMutation.error, "削除")} />
-          )}
-          <div className={styles.actions}>
-            <Button
-              type="button"
-              variant="danger"
-              loading={deleteMutation.isPending}
-              onClick={() => void handleDelete()}
-            >
-              {deleteMutation.isPending ? "削除中..." : "削除する"}
-            </Button>
-            <Button
-              type="button"
-              variant="outline-variant"
-              disabled={isSubmitting}
-              onClick={() => setShowDeleteConfirm(false)}
-            >
-              キャンセル
-            </Button>
-          </div>
-        </section>
-      )}
       {isEditMode && defaultValues ? (
         <CafeLogForm
           defaultValues={defaultValues}
@@ -296,98 +241,139 @@ const LogDetailPage = () => {
           maxImages={Math.max(0, 5 - imageCount)}
         />
       ) : (
-        <article className={styles.panel}>
-          <section aria-label="お店の情報" className={styles.storeSection}>
-            <header className={styles.storeHeading}>
-              <h2 className={styles.storeTitle}>{log.cafeName}</h2>
-              <div className={styles.metadata}>
-                {log.prefecture && (
-                  <p className={styles.prefecture}>
-                    <MapPin size={14} aria-hidden="true" />
-                    <span>{log.prefecture}</span>
-                  </p>
-                )}
-                <Link className={styles.storeHistoryLink} to={`/stores/${log.storeId}`}>
-                  <span>お店の記録</span>
-                  <ArrowRight size={14} aria-hidden="true" />
-                </Link>
-              </div>
-            </header>
-            {log.links.length > 0 && (
-              <ul
-                aria-label="お店のリンク"
-                className={styles.storeActions}
-                data-columns={log.links.length >= 4 ? "4" : "3"}
-              >
-                {log.links.map((link) => (
-                  <li key={link.id} className={styles.storeAction}>
-                    <StoreLink
-                      href={link.url}
-                      appearance="icon"
-                      onClick={() => analytics.trackEvent("external_link_click")}
-                    />
-                  </li>
-                ))}
-              </ul>
-            )}
-          </section>
-          <dl aria-label="訪問情報" className={styles.visit}>
-            {log.price != null && (
-              <div>
-                <dt className={styles.label}>金額</dt>
-                <dd>¥{log.price.toLocaleString()}</dd>
-              </div>
-            )}
-            <div>
-              <dt className={styles.label}>
-                <Calendar size={14} aria-hidden="true" />
-                {log.visitDate ? "訪問日" : "登録日"}
-              </dt>
-              <dd>{formatDisplayDate(log.visitDate ?? log.createdAt)}</dd>
-            </div>
-          </dl>
-          {log.note && (
-            <section className={styles.section}>
-              <h2 className={styles.label}>
-                <MessageSquare size={14} aria-hidden="true" />
-                メモ / 味の感想
-              </h2>
-              <p className={styles.note}>{log.note}</p>
-            </section>
-          )}
-          {id && <LogImages logId={id} onCountChange={setImageCount} collapsible />}
-          <section aria-label="飲んだコーヒーの概要" className={styles.coffeeSummary}>
-            <h2 className={styles.summaryHeading}>
-              {getCountryCode(origin) && (
-                <span aria-hidden="true">
-                  <OriginFlag origin={origin} />
-                </span>
+        <>
+          <article className={styles.panel}>
+            <section aria-label="お店の情報" className={styles.storeSection}>
+              <header className={styles.storeHeading}>
+                <h2 className={styles.storeTitle}>{log.cafeName}</h2>
+                <div className={styles.metadata}>
+                  {log.prefecture && (
+                    <p className={styles.prefecture}>
+                      <Icon name="map" size="xs" />
+                      <span>{log.prefecture}</span>
+                    </p>
+                  )}
+                  <Link
+                    className={styles.storeHistoryLink}
+                    to={`/stores/${log.storeId}`}
+                    viewTransition
+                  >
+                    <span>お店の記録</span>
+                    <Icon name="chevron_right" size="xs" />
+                  </Link>
+                </div>
+              </header>
+              {log.links.length > 0 && (
+                <ul
+                  aria-label="お店のリンク"
+                  className={styles.storeActions}
+                  data-columns={log.links.length >= 4 ? "4" : "3"}
+                >
+                  {log.links.map((link) => (
+                    <li key={link.id} className={styles.storeAction}>
+                      <StoreLink
+                        href={link.url}
+                        appearance="icon"
+                        onClick={() => analytics.trackEvent("external_link_click")}
+                      />
+                    </li>
+                  ))}
+                </ul>
               )}
-              <span>{coffeeTitle || "飲んだコーヒー"}</span>
-            </h2>
-            {(log.servingStyle || log.isBlend != null) && (
-              <ul aria-label="一杯のスタイル" className={styles.optionGroup}>
-                {log.servingStyle && (
-                  <li className={styles.summaryOption}>
-                    {log.servingStyle === "iced" ? "アイス" : "ホット"}
-                  </li>
-                )}
-                {log.isBlend != null && (
-                  <li className={styles.summaryOption}>{log.isBlend ? "ブレンド" : "シングル"}</li>
-                )}
-              </ul>
-            )}
-            {log.rating != null && (
-              <div className={styles.rating} role="img" aria-label={`評価 ${log.rating} / 5`}>
-                {renderStars(log.rating)}
-                <span>{log.rating.toFixed(1)}</span>
+            </section>
+            <dl aria-label="訪問情報" className={styles.visit}>
+              {log.price != null && (
+                <div>
+                  <dt className={styles.label}>金額</dt>
+                  <dd>¥{log.price.toLocaleString()}</dd>
+                </div>
+              )}
+              <div>
+                <dt className={styles.label}>
+                  <Icon name="schedule" size="xs" />
+                  {log.visitDate ? "訪問日" : "登録日"}
+                </dt>
+                <dd>{formatDisplayDate(log.visitDate ?? log.createdAt)}</dd>
               </div>
+            </dl>
+            {log.note && (
+              <section className={styles.section}>
+                <h2 className={styles.label}>
+                  <Icon name="info" size="xs" />
+                  メモ / 味の感想
+                </h2>
+                <p className={styles.note}>{log.note}</p>
+              </section>
             )}
-          </section>
-          <CoffeeAttributes coffee={log} />
-        </article>
+            {id && <LogImages logId={id} onCountChange={setImageCount} collapsible />}
+            <section aria-label="飲んだコーヒーの概要" className={styles.coffeeSummary}>
+              <h2 className={styles.summaryHeading}>
+                {getCountryCode(origin) && (
+                  <span aria-hidden="true">
+                    <OriginFlag origin={origin} />
+                  </span>
+                )}
+                <span>{coffeeTitle || "飲んだコーヒー"}</span>
+              </h2>
+              {(log.servingStyle || log.isBlend != null) && (
+                <ul aria-label="一杯のスタイル" className={styles.optionGroup}>
+                  {log.servingStyle && (
+                    <li className={styles.summaryOption}>
+                      {log.servingStyle === "iced" ? "アイス" : "ホット"}
+                    </li>
+                  )}
+                  {log.isBlend != null && (
+                    <li className={styles.summaryOption}>
+                      {log.isBlend ? "ブレンド" : "シングル"}
+                    </li>
+                  )}
+                </ul>
+              )}
+              {log.rating != null && (
+                <div className={styles.rating} role="img" aria-label={`評価 ${log.rating} / 5`}>
+                  {renderStars(log.rating)}
+                  <span>{log.rating.toFixed(1)}</span>
+                </div>
+              )}
+            </section>
+            <CoffeeAttributes coffee={log} />
+          </article>
+          <div className={styles.dangerActions}>
+            <Button
+              ref={deleteButton}
+              type="button"
+              variant="danger"
+              onClick={() => {
+                deleteMutation.reset();
+                setShowDeleteConfirm(true);
+              }}
+            >
+              <Icon name="delete" size="sm" />
+              削除
+            </Button>
+          </div>
+        </>
       )}
       {id && isEditMode && <LogImages logId={id} onCountChange={setImageCount} />}
+      <ConfirmDialog
+        open={showDeleteConfirm}
+        onOpenChange={setShowDeleteConfirm}
+        title="記録を削除しますか？"
+        description={
+          <>
+            この操作は取り消せません。「{log.cafeName}」の記録を削除しますか？
+            {deleteMutation.error && (
+              <span role="alert" className={styles.deleteError}>
+                {cafeMutationError(deleteMutation.error, "削除")}
+              </span>
+            )}
+          </>
+        }
+        confirmLabel={deleteMutation.isPending ? "削除中..." : "削除する"}
+        confirmVariant="danger"
+        loading={deleteMutation.isPending}
+        onConfirm={() => void handleDelete()}
+      />
     </div>
   );
 };

@@ -1,7 +1,16 @@
 @layer components {
+  .root {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--cl-space-tight);
+    color: var(--cl-color-on-surface-variant);
+    font-size: var(--cl-font-size-label-medium);
+    line-height: var(--cl-line-height-tight);
+  }
   .dot {
-    width: var(--cl-space-field-gap);
-    height: var(--cl-space-field-gap);
+    width: var(--cl-size-dot);
+    height: var(--cl-size-dot);
+    border: var(--cl-border-width) solid var(--cl-color-outline);
     border-radius: var(--cl-radius-action);
     background: var(--cl-color-text-muted);
     flex-shrink: 0;

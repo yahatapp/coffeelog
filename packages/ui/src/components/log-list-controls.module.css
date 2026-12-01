@@ -7,7 +7,8 @@
   .filters {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--cl-space-tight);
+    min-width: 0;
+    gap: var(--cl-space-field-gap);
     padding: var(--cl-space-tight);
     border-radius: var(--cl-radius-control);
     background: var(--cl-color-surface-tonal);
@@ -15,23 +16,33 @@
   .option {
     display: flex;
     flex: 1 0 auto;
+    flex-wrap: wrap;
+    min-inline-size: 0;
     max-inline-size: 100%;
     align-items: center;
     justify-content: center;
     gap: var(--cl-space-tight);
     min-height: var(--cl-size-target-min);
-    border-radius: var(--cl-radius-control);
-    padding-inline: var(--cl-space-field-gap);
+    border-radius: var(--cl-radius-control-inner);
+    padding: var(--cl-space-tight) var(--cl-space-field-gap);
     color: var(--cl-color-text-muted);
     font-size: var(--cl-font-size-helper);
-    white-space: nowrap;
     font-weight: var(--cl-font-weight-medium);
+    text-align: center;
+    text-wrap: balance;
+    word-break: auto-phrase;
+    overflow-wrap: anywhere;
     cursor: pointer;
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+    transition:
+      background-color var(--cl-motion-fast) var(--cl-easing-standard),
+      color var(--cl-motion-fast) var(--cl-easing-standard);
   }
   .option[aria-pressed="true"] {
     color: var(--cl-color-action-primary);
     background: var(--cl-color-surface-container-lowest);
-    box-shadow: var(--cl-shadow-card);
   }
   .option[aria-pressed="true"][data-temperature="hot"] {
     color: var(--cl-color-temperature-hot);
@@ -41,13 +52,42 @@
     color: var(--cl-color-temperature-iced);
     background: var(--cl-color-temperature-iced-surface);
   }
+  @media (hover: hover) {
+    .option:hover:not([aria-pressed="true"]) {
+      background: var(--cl-color-state-hover);
+    }
+  }
+  .option:active:not([aria-pressed="true"]) {
+    background: var(--cl-color-state-pressed);
+  }
+  .option[aria-pressed="true"]:active {
+    background: color-mix(
+      in srgb,
+      var(--cl-color-on-surface) var(--cl-state-pressed-percent),
+      var(--cl-color-surface-container-lowest)
+    );
+  }
+  .option[aria-pressed="true"][data-temperature="hot"]:active {
+    background: color-mix(
+      in srgb,
+      var(--cl-color-temperature-hot) var(--cl-state-pressed-percent),
+      var(--cl-color-temperature-hot-surface)
+    );
+  }
+  .option[aria-pressed="true"][data-temperature="iced"]:active {
+    background: color-mix(
+      in srgb,
+      var(--cl-color-temperature-iced) var(--cl-state-pressed-percent),
+      var(--cl-color-temperature-iced-surface)
+    );
+  }
   .option:focus-visible {
     outline: var(--cl-focus-width) solid var(--cl-color-focus);
     outline-offset: var(--cl-focus-offset);
   }
   .marker {
-    width: var(--cl-space-tight);
-    height: var(--cl-space-tight);
+    width: var(--cl-size-dot-sm);
+    height: var(--cl-size-dot-sm);
     border-radius: var(--cl-radius-action);
     background: var(--cl-color-temperature-hot);
   }
@@ -56,13 +96,14 @@
   }
   .count {
     padding-inline: var(--cl-space-tight);
+    font-variant-numeric: tabular-nums;
   }
   .sort {
     display: flex;
     align-items: center;
     gap: var(--cl-space-field-gap);
-    border: var(--cl-border-width) solid var(--cl-color-border-decorative);
-    border-radius: var(--cl-radius-control);
+    border: var(--cl-border-width) solid var(--cl-color-outline-variant);
+    border-radius: var(--cl-radius-card);
     padding: var(--cl-space-field-gap);
     font-size: var(--cl-font-size-helper);
     color: var(--cl-color-text);
@@ -71,14 +112,27 @@
     color: var(--cl-color-on-action-primary);
     background: var(--cl-color-action-primary);
   }
+  .sortOptions > .option[aria-pressed="true"]:active {
+    background: color-mix(
+      in srgb,
+      var(--cl-color-on-action-primary) var(--cl-state-pressed-percent),
+      var(--cl-color-action-primary)
+    );
+  }
   .sortOptions {
     display: flex;
     flex-wrap: wrap;
     min-width: 0;
     flex: 1;
-    gap: var(--cl-space-tight);
+    gap: var(--cl-space-field-gap);
     padding: var(--cl-space-tight);
     border-radius: var(--cl-radius-control);
     background: var(--cl-color-surface-tonal);
+  }
+  @media (forced-colors: active) {
+    .option[aria-pressed="true"] {
+      outline: var(--cl-border-width) solid currentColor;
+      outline-offset: calc(-1 * var(--cl-border-width));
+    }
   }
 }

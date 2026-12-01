@@ -35,6 +35,7 @@
     color: var(--cl-color-on-action-primary);
     font-size: var(--cl-font-size-helper);
     font-weight: var(--cl-font-weight-medium);
+    font-variant-numeric: tabular-nums;
   }
   .content {
     display: flex;
@@ -57,13 +58,6 @@
     font-size: var(--cl-font-size-label);
     font-weight: var(--cl-font-weight-medium);
   }
-  .bloom {
-    padding: var(--cl-space-tight) var(--cl-space-field-gap);
-    border-radius: var(--cl-radius-action);
-    color: var(--cl-color-warning);
-    background: var(--cl-color-warning-surface);
-    font-size: var(--cl-font-size-helper);
-  }
   .amount {
     display: flex;
     align-items: baseline;
@@ -77,12 +71,13 @@
   .duration {
     font-size: var(--cl-font-size-helper);
     color: var(--cl-color-text-muted);
-    font-weight: normal;
+    font-weight: var(--cl-font-weight-regular);
   }
   .duration {
     display: flex;
     align-items: center;
     gap: var(--cl-space-tight);
+    font-variant-numeric: tabular-nums;
   }
   .completion {
     display: flex;

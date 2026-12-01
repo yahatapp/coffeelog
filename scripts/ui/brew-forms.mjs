@@ -14,7 +14,7 @@ export async function verifyBrewForms(
       .getByRole("button", { name: /注ぎ回数を|評価上げる|評価下げる/ })
       .all()) {
       const box = await button.boundingBox();
-      if (!box || box.width < 44 || box.height < 44) throw new Error("Counter target below 44px");
+      if (!box || box.width < 48 || box.height < 48) throw new Error("Counter target below 48px");
     }
     const result = await new AxeBuilder({ page })
       .include("form")
@@ -159,8 +159,8 @@ export async function verifyBrewForms(
   const presetSurface = firstPourPreset.locator(":scope > span");
   await expect(presetSurface).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
   await expect(presetSurface).toHaveCSS("border-top-style", "solid");
-  await expect(presetSurface).toHaveCSS("padding-top", "2px");
-  await expect(presetSurface).toHaveCSS("font-size", "11px");
+  await expect(presetSurface).toHaveCSS("padding-top", "4px");
+  await expect(presetSurface).toHaveCSS("font-size", "12px");
   const beforePresets = count();
   await firstPourPreset.press("Enter");
   await expect(brewComment).toHaveValue("一投目ステア\n");
@@ -188,7 +188,8 @@ export async function verifyBrewForms(
       await expect(
         page.getByRole("spinbutton", { name: "注ぎ回数 (投)", exact: true }),
       ).toBeDisabled();
-      await page.getByRole("navigation").getByRole("link", { name: "設定", exact: true }).click();
+      await expect(page.getByRole("navigation")).toHaveCount(0);
+      await expect(page.getByRole("button", { name: "戻る", exact: true })).toBeDisabled();
       await expect(page).toHaveURL(/\/logs\/new/);
     },
     preserve: async () => {

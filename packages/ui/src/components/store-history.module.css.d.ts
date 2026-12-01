@@ -10,10 +10,8 @@ declare const styles: {
   readonly footnote: string;
   readonly heading: string;
   readonly helper: string;
-  readonly icon: string;
   readonly iconButton: string;
   readonly label: string;
-  readonly largeIcon: string;
   readonly links: string;
   readonly list: string;
   readonly modal: string;
@@ -24,6 +22,7 @@ declare const styles: {
   readonly overlay: string;
   readonly panel: string;
   readonly rating: string;
+  readonly ratingValue: string;
   readonly record: string;
   readonly recordButton: string;
   readonly recordTitle: string;

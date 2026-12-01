@@ -13,25 +13,11 @@
     align-items: center;
     gap: var(--cl-space-field-gap);
   }
-  .pageHeading {
-    font-size: var(--cl-font-size-heading);
-    font-weight: var(--cl-font-weight-strong);
-    color: var(--cl-color-text);
-  }
   .loading {
     display: flex;
     align-items: center;
     justify-content: center;
     min-height: var(--cl-size-state-min);
-  }
-  .spinner {
-    width: var(--cl-size-icon);
-    height: var(--cl-size-icon);
-    color: var(--cl-color-action-primary);
-  }
-  .icon {
-    width: var(--cl-size-icon);
-    height: var(--cl-size-icon);
   }
   .fallback {
     text-align: center;
@@ -44,7 +30,7 @@
   .error,
   .warning {
     padding: var(--cl-space-page-inline);
-    border-radius: var(--cl-radius-card);
+    border-radius: var(--cl-radius-control);
     color: var(--cl-color-error);
     background: var(--cl-color-error-surface);
     font-size: var(--cl-font-size-label);

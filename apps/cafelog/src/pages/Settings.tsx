@@ -1,33 +1,40 @@
-import { PageHeading } from "@yahatapp/ui";
 import { useSyncExternalStore } from "react";
 import { useLiff } from "@/hooks/useLiff";
-import { User, LogOut } from "lucide-react";
 import { Link } from "react-router-dom";
 import {
   Button,
   Card,
+  CardContent,
   CardHeader,
   CardTitle,
-  CardContent,
+  Icon,
+  PageHeading,
   SettingsAbout,
   SettingsProfile,
 } from "@yahatapp/ui";
 import { analytics } from "@/lib/analytics";
 import styles from "./content.module.css";
+
 const SettingsPage = () => {
   const { profile, relogin } = useLiff();
   const analyticsConsent = useSyncExternalStore(analytics.subscribe, analytics.getConsent);
   const isAnalyticsEnabled = analyticsConsent === "enabled";
+
   return (
     <div className={styles.page}>
       <header className={styles.titleRow}>
-        <User size={24} aria-hidden="true" />
-        <PageHeading className={styles.heading}>設定</PageHeading>
+        <Icon name="settings" size="lg" />
+        <PageHeading variant="page" className={styles.heading}>
+          設定
+        </PageHeading>
       </header>
-      <SettingsProfile profile={profile} fallbackIcon={<User size={32} />} />
-      <Link to="/stores" className={styles.recordLink}>
-        <span>お店・コーヒー記録</span>
-        <span aria-hidden="true"> ›</span>
+      <SettingsProfile profile={profile} fallbackIcon={<Icon name="settings" size="xl" />} />
+      <Link to="/stores" viewTransition className={`${styles.recordLink} ${styles.menuLink}`}>
+        <span className={styles.menuLinkLabel}>
+          <Icon name="storefront" size="md" />
+          お店・コーヒー記録
+        </span>
+        <Icon name="chevron_right" size="md" />
       </Link>
       {analytics.configured && (
         <Card>
@@ -66,7 +73,7 @@ const SettingsPage = () => {
         appName="Cafelog"
         onLogout={relogin}
         logoutLabel="ログアウト / 再ログイン"
-        logoutIcon={<LogOut size={16} aria-hidden="true" />}
+        logoutIcon={<Icon name="logout" size="xs" />}
       />
     </div>
   );

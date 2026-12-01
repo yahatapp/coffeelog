@@ -3,12 +3,16 @@ declare const styles: {
   readonly header: string;
   readonly heading: string;
   readonly listPage: string;
+  readonly menuLink: string;
+  readonly menuLinkLabel: string;
   readonly muted: string;
   readonly notFound: string;
   readonly page: string;
   readonly panel: string;
   readonly rating: string;
   readonly recentBody: string;
+  readonly recentFallback: string;
+  readonly recentRegion: string;
   readonly recordLink: string;
   readonly recordTitle: string;
   readonly section: string;

@@ -3,6 +3,7 @@ import {
   AppShell,
   BottomNavigation,
   ConsentNotice,
+  Icon,
   SessionState,
 } from "@yahatapp/ui";
 import { useEffect, useSyncExternalStore } from "react";
@@ -12,9 +13,9 @@ import {
   Outlet,
   Link,
   useLocation,
+  useMatches,
   type RouteObject,
 } from "react-router-dom";
-import { Home as HomeIcon, ClipboardList, User } from "lucide-react";
 import { LiffProvider, useLiff } from "./hooks/useLiff";
 import { CoffeeBeansIcon } from "./components/ui/CoffeeBeansIcon";
 import { analytics } from "./lib/analytics";
@@ -38,6 +39,12 @@ import NotFoundPage from "./pages/NotFound";
 const Layout = () => {
   const consent = useSyncExternalStore(analytics.subscribe, analytics.getConsent);
   const location = useLocation();
+  const matches = useMatches();
+  const routeHandle = matches.at(-1)?.handle as
+    | { title?: string; hideNavigation?: boolean; hasFab?: boolean }
+    | undefined;
+  const hideNavigation = Boolean(routeHandle?.hideNavigation);
+  const hasFab = Boolean(routeHandle?.hasFab);
 
   useEffect(() => {
     analytics.trackPage(location.pathname);
@@ -51,16 +58,41 @@ const Layout = () => {
   };
 
   const navItems = [
-    { to: "/", paths: ["/"], label: "ホーム", icon: <HomeIcon size={20} /> },
-    { to: "/beans", paths: ["/beans"], label: "豆", icon: <CoffeeBeansIcon size="sm" /> },
-    { to: "/logs", paths: ["/logs"], label: "記録", icon: <ClipboardList size={20} /> },
-    { to: "/settings", paths: ["/settings", "/stores"], label: "設定", icon: <User size={20} /> },
+    {
+      to: "/",
+      paths: ["/"],
+      label: "ホーム",
+      icon: <Icon name="home" size="lg" />,
+      activeIcon: <Icon name="home" size="lg" filled />,
+    },
+    {
+      to: "/beans",
+      paths: ["/beans"],
+      label: "豆",
+      icon: <CoffeeBeansIcon size="md" />,
+      activeIcon: <CoffeeBeansIcon size="md" filled />,
+    },
+    {
+      to: "/logs",
+      paths: ["/logs"],
+      label: "記録",
+      icon: <Icon name="coffee" size="lg" />,
+      activeIcon: <Icon name="coffee" size="lg" filled />,
+    },
+    {
+      to: "/settings",
+      paths: ["/settings", "/stores"],
+      label: "設定",
+      icon: <Icon name="settings" size="lg" />,
+      activeIcon: <Icon name="settings" size="lg" filled />,
+    },
   ];
 
   return (
     <AppNavigation app="Brewlog">
       <AppShell
-        textTone={location.pathname === "/" ? "neutral" : "default"}
+        hideNavigation={hideNavigation}
+        hasFab={hasFab}
         banner={
           analytics.configured && consent === null ? (
             <ConsentNotice
@@ -78,9 +110,10 @@ const Layout = () => {
                 label: item.label,
                 active: isTabActive(item.paths),
                 icon: item.icon,
+                activeIcon: item.activeIcon,
               };
             })}
-            renderLink={(item, props) => <Link to={item.href} {...props} />}
+            renderLink={(item, props) => <Link to={item.href} viewTransition {...props} />}
           />
         }
       >
@@ -95,14 +128,30 @@ const routes: RouteObject[] = [
     element: <Layout />,
     children: [
       { path: "/", element: <HomePage />, handle: { title: "ホーム" } },
-      { path: "/beans", element: <BeansPage />, handle: { title: "豆一覧" } },
-      { path: "/beans/new", element: <AddBeanPage />, handle: { title: "豆を登録" } },
+      { path: "/beans", element: <BeansPage />, handle: { title: "豆一覧", hasFab: true } },
+      {
+        path: "/beans/new",
+        element: <AddBeanPage />,
+        handle: { title: "豆を登録", hideNavigation: true },
+      },
       { path: "/beans/:id", element: <BeanDetailPage />, handle: { title: "豆の詳細" } },
-      { path: "/beans/:id/edit", element: <EditBeanPage />, handle: { title: "豆を編集" } },
-      { path: "/logs", element: <LogsPage />, handle: { title: "抽出履歴" } },
-      { path: "/logs/new", element: <AddLogPage />, handle: { title: "抽出を記録する" } },
+      {
+        path: "/beans/:id/edit",
+        element: <EditBeanPage />,
+        handle: { title: "豆を編集", hideNavigation: true },
+      },
+      { path: "/logs", element: <LogsPage />, handle: { title: "抽出履歴", hasFab: true } },
+      {
+        path: "/logs/new",
+        element: <AddLogPage />,
+        handle: { title: "抽出を記録する", hideNavigation: true },
+      },
       { path: "/logs/:id", element: <LogDetailPage />, handle: { title: "抽出記録詳細" } },
-      { path: "/logs/:id/edit", element: <EditLogPage />, handle: { title: "抽出記録を編集" } },
+      {
+        path: "/logs/:id/edit",
+        element: <EditLogPage />,
+        handle: { title: "抽出記録を編集", hideNavigation: true },
+      },
       { path: "/stores", element: <StoresPage />, handle: { title: "お店" } },
       { path: "/stores/:id", element: <StoreDetailPage />, handle: { title: "お店の詳細" } },
       { path: "/settings", element: <SettingsPage />, handle: { title: "設定" } },

@@ -1,12 +1,17 @@
 :root {
+  color-scheme: light;
   font-family: var(--cl-font-body);
   font-size: var(--cl-font-size-body);
   line-height: var(--cl-line-height-body);
   color: var(--cl-color-text);
   background: var(--cl-color-surface);
-  font-synthesis: none;
+  font-synthesis: weight;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  scroll-padding-block-end: calc(
+    var(--cl-size-nav) + env(safe-area-inset-bottom) + var(--cl-space-page-inline)
+  );
 }
 body {
   min-width: 320px;
@@ -16,8 +21,8 @@ body {
   width: 100%;
 }
 :focus-visible {
-  outline: 2px solid var(--cl-color-focus);
-  outline-offset: 2px;
+  outline: var(--cl-focus-width) solid var(--cl-color-focus);
+  outline-offset: var(--cl-focus-offset);
 }
 input[type="date"] {
   -webkit-appearance: none;
@@ -44,7 +49,11 @@ input[type="date"]::-webkit-datetime-edit {
 }
 input[type="date"]::-webkit-calendar-picker-indicator {
   position: absolute;
-  inset-inline-end: var(--cl-space-field-gap);
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
 }
 input::-webkit-outer-spin-button,
 input::-webkit-inner-spin-button {
@@ -54,21 +63,50 @@ input::-webkit-inner-spin-button {
 input[type="number"] {
   -moz-appearance: textfield;
 }
+@keyframes cl-view-transition-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@keyframes cl-view-transition-in {
+  0%,
+  30% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+::view-transition-old(root) {
+  animation: cl-view-transition-out var(--cl-motion-exit) var(--cl-easing-standard) both;
+}
+::view-transition-new(root) {
+  animation: cl-view-transition-in var(--cl-motion-enter) var(--cl-easing-standard) both;
+}
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
     scroll-behavior: auto !important;
+    animation-delay: 0ms !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
+    transition-delay: 0ms !important;
     transition-duration: 0.01ms !important;
   }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
 }
-
-:root {
-  scroll-padding-block-end: calc(
-    var(--cl-size-nav) + env(safe-area-inset-bottom) + var(--cl-space-page-inline)
-  );
+@media (forced-colors: active) {
+  :focus-visible {
+    outline: var(--cl-focus-width) solid Highlight;
+    outline-offset: var(--cl-focus-offset);
+  }
 }
 #root main :where(button, input, select, textarea, a, [tabindex]) {
   scroll-margin-block-start: var(--cl-space-page-inline);

@@ -15,11 +15,6 @@
   .toolbar {
     justify-content: space-between;
   }
-  .pageTitle {
-    font-size: var(--cl-font-size-section-title);
-    font-weight: var(--cl-font-weight-medium);
-    color: var(--cl-color-action-primary);
-  }
   .overview {
     display: flex;
     flex-direction: column;
@@ -38,39 +33,20 @@
     font-size: var(--cl-font-size-helper);
     color: var(--cl-color-text-muted);
   }
+  .date {
+    font-variant-numeric: tabular-nums;
+  }
   .badges {
     display: flex;
     align-items: center;
     gap: var(--cl-space-field-gap);
   }
-  .hot,
-  .iced,
-  .rating {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--cl-space-tight);
-    padding: var(--cl-space-tight) var(--cl-space-field-gap);
-    border-radius: var(--cl-radius-action);
-    font-size: var(--cl-font-size-helper);
-    font-weight: var(--cl-font-weight-medium);
-  }
-  .hot {
-    color: var(--cl-color-temperature-hot);
-    background: var(--cl-color-temperature-hot-surface);
-  }
-  .iced {
-    color: var(--cl-color-temperature-iced);
-    background: var(--cl-color-temperature-iced-surface);
-  }
-  .rating {
-    color: var(--cl-color-rating);
-    background: var(--cl-color-warning-surface);
-  }
-  .rating > svg {
-    fill: currentColor;
+  .ratingValue {
+    font-variant-numeric: tabular-nums;
   }
   .ratingMax {
-    font-weight: normal;
+    font-weight: var(--cl-font-weight-regular);
+    font-variant-numeric: tabular-nums;
   }
   .beanLink {
     display: flex;
@@ -83,8 +59,10 @@
     background: var(--cl-color-surface-tonal);
     color: var(--cl-color-action-primary);
   }
-  .beanLink:hover {
-    background: var(--cl-color-action-secondary-hover);
+  @media (hover: hover) {
+    .beanLink:hover {
+      background: var(--cl-color-action-secondary-hover);
+    }
   }
   .beanLink:focus-visible {
     outline: var(--cl-focus-width) solid var(--cl-color-focus);
@@ -147,7 +125,7 @@
   }
   .unit {
     font-size: var(--cl-font-size-helper);
-    font-weight: normal;
+    font-weight: var(--cl-font-weight-regular);
   }
   .details {
     display: flex;
@@ -176,12 +154,13 @@
   .detailRow > dd {
     text-align: end;
     font-weight: var(--cl-font-weight-medium);
+    font-variant-numeric: tabular-nums;
   }
   .secondary {
     display: block;
     color: var(--cl-color-text-muted);
     font-size: var(--cl-font-size-helper);
-    font-weight: normal;
+    font-weight: var(--cl-font-weight-regular);
   }
   .note {
     font-size: var(--cl-font-size-label);

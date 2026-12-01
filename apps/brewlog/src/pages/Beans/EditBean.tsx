@@ -1,12 +1,17 @@
-import { PageHeading, PageStatus, useAppBack } from "@yahatapp/ui";
-import { Loading } from "@yahatapp/ui";
+import {
+  Icon,
+  Loading,
+  PageHeading,
+  PageStatus,
+  useAppBack,
+  useUnsavedChanges,
+} from "@yahatapp/ui";
 import styles from "../form-page.module.css";
 import { mutationNotices } from "@/lib/mutationNotices";
-import { useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useForm } from "@tanstack/react-form";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useNavigate, useParams } from "react-router-dom";
-import { ArrowLeft, Save } from "lucide-react";
 import { beanUpdateSchema } from "@/contracts";
 import { beanQueries, mutations, queryKeys } from "@/lib/queries";
 import { toBeanUpdateInput, type BeanFormValues } from "@/lib/form-values";
@@ -20,6 +25,8 @@ const EditBean = () => {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const beanQuery = useQuery(beanQueries.detail(id ?? ""));
+  const saved = useRef(false);
+  const initializedBeanId = useRef<string | null>(null);
   const updateMutation = useMutation({
     meta: mutationNotices.updateBean,
     mutationFn: (values: BeanFormValues) => {
@@ -45,10 +52,11 @@ const EditBean = () => {
       await queryClient.invalidateQueries({
         queryKey: queryKeys.logs,
       });
+      saved.current = true;
       void navigate("/beans");
     },
   });
-  const defaultValues: BeanFormValues = {
+  const [defaultValues] = useState<BeanFormValues>(() => ({
     name: "",
     coffeeType: "regular",
     origin: "",
@@ -68,7 +76,8 @@ const EditBean = () => {
     note: "",
     version: "",
     isArchived: false,
-  };
+  }));
+  const initialValues = useRef(defaultValues);
   const form = useForm({
     defaultValues,
     onSubmit: async ({ value }) => {
@@ -77,7 +86,9 @@ const EditBean = () => {
   });
   useEffect(() => {
     if (!beanQuery.data) return;
-    form.reset({
+    if (initializedBeanId.current === beanQuery.data.id) return;
+    initializedBeanId.current = beanQuery.data.id;
+    const loadedValues: BeanFormValues = {
       name: beanQuery.data.name,
       coffeeType: beanQuery.data.coffeeType,
       origin: beanQuery.data.origin ?? "",
@@ -97,8 +108,15 @@ const EditBean = () => {
       note: beanQuery.data.note ?? "",
       version: beanQuery.data.version ?? "",
       isArchived: beanQuery.data.isArchived,
-    });
+    };
+    initialValues.current = loadedValues;
+    form.reset(loadedValues);
   }, [beanQuery.data, form]);
+  const { confirmation } = useUnsavedChanges(
+    () => JSON.stringify(form.state.values) !== JSON.stringify(initialValues.current),
+    () => form.state.isSubmitting || updateMutation.isPending,
+    saved,
+  );
   if (beanQuery.isPending) {
     return (
       <PageStatus>
@@ -119,11 +137,18 @@ const EditBean = () => {
   return (
     <div className={styles.page}>
       <div className={styles.row}>
-        <Button variant="ghost" size="icon" onClick={goBack} aria-label="戻る">
-          <ArrowLeft size={20} aria-hidden={true} />
+        <Button
+          variant="ghost"
+          size="icon"
+          onClick={goBack}
+          aria-label="戻る"
+          disabled={updateMutation.isPending}
+        >
+          <Icon name="arrow_back" size="md" />
         </Button>
-        <PageHeading className={styles.pageHeading}>豆の編集</PageHeading>
+        <PageHeading variant="toolbar">豆の編集</PageHeading>
       </div>
+      {confirmation}
 
       <form
         onSubmit={(event) => {
@@ -153,7 +178,7 @@ const EditBean = () => {
             "保存中..."
           ) : (
             <>
-              <Save size={18} className={styles.icon} aria-hidden={true} />
+              <Icon name="check" size="sm" />
               変更を保存する
             </>
           )}

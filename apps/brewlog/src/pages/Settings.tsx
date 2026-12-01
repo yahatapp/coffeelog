@@ -1,4 +1,3 @@
-import { PageHeading } from "@yahatapp/ui";
 import { useSyncExternalStore } from "react";
 import {
   Button,
@@ -6,7 +5,9 @@ import {
   CardHeader,
   CardTitle,
   ErrorState,
+  Icon,
   Loading,
+  PageHeading,
   SettingsAbout,
   SettingsProfile,
 } from "@yahatapp/ui";
@@ -14,7 +15,6 @@ import styles from "./content.module.css";
 import menuStyles from "./settings.module.css";
 import { useQuery } from "@tanstack/react-query";
 import { Link, useNavigate } from "react-router-dom";
-import { User, LogOut, ChevronRight, Settings2 } from "lucide-react";
 import { useLiff } from "../hooks/useLiff";
 import { Card } from "../components/ui/card";
 import { dripperQueries, grinderQueries } from "@/lib/queries";
@@ -37,11 +37,9 @@ const Settings = () => {
   };
   return (
     <div className={[styles.stack, styles.separated].join(" ")}>
-      <PageHeading className={[styles.heading, styles.strong, styles.accent].join(" ")}>
-        設定
-      </PageHeading>
+      <PageHeading variant="page">設定</PageHeading>
 
-      <SettingsProfile profile={profile} fallbackIcon={<User size={32} />} />
+      <SettingsProfile profile={profile} fallbackIcon={<Icon name="coffee" size="lg" />} />
 
       {isLoading && <Loading label="器具を読み込み中" />}
       {(drippersQuery.isError || grindersQuery.isError) && (
@@ -56,7 +54,7 @@ const Settings = () => {
       {/* Equipment manager section */}
       <section className={styles.fieldStack}>
         <div className={styles.row}>
-          <Settings2 size={16} className={styles.accent} />
+          <Icon name="tune" size="xs" className={styles.accent} />
           <h2 className={[styles.body, styles.strong, styles.accent].join(" ")}>器具マスタ管理</h2>
         </div>
         <Card>
@@ -68,10 +66,10 @@ const Settings = () => {
             >
               <span className={styles.foreground}>ドリッパー管理</span>
               <div className={styles.row}>
-                <span className={[styles.helper, styles.muted].join(" ")}>
+                <span className={[styles.helper, styles.muted, styles.tabular].join(" ")}>
                   {isLoading ? "-" : drippers.length}個
                 </span>
-                <ChevronRight size={16} className={styles.muted} />
+                <Icon name="chevron_right" size="xs" className={styles.muted} />
               </div>
             </button>
             <button
@@ -81,10 +79,10 @@ const Settings = () => {
             >
               <span className={styles.foreground}>グラインダー管理</span>
               <div className={styles.row}>
-                <span className={[styles.helper, styles.muted].join(" ")}>
+                <span className={[styles.helper, styles.muted, styles.tabular].join(" ")}>
                   {isLoading ? "-" : grinders.length}個
                 </span>
-                <ChevronRight size={16} className={styles.muted} />
+                <Icon name="chevron_right" size="xs" className={styles.muted} />
               </div>
             </button>
           </div>
@@ -93,6 +91,7 @@ const Settings = () => {
 
       <Link
         to="/stores"
+        viewTransition
         className={[
           styles.surface,
           styles.border,
@@ -106,7 +105,7 @@ const Settings = () => {
         ].join(" ")}
       >
         <span>お店・コーヒー記録</span>
-        <span aria-hidden="true">›</span>
+        <Icon name="chevron_right" size="xs" />
       </Link>
 
       {analytics.configured && (
@@ -146,7 +145,7 @@ const Settings = () => {
       <SettingsAbout
         appName="Brewlog"
         onLogout={handleLogout}
-        logoutIcon={<LogOut size={16} aria-hidden="true" />}
+        logoutIcon={<Icon name="logout" size="xs" />}
       />
     </div>
   );

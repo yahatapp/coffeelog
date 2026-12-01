@@ -1,6 +1,5 @@
 declare const styles: {
   readonly close: string;
-  readonly closeIcon: string;
   readonly content: string;
   readonly description: string;
   readonly error: string;

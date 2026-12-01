@@ -11,7 +11,7 @@
     height: var(--cl-size-brand-icon);
   }
   .large {
-    width: var(--cl-size-target-min);
-    height: var(--cl-size-target-min);
+    width: var(--cl-size-icon-lg);
+    height: var(--cl-size-icon-lg);
   }
 }

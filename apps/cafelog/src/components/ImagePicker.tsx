@@ -1,10 +1,11 @@
 import { useEffect, useId, useRef, useState } from "react";
-import { Camera, Plus, X } from "lucide-react";
-import { Button } from "@yahatapp/ui";
+import { Button, Icon } from "@yahatapp/ui";
 import { ImagePreview } from "./ImagePreview";
 import { analytics } from "@/lib/analytics";
 import styles from "./image-picker.module.css";
+
 export type SelectedImage = { file: File; previewUrl: string };
+
 export const ImagePicker = ({
   images,
   onChange,
@@ -20,13 +21,17 @@ export const ImagePicker = ({
   const input = useRef<HTMLInputElement>(null);
   const imagesRef = useRef(images);
   const [previewIndex, setPreviewIndex] = useState<number | null>(null);
+  const previewTriggerRef = useRef<HTMLButtonElement | null>(null);
+
   useEffect(() => {
     imagesRef.current = images;
   }, [images]);
+
   useEffect(
     () => () => imagesRef.current.forEach((image) => URL.revokeObjectURL(image.previewUrl)),
     [],
   );
+
   const select = (files: FileList | null) => {
     if (!files) return;
     onError(null);
@@ -38,17 +43,20 @@ export const ImagePicker = ({
     if (additions.length > 0) analytics.trackEvent("photo_add");
     onChange([...images, ...additions]);
   };
+
   const remove = (index: number) => {
     onError(null);
     URL.revokeObjectURL(images[index].previewUrl);
     onChange(images.toSpliced(index, 1));
   };
+
   const preview = previewIndex === null ? null : images[previewIndex];
+
   return (
     <section className={styles.root} aria-labelledby={`${id}-heading`}>
       <div className={styles.header}>
         <h2 id={`${id}-heading`} className={styles.heading}>
-          <Camera size={15} aria-hidden="true" />
+          <Icon name="photo_camera" size="xs" />
           写真
         </h2>
         <span className={styles.count} aria-live="polite">
@@ -62,7 +70,10 @@ export const ImagePicker = ({
               type="button"
               className={styles.preview}
               aria-label={`選択した写真 ${index + 1} を拡大表示`}
-              onClick={() => setPreviewIndex(index)}
+              onClick={(event) => {
+                previewTriggerRef.current = event.currentTarget;
+                setPreviewIndex(index);
+              }}
             >
               <img
                 src={image.previewUrl}
@@ -78,7 +89,7 @@ export const ImagePicker = ({
                 onClick={() => remove(index)}
                 aria-label={`写真 ${index + 1} を削除`}
               >
-                <X size={18} aria-hidden="true" />
+                <Icon name="close" size="sm" />
               </Button>
             </div>
           </div>
@@ -91,7 +102,7 @@ export const ImagePicker = ({
             aria-label="写真を追加"
             aria-describedby={`${id}-hint`}
           >
-            <Plus size={22} aria-hidden="true" />
+            <Icon name="add_a_photo" size="lg" />
             <span>追加</span>
           </button>
         )}
@@ -113,13 +124,18 @@ export const ImagePicker = ({
       <p id={`${id}-hint`} className={styles.hint}>
         写真は保存時に、端末内で長辺1600px・JPEG（1MB以下）に縮小します。
       </p>
-      {preview && (
-        <ImagePreview
-          url={preview.previewUrl}
-          label={`選択した写真 ${(previewIndex ?? 0) + 1} のプレビュー`}
-          onClose={() => setPreviewIndex(null)}
-        />
-      )}
+      <ImagePreview
+        preview={
+          preview
+            ? {
+                url: preview.previewUrl,
+                label: `選択した写真 ${(previewIndex ?? 0) + 1} のプレビュー`,
+              }
+            : null
+        }
+        returnFocus={previewTriggerRef}
+        onClose={() => setPreviewIndex(null)}
+      />
     </section>
   );
 };

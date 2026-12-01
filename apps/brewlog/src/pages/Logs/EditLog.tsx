@@ -1,21 +1,23 @@
-import { PageStatus } from "@yahatapp/ui";
 import {
+  PageStatus,
   FormNotice,
+  Icon,
   focusFirstInvalidField,
   useUnsavedChanges,
   PageHeading,
   useAppBack,
   usePreviousAppPath,
+  Loading,
+  ErrorState,
+  EmptyState,
 } from "@yahatapp/ui";
 import { validateBrewLog } from "@/lib/brew-log-validation";
-import { Loading, ErrorState, EmptyState } from "@yahatapp/ui";
 import styles from "../form-page.module.css";
 import { mutationNotices } from "@/lib/mutationNotices";
 import { useRef, useState } from "react";
 import { useForm } from "@tanstack/react-form";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useNavigate, useParams } from "react-router-dom";
-import { ArrowLeft, Save } from "lucide-react";
 import { logUpdateSchema } from "@/contracts";
 import { BrewLogFields } from "@/components/forms/BrewLogFields";
 import { Button } from "@/components/ui/button";
@@ -168,9 +170,9 @@ const EditLogForm = ({
           aria-label="戻る"
           disabled={updateMutation.isPending}
         >
-          <ArrowLeft size={20} aria-hidden={true} />
+          <Icon name="arrow_back" size="md" />
         </Button>
-        <PageHeading className={styles.pageHeading}>抽出記録を編集</PageHeading>
+        <PageHeading variant="toolbar">抽出記録を編集</PageHeading>
       </div>
 
       {confirmation}
@@ -235,7 +237,7 @@ const EditLogForm = ({
               "保存中..."
             ) : (
               <>
-                <Save size={18} className={styles.icon} aria-hidden={true} />
+                <Icon name="check" size="sm" />
                 変更を保存する
               </>
             )}

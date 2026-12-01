@@ -1,5 +1,7 @@
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { Card, CardContent } from "./card";
+import { ConfirmDialog } from "./form-behavior";
+import { Icon } from "./icons";
 import styles from "./settings-sections.module.css";
 
 type SettingsProfileProps = {
@@ -42,6 +44,8 @@ export function SettingsAbout({
   logoutIcon,
   logoutLabel = "ログアウト",
 }: SettingsAboutProps) {
+  const [confirmLogoutOpen, setConfirmLogoutOpen] = useState(false);
+
   return (
     <section className={styles.about}>
       <h2 className={styles.caption}>アプリについて</h2>
@@ -51,7 +55,7 @@ export function SettingsAbout({
             <li className={styles.item} key={label}>
               <button className={styles.action} type="button" disabled>
                 {label}
-                <span aria-hidden="true">›</span>
+                <Icon name="chevron_right" size="md" />
               </button>
             </li>
           ))}
@@ -59,7 +63,7 @@ export function SettingsAbout({
             <button
               className={`${styles.action} ${styles.logout}`}
               type="button"
-              onClick={onLogout}
+              onClick={() => setConfirmLogoutOpen(true)}
             >
               {logoutIcon}
               {logoutLabel}
@@ -68,6 +72,18 @@ export function SettingsAbout({
         </ul>
       </Card>
       <p className={styles.version}>{appName} v0.1.0</p>
+      <ConfirmDialog
+        open={confirmLogoutOpen}
+        onOpenChange={setConfirmLogoutOpen}
+        title={`${logoutLabel}しますか？`}
+        description="再度利用するにはログインが必要になります。"
+        confirmLabel={logoutLabel}
+        confirmVariant="danger"
+        onConfirm={() => {
+          setConfirmLogoutOpen(false);
+          onLogout();
+        }}
+      />
     </section>
   );
 }

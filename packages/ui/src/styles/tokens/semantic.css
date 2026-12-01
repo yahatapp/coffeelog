@@ -1,74 +1,200 @@
 :root {
-  --cl-font-body: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
-  --cl-font-size-body: 1rem;
-  --cl-font-size-label: 0.875rem;
-  --cl-font-size-helper: 0.75rem;
-  --cl-font-size-caption: 0.6875rem;
+  /* Typography: Font families */
+  --cl-font-plain:
+    -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP",
+    "Yu Gothic UI", "Meiryo", system-ui, sans-serif;
+  --cl-font-brand: var(--cl-font-plain);
+  --cl-font-body: var(--cl-font-plain);
+
+  /* Typography: M3 Type Scale */
+  --cl-font-size-headline-small: 1.5rem;
+  --cl-font-size-title-large: 1.375rem;
+  --cl-font-size-title-medium: 1rem;
+  --cl-font-size-title-small: 0.875rem;
+  --cl-font-size-body-large: 1rem;
+  --cl-font-size-body-medium: 0.875rem;
+  --cl-font-size-body-small: 0.75rem;
+  --cl-font-size-label-large: 0.875rem;
+  --cl-font-size-label-medium: 0.75rem;
+  --cl-font-size-label-small: 0.6875rem;
+
+  /* Typography: Backward-compatible font size aliases */
+  --cl-font-size-page-title: var(--cl-font-size-headline-small);
+  --cl-font-size-section-title: 1.25rem;
+  --cl-font-size-heading: 1.125rem;
+  --cl-font-size-body: var(--cl-font-size-body-large);
+  --cl-font-size-label: var(--cl-font-size-label-large);
+  --cl-font-size-helper: var(--cl-font-size-body-small);
+  --cl-font-size-caption: var(--cl-font-size-label-small);
+
+  /* Typography: Weights, line heights, tracking */
+  --cl-font-weight-regular: 400;
+  --cl-font-weight-medium: 500;
+  --cl-font-weight-semibold: 600;
+  --cl-font-weight-strong: 700;
+  --cl-line-height-tight: 1.25;
+  --cl-line-height-heading: 1.35;
   --cl-line-height-body: 1.5;
-  --cl-space-page-inline: var(--cl-ref-space-4);
+  --cl-line-height-prose: 1.65;
+  --cl-tracking-tight: 0;
+  --cl-tracking-normal: 0.01em;
+  --cl-tracking-wide: 0.03em;
+
+  /* Spacing */
+  --cl-space-tight: var(--cl-ref-space-1);
   --cl-space-field-gap: var(--cl-ref-space-2);
+  --cl-space-slider-inline: var(--cl-ref-space-3);
+  --cl-space-page-inline: var(--cl-ref-space-4);
   --cl-space-section-gap: var(--cl-ref-space-6);
+
+  /* Sizing */
   --cl-size-content-max: 28rem;
-  --cl-size-target-min: 2.75rem;
+  --cl-size-target-min: 3rem;
   --cl-size-input: 2.75rem;
   --cl-size-nav: 4.5rem;
-  --cl-radius-control: var(--cl-ref-radius-sm);
-  --cl-radius-card: var(--cl-ref-radius-md);
-  --cl-radius-action: var(--cl-ref-radius-pill);
-  --cl-motion-fast: var(--cl-ref-duration-fast);
-  --cl-motion-normal: var(--cl-ref-duration-normal);
-  --cl-layer-nav: 20;
-  --cl-layer-overlay: 50;
-  --cl-layer-notice: 100;
-  --cl-border-width: 1px;
   --cl-size-textarea-min: 6rem;
-  --cl-focus-width: 2px;
-  --cl-focus-offset: 2px;
-  --cl-font-weight-medium: 600;
-  --cl-opacity-disabled: 0.6;
-  --cl-font-size-heading: 1.125rem;
-  --cl-font-weight-strong: 700;
-  --cl-space-tight: var(--cl-ref-space-1);
-  --cl-shadow-card: 0 1px 3px rgb(0 0 0 / 10%);
-  --cl-color-surface: #f5f5f5;
-  --cl-color-background: var(--cl-color-surface);
-  --cl-color-surface-container-lowest: #ffffff;
-  --cl-color-on-surface: #242424;
-  --cl-color-on-surface-variant: #595959;
-  --cl-color-temperature-hot: #9a3412;
-  --cl-color-temperature-hot-surface: #fff7ed;
-  --cl-color-temperature-iced: #1e40af;
-  --cl-color-temperature-iced-surface: #eff6ff;
-  --cl-motion-loading: 1s;
   --cl-size-notice-max: 75dvh;
   --cl-size-dialog-max: 85dvh;
   --cl-size-viewport: 100dvh;
   --cl-size-nav-icon: 2rem;
   --cl-size-state-min: 16rem;
+  --cl-size-icon-xs: 1rem;
+  --cl-size-icon-sm: 1.125rem;
   --cl-size-icon: 1.25rem;
-  --cl-size-icon-small: 1rem;
-  --cl-size-icon-large: 1.5rem;
+  --cl-size-icon-md: 1.5rem;
+  --cl-size-icon-lg: 2.75rem;
+  --cl-size-icon-small: var(--cl-size-icon-xs);
+  --cl-size-icon-large: var(--cl-size-icon-md);
   --cl-size-icon-action-large: 3.5rem;
-  --cl-space-slider-inline: var(--cl-ref-space-3);
+  --cl-size-spinner: 2.75rem;
+  --cl-size-spinner-border: 2px;
+  --cl-size-dot-sm: 0.25rem;
+  --cl-size-dot: 0.5rem;
   --cl-size-slider-thumb: 1.25rem;
   --cl-size-slider-track: 0.5rem;
   --cl-size-slider-labels: 2.5rem;
-  --cl-font-size-page-title: 1.5rem;
-  --cl-font-size-section-title: 1.25rem;
-  --cl-color-rating: #854d0e;
-  --cl-color-error-hover: #7f1d1d;
   --cl-size-flag-small: 0.75rem;
   --cl-size-flag-medium: 1rem;
   --cl-size-flag-large: 1.5rem;
+  --cl-size-avatar: 5rem;
+  --cl-size-brand-icon: 1.5rem;
+  --cl-size-floating-action: 3.5rem;
+
+  /* Borders & Focus */
+  --cl-border-width: 1px;
+  --cl-focus-width: 3px;
+  --cl-focus-offset: 2px;
+
+  /* Shape */
+  --cl-radius-none: var(--cl-ref-radius-none);
+  --cl-radius-checkbox: var(--cl-ref-radius-checkbox);
+  --cl-radius-xs: var(--cl-ref-radius-xs);
+  --cl-radius-field: var(--cl-ref-radius-xs);
+  --cl-radius-control-inner: var(--cl-ref-radius-xs);
+  --cl-radius-chip: var(--cl-ref-radius-sm);
+  --cl-radius-control: var(--cl-ref-radius-sm);
+  --cl-radius-md: var(--cl-ref-radius-md);
+  --cl-radius-card: var(--cl-ref-radius-lg);
+  --cl-radius-dialog: var(--cl-ref-radius-xl);
+  --cl-radius-action: var(--cl-ref-radius-full);
+
+  /* Motion */
+  --cl-motion-fast: var(--cl-ref-duration-short3);
+  --cl-motion-normal: var(--cl-ref-duration-short4);
+  --cl-motion-standard: var(--cl-ref-duration-medium1);
+  --cl-motion-enter: var(--cl-ref-duration-medium2);
+  --cl-motion-exit: var(--cl-ref-duration-short4);
+  --cl-motion-loading: var(--cl-ref-duration-extra-long4);
+  --cl-easing-standard: var(--cl-ref-easing-standard);
+  --cl-easing-standard-enter: var(--cl-ref-easing-standard-decelerate);
+  --cl-easing-standard-exit: var(--cl-ref-easing-standard-accelerate);
+  --cl-easing-emphasized: var(--cl-ref-easing-emphasized);
+  --cl-easing-enter: var(--cl-ref-easing-emphasized-decelerate);
+  --cl-easing-exit: var(--cl-ref-easing-emphasized-accelerate);
+  --cl-easing-linear: var(--cl-ref-easing-linear);
+
+  /* Elevation & Layer */
+  --cl-elevation-0: var(--cl-ref-elevation-0);
+  --cl-elevation-1: var(--cl-ref-elevation-1);
+  --cl-elevation-2: var(--cl-ref-elevation-2);
+  --cl-elevation-3: var(--cl-ref-elevation-3);
+  --cl-elevation-4: var(--cl-ref-elevation-4);
+  --cl-elevation-5: var(--cl-ref-elevation-5);
+  --cl-shadow-card: var(--cl-elevation-1);
+  --cl-layer-nav: 20;
+  --cl-layer-floating: 30;
+  --cl-layer-popover: 40;
+  --cl-layer-scrim: 50;
+  --cl-layer-overlay: 60;
+  --cl-layer-notice: 100;
+
+  /* Interaction State Layers & Disabled */
+  --cl-state-hover-opacity: 0.08;
+  --cl-state-focus-opacity: 0.1;
+  --cl-state-pressed-opacity: 0.1;
+  --cl-state-dragged-opacity: 0.16;
+  --cl-state-hover-percent: 8%;
+  --cl-state-focus-percent: 10%;
+  --cl-state-pressed-percent: 10%;
+  --cl-state-dragged-percent: 16%;
+  --cl-opacity-disabled: 0.6;
+  --cl-opacity-disabled-container: 0.12;
+  --cl-opacity-disabled-content: 0.38;
+
+  /* Shared Neutral, State Layer & Domain Colors (Light scheme) */
+  --cl-color-surface: #f5f5f5;
+  --cl-color-background: var(--cl-color-surface);
+  --cl-color-on-surface: #242424;
+  --cl-color-on-surface-variant: #595959;
+  --cl-color-scrim: rgb(0 0 0 / 32%);
+  --cl-color-overlay: var(--cl-color-scrim);
+  --cl-color-state-hover: color-mix(in srgb, var(--cl-color-on-surface) 8%, transparent);
+  --cl-color-state-focus: color-mix(in srgb, var(--cl-color-on-surface) 10%, transparent);
+  --cl-color-state-pressed: color-mix(in srgb, var(--cl-color-on-surface) 10%, transparent);
+  --cl-color-state-dragged: color-mix(in srgb, var(--cl-color-on-surface) 16%, transparent);
+  --cl-color-state-primary-hover: color-mix(
+    in srgb,
+    var(--cl-color-action-primary) 8%,
+    transparent
+  );
+  --cl-color-state-primary-pressed: color-mix(
+    in srgb,
+    var(--cl-color-action-primary) 10%,
+    transparent
+  );
+  --cl-color-primary-container-hover: color-mix(
+    in srgb,
+    var(--cl-color-on-primary-container) 8%,
+    var(--cl-color-primary-container)
+  );
+  --cl-color-primary-container-pressed: color-mix(
+    in srgb,
+    var(--cl-color-on-primary-container) 10%,
+    var(--cl-color-primary-container)
+  );
+  --cl-color-tertiary-container-hover: color-mix(
+    in srgb,
+    var(--cl-color-on-tertiary-container) 8%,
+    var(--cl-color-tertiary-container)
+  );
+  --cl-color-tertiary-container-pressed: color-mix(
+    in srgb,
+    var(--cl-color-on-tertiary-container) 10%,
+    var(--cl-color-tertiary-container)
+  );
+  --cl-color-disabled-container: color-mix(in srgb, var(--cl-color-on-surface) 12%, transparent);
+  --cl-color-disabled-content: color-mix(in srgb, var(--cl-color-on-surface) 38%, transparent);
+  --cl-color-temperature-hot: #9a3412;
+  --cl-color-temperature-hot-surface: #fff7ed;
+  --cl-color-temperature-iced: #1e40af;
+  --cl-color-temperature-iced-surface: #eff6ff;
+  --cl-color-rating: #854d0e;
+  --cl-color-error-hover: #7f1d1d;
   --cl-color-roast-light: #d4a373;
   --cl-color-roast-medium-light: #b5835a;
   --cl-color-roast-medium: #9c6644;
   --cl-color-roast-medium-dark: #7f4f24;
   --cl-color-roast-dark: #582f0e;
-  --cl-size-avatar: 5rem;
-  --cl-size-brand-icon: 1.5rem;
   --cl-color-media-surface: #111827;
   --cl-color-on-media: #ffffff;
-  --cl-size-floating-action: 3.5rem;
-  --cl-layer-floating: 10;
 }

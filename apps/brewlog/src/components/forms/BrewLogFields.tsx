@@ -1,7 +1,6 @@
 import styles from "./forms.module.css";
 import { getFirstValidationError } from "./formValidation";
-import { Checkbox, ChipButton, Field, Label, Select, Textarea } from "@yahatapp/ui";
-import { Minus, Plus, Star } from "lucide-react";
+import { Checkbox, ChipButton, Field, Icon, Label, Select, Textarea } from "@yahatapp/ui";
 import { Button, cn } from "../ui/button";
 import { Input } from "../ui/input";
 import { Card } from "../ui/card";
@@ -133,7 +132,7 @@ export const BrewLogFields = ({
                   >
                     {(control) =>
                       isFetchingMasters ? (
-                        <div className={styles.placeholder} />
+                        <div className={styles.placeholder} aria-busy="true" />
                       ) : (
                         <Select
                           {...control}
@@ -208,7 +207,7 @@ export const BrewLogFields = ({
                   >
                     {(control) =>
                       isFetchingMasters ? (
-                        <div className={styles.placeholder} />
+                        <div className={styles.placeholder} aria-busy="true" />
                       ) : (
                         <Select
                           {...control}
@@ -250,7 +249,7 @@ export const BrewLogFields = ({
                 {(control) => (
                   <>
                     {isFetchingMasters ? (
-                      <div className={styles.placeholder} />
+                      <div className={styles.placeholder} aria-busy="true" />
                     ) : (
                       <form.Field name="grinderId">
                         {(field) => (
@@ -285,7 +284,10 @@ export const BrewLogFields = ({
                     label={
                       <>
                         挽き目 (クリック数:{" "}
-                        <span className={styles.strong}>{field.state.value}</span>)
+                        <span className={cn(styles.strong, styles.tabular)}>
+                          {field.state.value}
+                        </span>
+                        )
                       </>
                     }
                     valueDescription={getGrindLabel(field.state.value, selectedGrinder)}
@@ -317,7 +319,8 @@ export const BrewLogFields = ({
                   )}
                   aria-pressed={values.tempType === "hot"}
                 >
-                  ☕ ホット
+                  <Icon name="local_fire_department" size="sm" filled={values.tempType === "hot"} />
+                  ホット
                 </button>
                 <button
                   type="button"
@@ -328,7 +331,8 @@ export const BrewLogFields = ({
                   )}
                   aria-pressed={values.tempType === "ice"}
                 >
-                  ❄️ アイス
+                  <Icon name="ac_unit" size="sm" />
+                  アイス
                 </button>
               </div>
             </div>
@@ -339,7 +343,7 @@ export const BrewLogFields = ({
                   <div className={styles.field}>
                     <Field
                       id="iceAmt"
-                      label={<>🧊 氷の量 (g)</>}
+                      label="氷の量 (g)"
                       required
                       error={getFirstValidationError(field.state.meta.errors)}
                     >
@@ -349,6 +353,8 @@ export const BrewLogFields = ({
                             {...control}
                             id="iceAmt"
                             type="number"
+                            inputMode="decimal"
+                            enterKeyHint="next"
                             step="0.1"
                             value={field.state.value}
                             onChange={(event) =>
@@ -382,6 +388,8 @@ export const BrewLogFields = ({
                               {...control}
                               id="temp"
                               type="number"
+                              inputMode="numeric"
+                              enterKeyHint="next"
                               value={field.state.value}
                               onChange={(event) =>
                                 field.handleChange(parseNumber(event.target.value, true))
@@ -410,6 +418,8 @@ export const BrewLogFields = ({
                               {...control}
                               id="beanAmt"
                               type="number"
+                              inputMode="decimal"
+                              enterKeyHint="next"
                               step="0.1"
                               value={field.state.value}
                               onChange={(event) =>
@@ -439,6 +449,8 @@ export const BrewLogFields = ({
                               {...control}
                               id="waterAmt"
                               type="number"
+                              inputMode="numeric"
+                              enterKeyHint="next"
                               value={field.state.value}
                               onChange={(event) =>
                                 field.handleChange(parseNumber(event.target.value, true))
@@ -468,24 +480,28 @@ export const BrewLogFields = ({
                   variant="outline-variant"
                   size="icon"
                 >
-                  <Minus size={18} aria-hidden={true} />
+                  <Icon name="remove" size="sm" />
                 </Button>
                 <div className={styles.center}>
                   <div className={styles.stars}>
-                    {[1, 2, 3, 4, 5].map((star) => (
-                      <Star
-                        key={star}
-                        size={22}
-                        className={
-                          star <= values.rating
-                            ? styles.starFilled
-                            : star - 0.5 <= values.rating
-                              ? styles.starHalf
-                              : styles.starEmpty
-                        }
-                        aria-hidden={true}
-                      />
-                    ))}
+                    {[1, 2, 3, 4, 5].map((star) =>
+                      star <= values.rating ? (
+                        <Icon
+                          key={star}
+                          name="star"
+                          size="md"
+                          filled
+                          className={styles.starFilled}
+                        />
+                      ) : star - 0.5 <= values.rating ? (
+                        <span key={star} className={styles.starHalf} aria-hidden="true">
+                          <Icon name="star" size="md" />
+                          <Icon name="star" size="md" filled className={styles.starHalfFill} />
+                        </span>
+                      ) : (
+                        <Icon key={star} name="star" size="md" className={styles.starEmpty} />
+                      ),
+                    )}
                   </div>
                   <span className={styles.ratingValue}>
                     {values.rating.toFixed(1)}
@@ -500,7 +516,7 @@ export const BrewLogFields = ({
                   variant="outline-variant"
                   size="icon"
                 >
-                  <Plus size={18} aria-hidden={true} />
+                  <Icon name="add" size="sm" />
                 </Button>
               </div>
             </div>
@@ -519,10 +535,12 @@ export const BrewLogFields = ({
                     disabled={values.pours.length <= 0}
                     aria-label="注ぎ回数を減らす"
                   >
-                    -
+                    <Icon name="remove" size="sm" />
                   </Button>
                   <Input
                     type="number"
+                    inputMode="numeric"
+                    enterKeyHint="next"
                     min="0"
                     max="10"
                     value={values.pours.length}
@@ -537,7 +555,7 @@ export const BrewLogFields = ({
                     disabled={values.pours.length >= 10}
                     aria-label="注ぎ回数を増やす"
                   >
-                    +
+                    <Icon name="add" size="sm" />
                   </Button>
                 </div>
               </div>

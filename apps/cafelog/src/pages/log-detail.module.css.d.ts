@@ -1,8 +1,8 @@
 declare const styles: {
   readonly actions: string;
   readonly coffeeSummary: string;
-  readonly confirmation: string;
-  readonly confirmationTitle: string;
+  readonly dangerActions: string;
+  readonly deleteError: string;
   readonly header: string;
   readonly heading: string;
   readonly label: string;

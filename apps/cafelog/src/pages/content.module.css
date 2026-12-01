@@ -27,15 +27,10 @@
     color: var(--cl-color-action-primary);
   }
   .heading {
-    font-size: var(--cl-font-size-section-title);
-    font-weight: var(--cl-font-weight-medium);
-    color: var(--cl-color-text);
+    margin-block-end: 0;
     overflow-wrap: anywhere;
   }
   .greeting {
-    font-size: var(--cl-font-size-page-title);
-    font-weight: var(--cl-font-weight-medium);
-    color: var(--cl-color-text);
     overflow-wrap: anywhere;
   }
   .muted {
@@ -50,6 +45,17 @@
     min-width: 0;
     overflow-wrap: anywhere;
   }
+  .recentRegion {
+    display: flex;
+    flex-direction: column;
+    min-block-size: var(--cl-size-state-min);
+  }
+  .recentFallback {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
   .recentBody {
     display: flex;
     flex-direction: column;
@@ -63,18 +69,20 @@
     flex-shrink: 0;
     gap: var(--cl-space-tight);
     font-size: var(--cl-font-size-helper);
+    font-variant-numeric: tabular-nums;
     color: var(--cl-color-text-muted);
   }
   .star {
-    fill: currentColor;
+    color: var(--cl-color-rating);
   }
   .visit,
   .visit > span {
     display: flex;
     align-items: center;
-    gap: var(--cl-space-field-gap);
+    gap: var(--cl-space-tight);
     flex-wrap: wrap;
     font-size: var(--cl-font-size-helper);
+    font-variant-numeric: tabular-nums;
     color: var(--cl-color-text-muted);
   }
   .recordLink {
@@ -88,8 +96,21 @@
     color: var(--cl-color-action-primary);
     overflow-wrap: anywhere;
   }
-  .recordLink:hover {
-    background: var(--cl-color-surface-tonal);
+  .menuLink {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--cl-space-field-gap);
+  }
+  .menuLinkLabel {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--cl-space-field-gap);
+  }
+  @media (hover: hover) {
+    .recordLink:hover {
+      background: var(--cl-color-surface-tonal);
+    }
   }
   .recordLink:focus-visible {
     outline: var(--cl-focus-width) solid var(--cl-color-focus);

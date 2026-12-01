@@ -4,17 +4,16 @@
     overflow-wrap: anywhere;
   }
   .summary {
-    display: grid;
-    grid-template-columns: var(--cl-size-nav) minmax(0, 1fr);
+    display: flex;
+    align-items: flex-start;
     gap: var(--cl-space-page-inline);
   }
   .origin {
     display: flex;
-    flex-direction: column;
     align-items: center;
-    gap: var(--cl-space-field-gap);
-    min-width: 0;
-    text-align: center;
+    justify-content: center;
+    flex-shrink: 0;
+    padding-top: calc(var(--cl-space-tight) / 2);
   }
   .muted {
     color: var(--cl-color-text-muted);
@@ -22,6 +21,7 @@
   }
   .main {
     display: flex;
+    flex: 1;
     flex-direction: column;
     gap: var(--cl-space-field-gap);
     min-width: 0;
@@ -31,24 +31,52 @@
     font-weight: var(--cl-font-weight-medium);
     color: var(--cl-color-text);
   }
+  .meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--cl-space-tight);
+    font-size: var(--cl-font-size-helper);
+    color: var(--cl-color-text-muted);
+  }
+  .metaItem {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--cl-space-tight);
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .temperature {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--cl-space-tight);
+    font-weight: var(--cl-font-weight-medium);
+  }
+  .hot {
+    color: var(--cl-color-temperature-hot);
+  }
+  .iced {
+    color: var(--cl-color-temperature-iced);
+  }
   .visit {
     display: flex;
     justify-content: space-between;
     gap: var(--cl-space-field-gap);
     flex-wrap: wrap;
     font-size: var(--cl-font-size-helper);
+    font-variant-numeric: tabular-nums;
     color: var(--cl-color-text-muted);
   }
   .rating {
     display: flex;
     align-items: center;
-    gap: var(--cl-space-field-gap);
+    gap: var(--cl-space-tight);
     font-weight: var(--cl-font-weight-medium);
+    font-variant-numeric: tabular-nums;
     color: var(--cl-color-action-primary);
   }
   .star {
     color: var(--cl-color-rating);
-    fill: currentColor;
     flex-shrink: 0;
   }
   .details {

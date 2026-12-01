@@ -1,18 +1,19 @@
-import { useListSearchParams, PageHeading, PageStatus } from "@yahatapp/ui";
 import {
+  useListSearchParams,
+  PageHeading,
+  PageStatus,
   Loading,
   ErrorState,
   EmptyState,
-  Chip,
+  FloatingActionButton,
+  Icon,
   LogListControls,
   formatDisplayDate,
 } from "@yahatapp/ui";
 import styles from "../content.module.css";
 import listStyles from "./logs-list.module.css";
-import { Link } from "react-router-dom";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
-import { Plus, Star, Calendar } from "lucide-react";
 import { logQueries, type BrewLog } from "@/lib/queries";
 import { analytics } from "@/lib/analytics";
 import { OriginFlag } from "@/components/ui/OriginFlag";
@@ -102,19 +103,7 @@ const LogsList = () => {
   }
   return (
     <div className={styles.stack}>
-      <div className={[styles.row, styles.spread].join(" ")}>
-        <PageHeading className={[styles.heading, styles.strong, styles.accent].join(" ")}>
-          抽出履歴
-        </PageHeading>
-        <Button
-          size="sm"
-          variant="primary-container"
-          onClick={() => navigate("/logs/new")}
-          type="button"
-        >
-          <Plus size={16} /> 追加
-        </Button>
-      </div>
+      <PageHeading variant="page">抽出履歴</PageHeading>
 
       {logs.length > 0 && (
         <LogListControls
@@ -162,6 +151,7 @@ const LogsList = () => {
                 data-return-card={log.id}
                 to={`/logs/${log.id}`}
                 className={styles.entryLink}
+                viewTransition
                 key={log.id}
               >
                 <Card>
@@ -177,8 +167,8 @@ const LogsList = () => {
                         )}
                       >
                         <span className={styles.row}>
-                          <Calendar size={12} aria-hidden="true" />
-                          <time dateTime={date}>
+                          <Icon name="schedule" size="xs" />
+                          <time dateTime={date} className={styles.tabular}>
                             {!log.brewDate && "登録日 "}
                             {formatDisplayDate(date)}
                           </time>
@@ -192,14 +182,16 @@ const LogsList = () => {
                       </div>
                     </div>
                     {log.rating != null && (
-                      <Chip tone="warning" className={listStyles.rating}>
-                        <Star
-                          size={16}
-                          className={[styles.ratingFilled, styles.fixed].join(" ")}
-                          aria-hidden="true"
-                        />
-                        <span>{log.rating}</span>
-                      </Chip>
+                      <div
+                        className={[styles.row, styles.fixed, listStyles.rating].join(" ")}
+                        role="img"
+                        aria-label={`評価 ${log.rating}`}
+                      >
+                        <Icon name="star" size="sm" filled className={styles.ratingFilled} />
+                        <span className={[styles.helper, styles.strong].join(" ")}>
+                          {log.rating}
+                        </span>
+                      </div>
                     )}
                   </div>
                 </Card>
@@ -208,6 +200,7 @@ const LogsList = () => {
           })}
         </div>
       )}
+      <FloatingActionButton to="/logs/new" icon={<Icon name="add" />} aria-label="抽出を記録する" />
     </div>
   );
 };

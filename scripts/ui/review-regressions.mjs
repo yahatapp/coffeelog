@@ -7,33 +7,36 @@ const { expect } = require("@playwright/test");
 export async function verifyReviewNavigation(page, { app, baseURL, output, width, data }) {
   const brew = app === "brewlog";
   const main = page.getByRole("main");
-  const recordNav = page.getByRole("navigation").getByRole("link", { name: "記録", exact: true });
-  const settings = page.getByRole("navigation").getByRole("link", { name: "設定", exact: true });
   const dialog = page.getByRole("alertdialog", { name: "入力内容を破棄しますか？" });
   const openForm = () =>
-    main.getByRole(brew ? "button" : "link", { name: "追加", exact: true }).click();
+    main.getByRole("link", { name: brew ? "抽出を記録する" : "記録を追加", exact: true }).click();
+  const backButton = () =>
+    main.getByRole("button", { name: brew ? "戻る" : "記録一覧に戻る", exact: true });
 
   await page.goto(baseURL + "/logs/new" + (brew ? `?beanId=${data.bean.id}` : ""));
   if (brew)
     await expect(page.getByRole("combobox", { name: "ドリッパー", exact: true })).toHaveValue(
       data.dripper.id,
     );
-  await main.getByRole("button", { name: brew ? "戻る" : "記録一覧に戻る", exact: true }).click();
+  await expect(page.getByRole("navigation")).toHaveCount(0);
+  await backButton().click();
   await expect(page).toHaveURL(baseURL + "/logs");
   await expect(dialog).toHaveCount(0);
 
   await openForm();
+  await expect(page.getByRole("navigation")).toHaveCount(0);
   const input = page.getByRole(brew ? "textbox" : "combobox", {
     name: brew ? "抽出コメント" : "店舗名",
     exact: true,
   });
   await input.fill("離脱確認の入力");
-  await settings.focus();
+  const back = backButton();
+  await back.focus();
   await page.keyboard.press("Enter");
   await expect(dialog).toBeVisible();
   await page.screenshot({ path: resolve(output, `${app}-discard-confirmation-${width}.png`) });
   await dialog.getByRole("button", { name: "入力を続ける" }).click();
-  await expect(settings).toBeFocused();
+  await expect(back).toBeFocused();
   await expect(input).toHaveValue("離脱確認の入力");
 
   const beforeUnload = page.waitForEvent("dialog").then(async (prompt) => {
@@ -52,7 +55,7 @@ export async function verifyReviewNavigation(page, { app, baseURL, output, width
   await expect(page).toHaveURL(baseURL + "/logs");
   await openForm();
   await expect(input).toHaveValue("");
-  await recordNav.click();
+  await backButton().click();
   await expect(page).toHaveURL(baseURL + "/logs");
 
   const id = data.log.id;

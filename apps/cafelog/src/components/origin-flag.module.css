@@ -17,7 +17,7 @@
     --_size: var(--cl-size-brand-icon);
   }
   .large {
-    --_size: var(--cl-size-target-min);
+    --_size: var(--cl-size-icon-lg);
   }
   .globe {
     width: 100%;

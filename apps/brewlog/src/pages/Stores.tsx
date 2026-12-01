@@ -1,11 +1,11 @@
 import styles from "./content.module.css";
 import { useQuery } from "@tanstack/react-query";
 import { useNavigate, useParams } from "react-router-dom";
-import { ArrowLeft } from "lucide-react";
 import {
   Button,
   EmptyState,
   ErrorState,
+  Icon,
   Loading,
   StoreHistory,
   StoreList,
@@ -19,11 +19,9 @@ const StoreHeader = () => {
   return (
     <div className={styles.row}>
       <Button variant="ghost" size="icon" aria-label="設定へ戻る" onClick={goBack}>
-        <ArrowLeft size={20} aria-hidden="true" />
+        <Icon name="arrow_back" size="md" />
       </Button>
-      <PageHeading className={[styles.heading, styles.strong, styles.accent].join(" ")}>
-        お店
-      </PageHeading>
+      <PageHeading variant="page">お店</PageHeading>
     </div>
   );
 };
@@ -63,11 +61,9 @@ export function StoreDetailPage() {
     <div className={styles.stack}>
       <div className={styles.row}>
         <Button variant="ghost" size="icon" aria-label="店舗一覧へ戻る" onClick={goBack}>
-          <ArrowLeft size={20} aria-hidden="true" />
+          <Icon name="arrow_back" size="md" />
         </Button>
-        <PageHeading className={[styles.heading, styles.strong, styles.accent].join(" ")}>
-          お店の詳細
-        </PageHeading>
+        <PageHeading variant="page">お店の詳細</PageHeading>
       </div>
       {!id ? (
         <EmptyState title="店舗が見つかりませんでした。" />

@@ -29,8 +29,10 @@
     border-end-start-radius: inherit;
     border-end-end-radius: inherit;
   }
-  .item:hover {
-    background: var(--cl-color-surface-tonal);
+  @media (hover: hover) {
+    .item:hover {
+      background: var(--cl-color-surface-tonal);
+    }
   }
   .item:focus-visible {
     outline: var(--cl-focus-width) solid var(--cl-color-focus);

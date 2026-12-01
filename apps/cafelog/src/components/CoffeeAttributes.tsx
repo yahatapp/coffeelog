@@ -1,6 +1,5 @@
+import { Icon, type IconName } from "@yahatapp/ui";
 import styles from "./coffee-attributes.module.css";
-import { Flame, Layers3, MapPin, Snowflake, Sprout, ThermometerSun } from "lucide-react";
-import type { ComponentType } from "react";
 
 type CoffeeAttributesValue = {
   origin?: string | null;
@@ -17,31 +16,31 @@ type CoffeeAttributesValue = {
 
 type AttributeGroup = {
   label: string;
-  icon: ComponentType<{ className?: string; size?: number }>;
+  icon: IconName;
   values: string[];
 };
 
 const getAttributeGroups = (coffee: CoffeeAttributesValue): AttributeGroup[] => [
   {
     label: "産地",
-    icon: MapPin,
+    icon: "map",
     values: [coffee.origin, coffee.region].filter((value): value is string => Boolean(value)),
   },
   {
     label: "農園・生産者・品種",
-    icon: Sprout,
+    icon: "coffee",
     values: [coffee.farm, coffee.producer, coffee.variety].filter((value): value is string =>
       Boolean(value),
     ),
   },
   {
     label: "精製・焙煎",
-    icon: Flame,
+    icon: "local_fire_department",
     values: [coffee.process, coffee.roast].filter((value): value is string => Boolean(value)),
   },
   {
     label: "一杯のスタイル",
-    icon: coffee.servingStyle === "iced" ? Snowflake : ThermometerSun,
+    icon: coffee.servingStyle === "iced" ? "ac_unit" : "thermometer",
     values: [
       coffee.isBlend == null ? null : coffee.isBlend ? "ブレンド" : "シングルオリジン",
       coffee.servingStyle === "hot" ? "ホット" : coffee.servingStyle === "iced" ? "アイス" : null,
@@ -63,10 +62,10 @@ export const CoffeeAttributes = ({
   if (compact) {
     return (
       <dl className={styles.compact} aria-label="コーヒーの属性">
-        {groups.map(({ label, icon: Icon, values }) => (
+        {groups.map(({ label, icon, values }) => (
           <div key={label} className={styles.compactRow}>
             <dt className={styles.compactLabel}>
-              <Icon aria-hidden="true" size={13} />
+              <Icon name={icon} size="xs" />
               <span className={styles.visuallyHidden}>{label}</span>
             </dt>
             <dd className={styles.compactValue}>{values.join(" ・ ")}</dd>
@@ -110,7 +109,7 @@ export const CoffeeAttributes = ({
   return (
     <section aria-labelledby="coffee-attributes-heading" className={styles.stack}>
       <div className={styles.header}>
-        <Layers3 aria-hidden="true" className={styles.accent} size={16} />
+        <Icon name="local_cafe" size="xs" className={styles.accent} />
         <h2 id="coffee-attributes-heading" className={styles.heading}>
           コーヒーの情報
         </h2>

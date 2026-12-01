@@ -12,8 +12,6 @@ declare const styles: {
   readonly detailRow: string;
   readonly details: string;
   readonly eyebrow: string;
-  readonly hot: string;
-  readonly iced: string;
   readonly linkLabel: string;
   readonly metadata: string;
   readonly metric: string;
@@ -24,9 +22,8 @@ declare const styles: {
   readonly origin: string;
   readonly overview: string;
   readonly page: string;
-  readonly pageTitle: string;
-  readonly rating: string;
   readonly ratingMax: string;
+  readonly ratingValue: string;
   readonly secondary: string;
   readonly titleRow: string;
   readonly toolbar: string;

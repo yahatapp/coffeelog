@@ -1,24 +1,26 @@
-import { PageHeading, useAppBack } from "@yahatapp/ui";
-import { Loading, ErrorState } from "@yahatapp/ui";
-import { Field } from "@yahatapp/ui";
-import styles from "./equipment.module.css";
-import { Checkbox } from "@yahatapp/ui";
-import { mutationNotices } from "@/lib/mutationNotices";
-import { useForm } from "@tanstack/react-form";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useState } from "react";
-import { ArrowLeft, CheckCircle, Loader2, Pencil, Plus, Sliders, Trash2 } from "lucide-react";
-import { grinderQueries, mutations, queryKeys, type Grinder } from "@/lib/queries";
-import { Button } from "@/components/ui/button";
 import {
   Card,
   CardHeader,
   CardTitle,
   CardContent,
-  Chip,
-  ChipButton,
+  Checkbox,
+  ConfirmDialog,
   EmptyState,
+  ErrorState,
+  Field,
+  Icon,
+  Loading,
+  PageHeading,
+  Tag,
+  useAppBack,
 } from "@yahatapp/ui";
+import styles from "./equipment.module.css";
+import { mutationNotices } from "@/lib/mutationNotices";
+import { useForm } from "@tanstack/react-form";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useState } from "react";
+import { grinderQueries, mutations, queryKeys, type Grinder } from "@/lib/queries";
+import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import type { FormApiLike } from "@/components/forms/types";
 import { getFirstValidationError } from "@/components/forms/formValidation";
@@ -68,6 +70,7 @@ const GrinderFields = ({
                   {...control}
                   id="grinderName"
                   placeholder="例: コマンダンテ C40、タイムモア C3"
+                  enterKeyHint="next"
                   value={field.state.value}
                   onChange={(event) => field.handleChange(event.target.value)}
                   onBlur={field.handleBlur}
@@ -81,7 +84,7 @@ const GrinderFields = ({
       </div>
       <fieldset className={styles.rangeFields}>
         <legend className={styles.rangeLegend}>
-          <Sliders size={16} aria-hidden="true" />
+          <Icon name="tune" size="xs" />
           挽き目段階の境界値（クリック数上限）
         </legend>
         <p className={[styles.helper, styles.muted].join(" ")}>
@@ -103,6 +106,8 @@ const GrinderFields = ({
                         {...control}
                         id={id}
                         type="number"
+                        inputMode="numeric"
+                        enterKeyHint={name === "mediumCoarseMax" ? "done" : "next"}
                         min="1"
                         max="40"
                         value={field.state.value}
@@ -135,7 +140,7 @@ const GrinderFields = ({
               className={[
                 styles.tonal,
                 styles.border,
-                styles.rounded,
+                styles.rangeGuide,
                 styles.compact,
                 styles.helper,
                 styles.muted,
@@ -182,6 +187,7 @@ const Grinders = () => {
   const grinders = grindersQuery.data ?? [];
   const [editingId, setEditingId] = useState<string | null>(null);
   const [defaultValues, setDefaultValues] = useState(emptyValues);
+  const [deleteTarget, setDeleteTarget] = useState<Grinder | null>(null);
   const createMutation = useMutation({
     meta: mutationNotices.createGrinder,
     mutationFn: (value: GrinderFormValues) =>
@@ -283,11 +289,9 @@ const Grinders = () => {
     <div className={styles.stack}>
       <div className={styles.row}>
         <Button variant="ghost" size="icon" onClick={goBack} type="button" aria-label="戻る">
-          <ArrowLeft size={20} />
+          <Icon name="arrow_back" size="md" />
         </Button>
-        <PageHeading className={[styles.heading, styles.strong, styles.accent].join(" ")}>
-          グラインダー管理
-        </PageHeading>
+        <PageHeading variant="page">グラインダー管理</PageHeading>
       </div>
       <Card>
         <form
@@ -329,14 +333,8 @@ const Grinders = () => {
                   </Button>
                 )}
                 <Button type="submit" disabled={isSubmitting} fullWidth loading={isSubmitting}>
-                  {isSubmitting ? (
-                    <Loader2 className={styles.spinner} size={14} />
-                  ) : editingId ? (
-                    <Pencil size={14} />
-                  ) : (
-                    <Plus size={14} />
-                  )}
-                  {editingId ? "変更を保存" : "グラインダーを登録"}
+                  {!isSubmitting && <Icon name={editingId ? "edit" : "add"} size="xs" />}
+                  {isSubmitting ? "保存中..." : editingId ? "変更を保存" : "グラインダーを登録"}
                 </Button>
               </div>
               {formError && (
@@ -385,57 +383,82 @@ const Grinders = () => {
                         variant="ghost"
                         size="icon"
                       >
-                        <CheckCircle size={18} className={grinder.isDefault ? styles.accent : ""} />
+                        <Icon
+                          name="check_circle"
+                          size="sm"
+                          filled={grinder.isDefault}
+                          className={grinder.isDefault ? styles.accent : undefined}
+                        />
                       </Button>
                       <span className={styles.masterName}>
                         {grinder.name}
-                        {grinder.isDefault && <Chip tone="tertiary">デフォルト</Chip>}
+                        {grinder.isDefault && <Tag tone="tertiary">デフォルト</Tag>}
                       </span>
                     </div>
                     <div className={styles.masterActions}>
-                      <ChipButton
+                      <Button
+                        type="button"
+                        size="sm"
+                        variant="outline"
                         onClick={() => handleStartEdit(grinder)}
                         title="編集"
                         aria-label="編集"
-                        variant="outline"
                       >
-                        <Pencil size={16} aria-hidden="true" /> 編集
-                      </ChipButton>
-                      <ChipButton
-                        onClick={() => {
-                          if (confirm("このグラインダーを削除しますか？"))
-                            deleteMutation.mutate(grinder.id);
-                        }}
+                        <Icon name="edit" size="xs" />
+                        編集
+                      </Button>
+                      <Button
+                        type="button"
+                        size="sm"
+                        variant="ghost"
+                        className={styles.dangerButton}
+                        onClick={() => setDeleteTarget(grinder)}
                         title="削除"
                         disabled={editingId !== null || deleteMutation.isPending}
                         aria-label="削除"
-                        variant="outline"
                       >
-                        <Trash2 size={16} aria-hidden="true" /> 削除
-                      </ChipButton>
+                        <Icon name="delete" size="xs" />
+                        削除
+                      </Button>
                     </div>
                   </div>
-                  <div
-                    className={[styles.row, styles.wrapping, styles.helper, styles.muted].join(" ")}
-                  >
-                    <Chip>細: ~{grinder.fineMax}</Chip>
-                    <Chip>
+                  <ul className={styles.rangeList}>
+                    <li>細: ~{grinder.fineMax}</li>
+                    <li>
                       中細: {grinder.fineMax + 1}~{grinder.mediumFineMax}
-                    </Chip>
-                    <Chip>
+                    </li>
+                    <li>
                       中: {grinder.mediumFineMax + 1}~{grinder.mediumMax}
-                    </Chip>
-                    <Chip>
+                    </li>
+                    <li>
                       中粗: {grinder.mediumMax + 1}~{grinder.mediumCoarseMax}
-                    </Chip>
-                    <Chip>粗: {grinder.mediumCoarseMax + 1}+</Chip>
-                  </div>
+                    </li>
+                    <li>粗: {grinder.mediumCoarseMax + 1}+</li>
+                  </ul>
                 </div>
               ))}
             </div>
           </CardContent>
         </Card>
       )}
+
+      <ConfirmDialog
+        open={deleteTarget !== null}
+        onOpenChange={(open) => {
+          if (!open) setDeleteTarget(null);
+        }}
+        title="このグラインダーを削除しますか？"
+        description={deleteTarget ? `「${deleteTarget.name}」を削除します。` : undefined}
+        confirmLabel="削除する"
+        confirmVariant="danger"
+        loading={deleteMutation.isPending}
+        onConfirm={() => {
+          if (!deleteTarget) return;
+          deleteMutation.mutate(deleteTarget.id, {
+            onSettled: () => setDeleteTarget(null),
+          });
+        }}
+      />
     </div>
   );
 };

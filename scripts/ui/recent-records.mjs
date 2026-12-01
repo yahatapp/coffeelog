@@ -24,5 +24,5 @@ export async function verifyRecentRecordsLayout(page, sectionTitle, record) {
   expect(titleBox.x - header.x).toBeCloseTo(header.x + header.width - actionText.right, 0);
   const actionBox = await action.boundingBox();
   expect(titleBox.y + titleBox.height / 2).toBeCloseTo(actionBox.y + actionBox.height / 2, 0);
-  expect(actionBox.height).toBeGreaterThanOrEqual(44);
+  expect(actionBox.height).toBeGreaterThanOrEqual(48);
 }

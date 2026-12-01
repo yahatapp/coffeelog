@@ -6,6 +6,7 @@ declare const styles: {
   readonly gallery: string;
   readonly image: string;
   readonly photo: string;
+  readonly statusRegion: string;
   readonly summary: string;
 };
 export default styles;

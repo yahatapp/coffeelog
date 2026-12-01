@@ -1,5 +1,7 @@
-import { PageHeading, PageStatus, useAppBack } from "@yahatapp/ui";
 import {
+  PageHeading,
+  PageStatus,
+  useAppBack,
   Loading,
   ErrorState,
   Button,
@@ -7,14 +9,16 @@ import {
   CardHeader,
   CardTitle,
   CardContent,
+  ConfirmDialog,
+  Icon,
   formatDisplayDate,
 } from "@yahatapp/ui";
 import styles from "./bean-detail.module.css";
 import type { MutationNoticeResult } from "@yahatapp/ui";
 import { mutationNotices } from "@/lib/mutationNotices";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
-import { ArrowLeft, Coffee, CopyPlus, Edit2, Archive, ChevronRight, Trash2 } from "lucide-react";
 import { beanQueries, mutations, queryKeys } from "@/lib/queries";
 import { OriginFlag } from "@/components/ui/OriginFlag";
 import { RoastLevelIndicator } from "@/components/ui/RoastLevelIndicator";
@@ -34,6 +38,7 @@ const BeanDetail = () => {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const beanQuery = useQuery(beanQueries.detail(id ?? ""));
+  const [confirmDeleteOpen, setConfirmDeleteOpen] = useState(false);
   const archiveMutation = useMutation({
     meta: mutationNotices.setBeanArchived,
     mutationFn: async ({ beanId, isArchived }: { beanId: string; isArchived: boolean }) => {
@@ -89,9 +94,9 @@ const BeanDetail = () => {
       <div className={styles.toolbar}>
         <div className={styles.titleRow}>
           <Button variant="ghost" size="icon" aria-label="豆一覧へ戻る" onClick={goBack}>
-            <ArrowLeft size={20} aria-hidden="true" />
+            <Icon name="arrow_back" size="md" />
           </Button>
-          <PageHeading className={styles.pageTitle}>豆の詳細</PageHeading>
+          <PageHeading variant="page">豆の詳細</PageHeading>
         </div>
         <Button
           size="sm"
@@ -100,7 +105,8 @@ const BeanDetail = () => {
           onClick={() => navigate(`/beans/${bean.id}/edit`)}
           type="button"
         >
-          <Edit2 size={14} aria-hidden="true" /> 編集
+          <Icon name="edit" size="xs" />
+          編集
         </Button>
       </div>
 
@@ -122,7 +128,7 @@ const BeanDetail = () => {
             <h2 className={styles.beanName}>{bean.name}</h2>
             {bean.origin && (
               <div className={styles.origin}>
-                <OriginFlag origin={bean.origin} size="sm" />
+                <OriginFlag origin={bean.origin} size="sm" decorative />
                 <span>{bean.origin}</span>
               </div>
             )}
@@ -134,11 +140,13 @@ const BeanDetail = () => {
                 fullWidth
                 type="button"
               >
-                <Coffee size={18} aria-hidden="true" /> 淹れる
+                <Icon name="coffee" size="sm" />
+                淹れる
               </Button>
               <Button asChild variant="outline-variant" fullWidth>
-                <Link to={`/beans/new?parentBeanId=${bean.parentBeanId ?? bean.id}`}>
-                  <CopyPlus size={16} aria-hidden="true" /> バージョン追加
+                <Link to={`/beans/new?parentBeanId=${bean.parentBeanId ?? bean.id}`} viewTransition>
+                  <Icon name="add" size="xs" />
+                  バージョン追加
                 </Link>
               </Button>
             </div>
@@ -156,9 +164,9 @@ const BeanDetail = () => {
               label="購入店"
               value={
                 bean.storeId ? (
-                  <Link to={`/stores/${bean.storeId}`} className={styles.storeLink}>
+                  <Link to={`/stores/${bean.storeId}`} viewTransition className={styles.storeLink}>
                     <span>{bean.purchaseStore || "店舗の記録を見る"}</span>
-                    <ChevronRight size={16} aria-hidden="true" />
+                    <Icon name="chevron_right" size="xs" />
                   </Link>
                 ) : (
                   bean.purchaseStore
@@ -213,21 +221,26 @@ const BeanDetail = () => {
           }
           type="button"
         >
-          <Archive size={16} aria-hidden="true" />
-          {bean.isArchived ? "アーカイブから戻す" : "アーカイブする"}
+          {!archiveMutation.isPending && (
+            <Icon name={bean.isArchived ? "unarchive" : "archive"} size="xs" />
+          )}
+          {archiveMutation.isPending
+            ? bean.isArchived
+              ? "戻しています..."
+              : "アーカイブ中..."
+            : bean.isArchived
+              ? "アーカイブから戻す"
+              : "アーカイブする"}
         </Button>
         <Button
           loading={deleteMutation.isPending}
           disabled={archiveMutation.isPending}
-          onClick={() => {
-            if (window.confirm("この豆を削除しますか？抽出記録は削除されません。")) {
-              deleteMutation.mutate(bean.id);
-            }
-          }}
+          onClick={() => setConfirmDeleteOpen(true)}
           variant="danger"
           type="button"
         >
-          <Trash2 size={16} aria-hidden="true" /> 削除する
+          {!deleteMutation.isPending && <Icon name="delete" size="xs" />}
+          {deleteMutation.isPending ? "削除中..." : "削除する"}
         </Button>
       </div>
       {(archiveMutation.isError || deleteMutation.isError) && (
@@ -235,6 +248,20 @@ const BeanDetail = () => {
           操作に失敗しました。もう一度お試しください。
         </p>
       )}
+      <ConfirmDialog
+        open={confirmDeleteOpen}
+        onOpenChange={setConfirmDeleteOpen}
+        title="この豆を削除しますか？"
+        description="抽出記録は削除されません。"
+        confirmLabel="削除する"
+        confirmVariant="danger"
+        loading={deleteMutation.isPending}
+        onConfirm={() => {
+          deleteMutation.mutate(bean.id, {
+            onSettled: () => setConfirmDeleteOpen(false),
+          });
+        }}
+      />
     </div>
   );
 };

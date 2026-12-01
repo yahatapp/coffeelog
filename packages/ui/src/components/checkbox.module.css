@@ -7,7 +7,9 @@
     flex-shrink: 0;
     width: var(--cl-size-target-min);
     height: var(--cl-size-target-min);
+    border-radius: var(--cl-radius-action);
     vertical-align: middle;
+    transition: background-color var(--cl-motion-fast) var(--cl-easing-standard);
   }
   .root {
     position: absolute;
@@ -20,17 +22,25 @@
   }
   .indicator {
     display: flex;
+    align-items: center;
+    justify-content: center;
     width: var(--cl-size-icon);
     height: var(--cl-size-icon);
-    border: var(--cl-border-width) solid var(--cl-color-border-input);
-    border-radius: var(--cl-space-tight);
+    border: var(--cl-border-width) solid var(--cl-color-outline);
+    border-radius: var(--cl-radius-checkbox);
     background: var(--cl-color-surface-container-lowest);
     pointer-events: none;
+    transition:
+      background-color var(--cl-motion-fast) var(--cl-easing-standard),
+      border-color var(--cl-motion-fast) var(--cl-easing-standard),
+      color var(--cl-motion-fast) var(--cl-easing-standard);
   }
   .check {
-    visibility: hidden;
-    width: 100%;
-    height: 100%;
+    opacity: 0;
+    transform: scale(0.6);
+    transition:
+      opacity var(--cl-motion-fast) var(--cl-easing-standard),
+      transform var(--cl-motion-fast) var(--cl-easing-standard);
   }
   .root:checked + .indicator {
     border-color: var(--cl-color-action-primary);
@@ -38,7 +48,22 @@
     color: var(--cl-color-on-action-primary);
   }
   .root:checked + .indicator > .check {
-    visibility: visible;
+    opacity: 1;
+    transform: scale(1);
+  }
+  @media (hover: hover) {
+    .target:has(.root:hover:not(:disabled)) {
+      background: var(--cl-color-state-hover);
+    }
+    .target:has(.root:checked:hover:not(:disabled)) {
+      background: var(--cl-color-state-primary-hover);
+    }
+  }
+  .target:has(.root:active:not(:disabled)) {
+    background: var(--cl-color-state-pressed);
+  }
+  .target:has(.root:checked:active:not(:disabled)) {
+    background: var(--cl-color-state-primary-pressed);
   }
   .target:has(.root:focus-visible) {
     outline: var(--cl-focus-width) solid var(--cl-color-focus);
@@ -48,6 +73,12 @@
     cursor: not-allowed;
   }
   .root:disabled + .indicator {
-    opacity: var(--cl-opacity-disabled);
+    border-color: var(--cl-color-disabled-content);
+    background: transparent;
+  }
+  .root:disabled:checked + .indicator {
+    border-color: transparent;
+    background: var(--cl-color-disabled-content);
+    color: var(--cl-color-surface-container-lowest);
   }
 }

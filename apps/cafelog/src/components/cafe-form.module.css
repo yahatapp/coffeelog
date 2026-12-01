@@ -67,6 +67,7 @@
     color: var(--cl-color-action-primary);
     font-weight: var(--cl-font-weight-medium);
     font-size: var(--cl-font-size-label);
+    font-variant-numeric: tabular-nums;
   }
   .stars {
     display: flex;
@@ -114,5 +115,11 @@
   .optionalFields {
     display: grid;
     gap: var(--cl-space-page-inline);
+  }
+
+  @media (max-width: 22rem) {
+    .coffeeFields {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
 }

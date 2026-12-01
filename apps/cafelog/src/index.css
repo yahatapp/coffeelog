@@ -1,17 +1,2 @@
 @import "@yahatapp/ui/styles.css";
 @import "@yahatapp/ui/themes/cafelog.css";
-
-@layer base {
-  /* The date field opens its native picker from the whole input area. */
-  input[type="date"] {
-    position: relative;
-  }
-  input[type="date"]::-webkit-calendar-picker-indicator {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    opacity: 0;
-    cursor: pointer;
-  }
-}

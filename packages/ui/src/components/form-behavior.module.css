@@ -2,30 +2,71 @@
   .backdrop {
     position: fixed;
     inset: 0;
+    z-index: var(--cl-layer-scrim);
+    background: var(--cl-color-scrim);
+    opacity: 1;
+    transition: opacity var(--cl-motion-fast) var(--cl-easing-standard);
+  }
+  .backdrop[data-starting-style],
+  .backdrop[data-ending-style] {
+    opacity: 0;
+  }
+
+  .viewport {
+    position: fixed;
+    inset: 0;
     z-index: var(--cl-layer-overlay);
-    background: var(--cl-color-overlay);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overscroll-behavior: contain;
+    padding: calc(var(--cl-space-page-inline) + env(safe-area-inset-top))
+      calc(var(--cl-space-page-inline) + env(safe-area-inset-right))
+      calc(var(--cl-space-page-inline) + env(safe-area-inset-bottom))
+      calc(var(--cl-space-page-inline) + env(safe-area-inset-left));
   }
 
   .dialog {
-    position: fixed;
-    inset: 50% auto auto 50%;
-    z-index: var(--cl-layer-overlay);
-    transform: translate(-50%, -50%);
-    width: calc(100% - 2 * var(--cl-space-page-inline));
+    width: 100%;
     max-width: var(--cl-size-content-max);
-    max-height: calc(100dvh - 2 * var(--cl-space-page-inline));
+    max-height: 100%;
     overflow: auto;
+    overscroll-behavior: contain;
     display: grid;
     gap: var(--cl-space-field-gap);
     padding: var(--cl-space-section-gap);
-    border-radius: var(--cl-radius-card);
-    background: var(--cl-color-surface-container-lowest);
-    color: var(--cl-color-text);
+    border: var(--cl-border-width) solid transparent;
+    border-radius: var(--cl-radius-dialog);
+    background: var(--cl-color-surface-container-high);
+    color: var(--cl-color-on-surface);
+    box-shadow: var(--cl-elevation-3);
+    opacity: 1;
+    transform: scale(1);
+    transition:
+      opacity var(--cl-motion-enter) var(--cl-easing-enter),
+      transform var(--cl-motion-enter) var(--cl-easing-enter);
+  }
+  .dialog[data-starting-style] {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  .dialog[data-ending-style] {
+    opacity: 0;
+    transform: scale(0.96);
+    transition-duration: var(--cl-motion-exit);
+    transition-timing-function: var(--cl-easing-exit);
   }
 
   .title {
-    font-size: var(--cl-font-size-label);
-    font-weight: var(--cl-font-weight-strong);
+    color: var(--cl-color-on-surface);
+    font-size: var(--cl-font-size-title-large);
+    line-height: var(--cl-line-height-heading);
+    font-weight: var(--cl-font-weight-semibold);
+  }
+
+  .description {
+    font-size: var(--cl-font-size-body-medium);
+    color: var(--cl-color-on-surface-variant);
   }
 
   .actions {
@@ -33,6 +74,7 @@
     justify-content: flex-end;
     flex-wrap: wrap;
     gap: var(--cl-space-field-gap);
+    margin-top: var(--cl-space-field-gap);
   }
 
   .error,
@@ -51,5 +93,10 @@
   .warning {
     color: var(--cl-color-warning);
     background: var(--cl-color-warning-surface);
+  }
+  @media (forced-colors: active) {
+    .dialog {
+      border-color: currentColor;
+    }
   }
 }
