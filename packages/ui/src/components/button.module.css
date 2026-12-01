@@ -45,16 +45,23 @@
     color: var(--cl-color-on-action-secondary);
     background: var(--cl-color-action-secondary);
   }
-  .outline {
+  .outline,
+  .outlineVariant {
     color: var(--cl-color-action-primary);
     background: transparent;
+  }
+  .outline {
     border-color: var(--cl-color-border-input);
+  }
+  .outlineVariant {
+    border-color: var(--cl-color-border-decorative);
   }
   .ghost {
     color: var(--cl-color-text-muted);
     background: transparent;
   }
   .outline:hover,
+  .outlineVariant:hover:not(:disabled, [aria-disabled="true"]),
   .ghost:hover {
     background: var(--cl-color-surface-tonal);
   }

@@ -61,7 +61,7 @@ export function useUnsavedChanges(
             <AlertDialog.Title className={styles.title}>入力内容を破棄しますか？</AlertDialog.Title>
             <AlertDialog.Description>保存していない変更が失われます。</AlertDialog.Description>
             <div className={styles.actions}>
-              <Button type="button" variant="outline" onClick={close}>
+              <Button type="button" variant="outline-variant" onClick={close}>
                 入力を続ける
               </Button>
               <Button

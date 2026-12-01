@@ -24,7 +24,7 @@
     font-weight: var(--cl-font-weight-medium);
   }
   .error {
-    border: var(--cl-border-width) solid var(--cl-color-error);
+    border: var(--cl-border-width) solid var(--cl-color-border-decorative);
     border-radius: var(--cl-radius-card);
     background: var(--cl-color-error-surface);
     color: var(--cl-color-error);
@@ -35,7 +35,7 @@
     margin-top: var(--cl-space-page-inline);
   }
   .empty {
-    border: var(--cl-border-width) dashed var(--cl-color-border-decorative);
+    border: var(--cl-border-width) solid var(--cl-color-border-decorative);
     border-radius: var(--cl-radius-card);
     background: var(--cl-color-surface-container-lowest);
     color: var(--cl-color-text);

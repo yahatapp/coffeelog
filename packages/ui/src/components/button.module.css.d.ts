@@ -8,6 +8,7 @@ declare const styles: {
   readonly largeIcon: string;
   readonly medium: string;
   readonly outline: string;
+  readonly outlineVariant: string;
   readonly primary: string;
   readonly primaryContainer: string;
   readonly root: string;

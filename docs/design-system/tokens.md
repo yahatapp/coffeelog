@@ -17,7 +17,7 @@
 | Primary Container / On Primary Container | 記録一覧から記録を追加するボタンの背景と文字・アイコン。 |
 | Tertiary / On Tertiary | 差し色と、その色で塗った面に載せる文字・アイコン。 |
 | Tertiary Container / On Tertiary Container | 器具の「デフォルト」ラベルや写真追加のような、個別に目を留めてほしい要素の背景と文字・アイコン。 |
-| Outline / Outline Variant | 入力などの境界には Outline、カードの枠や区切り線には Outline Variant を使う。 |
+| Outline / Outline Variant | 入力欄やチェックボックスなど、境界が操作の手がかりになる場合は Outline。カード、区切り線、ラベルやアイコンで識別できる補助操作の枠は Outline Variant を使う。 |
 
 ## 公開名の追加
 

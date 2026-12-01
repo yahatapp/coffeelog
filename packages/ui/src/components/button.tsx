@@ -7,7 +7,7 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
   asChild?: boolean;
   loading?: boolean;
   fullWidth?: boolean;
-  variant?: "primary" | "primary-container" | "secondary" | "outline" | "ghost" | "danger";
+  variant?: keyof typeof variants;
   size?: "xs" | "sm" | "md" | "lg" | "icon" | "icon-lg";
 }
 
@@ -17,6 +17,7 @@ const variants = {
   danger: styles.danger,
   secondary: styles.secondary,
   outline: styles.outline,
+  "outline-variant": styles.outlineVariant,
   ghost: styles.ghost,
 } as const;
 const sizes = {

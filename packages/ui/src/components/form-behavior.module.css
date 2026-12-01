@@ -38,7 +38,7 @@
   .error,
   .warning {
     padding: var(--cl-space-field-gap);
-    border: var(--cl-border-width) solid currentColor;
+    border: var(--cl-border-width) solid var(--cl-color-border-decorative);
     border-radius: var(--cl-radius-control);
     overflow-wrap: anywhere;
   }

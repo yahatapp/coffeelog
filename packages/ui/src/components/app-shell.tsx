@@ -83,7 +83,7 @@ export function ConsentNotice({
         <Button type="button" onClick={onAccept}>
           許可する
         </Button>
-        <Button type="button" variant="outline" onClick={onDecline}>
+        <Button type="button" variant="outline-variant" onClick={onDecline}>
           許可しない
         </Button>
       </div>

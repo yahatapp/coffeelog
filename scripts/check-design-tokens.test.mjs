@@ -65,6 +65,10 @@ test("theme text pairs and input boundaries meet contrast requirements", async (
       ["color-on-surface-variant", "color-surface"],
       ["color-on-action-primary", "color-action-primary"],
       ["color-on-action-primary", "color-action-primary-hover"],
+      ["color-action-primary", "color-surface"],
+      ["color-action-primary", "color-surface-container-lowest"],
+      ["color-action-primary", "color-surface-tonal"],
+      ["color-action-primary", "color-action-secondary-hover"],
       ["color-on-action-secondary", "color-action-secondary-hover"],
       ["color-on-action-secondary", "color-action-secondary"],
       ["color-on-primary-container", "color-primary-container"],
@@ -81,6 +85,7 @@ test("theme text pairs and input boundaries meet contrast requirements", async (
     for (const background of [
       "color-surface",
       "color-surface-container-lowest",
+      "color-surface-tonal",
       "color-tertiary-container",
     ])
       assert.ok(

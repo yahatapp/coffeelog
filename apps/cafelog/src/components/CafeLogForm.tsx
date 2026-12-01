@@ -369,7 +369,7 @@ export const CafeLogForm = ({
                 <div className={styles.rating}>
                   <Button
                     type="button"
-                    variant="outline"
+                    variant="outline-variant"
                     size="icon"
                     aria-label="評価を下げる"
                     onClick={() =>
@@ -405,7 +405,7 @@ export const CafeLogForm = ({
                   </div>
                   <Button
                     type="button"
-                    variant="outline"
+                    variant="outline-variant"
                     size="icon"
                     aria-label="評価を上げる"
                     onClick={() =>
@@ -576,7 +576,7 @@ export const CafeLogForm = ({
           {onCancel && (
             <Button
               type="button"
-              variant="outline"
+              variant="outline-variant"
               fullWidth
               onClick={() => guard.cancel(onCancel)}
               disabled={isSubmitting}

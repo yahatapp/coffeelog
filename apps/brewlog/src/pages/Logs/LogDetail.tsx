@@ -83,7 +83,7 @@ const LogDetail = () => {
           </Button>
           <PageHeading className={styles.pageTitle}>抽出記録詳細</PageHeading>
         </div>
-        <Button asChild size="sm" variant="outline">
+        <Button asChild size="sm" variant="outline-variant">
           <Link to={`/logs/${log.id}/edit`}>
             <Edit2 size={14} aria-hidden="true" />
             編集
