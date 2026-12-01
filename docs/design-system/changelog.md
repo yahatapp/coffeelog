@@ -1,5 +1,11 @@
 # デザインシステムの変更記録
 
+## 2026年12月1日　M3 Styles 基盤整備・48px タッチ領域・モバイル基本修正
+
+- Material Design 3 に沿ったトークン体系（5 段階 Surface Container、Secondary / Error Container / Inverse ロール、Scrim 32% 一元化、State Layer・Disabled トークン、Elevation 0〜5・レイヤー階層、7 段階 Shape スケール、50ms 刻み Motion Duration と Easing、日本語フォント・M3 Type Scale・ウェイト 400/500/600/700・行高・文字間、アイコン/スピナー/ドット専用寸法）を追加し、既存トークンはエイリアスで互換維持した。
+- アイコン・スピナー・ドットへの `--cl-size-target-min` 流用を解消したうえで、主要操作の最小タッチ領域（`--cl-size-target-min`）を 44px から M3 基準の 48px（`3rem`）へ引き上げた。
+- iOS/LIFF の自動ズーム防止のため入力欄の文字サイズを `1rem`（16px）へ揃え、全 `:hover` を `@media (hover: hover)` で保護し、4 辺セーフエリア・`overscroll-behavior: contain`・`inputMode`/`enterKeyHint`・`base.css` への日付全面タップ統合・`AddBean`/`EditBean` の未保存破棄確認・装飾アイコンの `aria-hidden`・見出し階層逆転修正を反映した。
+
 ## 2026年11月28日　両アプリの枠線
 
 - BrewlogとCafelogでは、入力欄やチェックボックスの境界に Outline を使う。

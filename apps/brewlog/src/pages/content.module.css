@@ -53,8 +53,8 @@
     gap: var(--cl-space-page-inline);
   }
   .tileIcon {
-    width: var(--cl-size-target-min);
-    height: var(--cl-size-target-min);
+    width: var(--cl-size-icon-lg);
+    height: var(--cl-size-icon-lg);
     color: var(--cl-color-action-primary);
   }
   .spread {
@@ -200,14 +200,6 @@
   .optionalDetails {
     display: none;
   }
-  .spinner {
-    animation: spin var(--cl-motion-loading) linear infinite;
-  }
-  .placeholder {
-    min-height: var(--cl-size-input);
-    border-radius: var(--cl-radius-control);
-    background: var(--cl-color-surface-tonal);
-  }
   .entryLink {
     display: block;
     flex: 1;
@@ -232,16 +224,6 @@
   .entryLink:focus-visible {
     outline: var(--cl-focus-width) solid var(--cl-color-focus);
     outline-offset: var(--cl-focus-offset);
-  }
-  @keyframes spin {
-    to {
-      transform: rotate(360deg);
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .spinner {
-      animation: none;
-    }
   }
   @media (min-width: 40rem) {
     .optionalDetails {

@@ -9,9 +9,9 @@
     color: var(--cl-color-text-muted);
   }
   .spinner {
-    width: var(--cl-size-target-min);
-    height: var(--cl-size-target-min);
-    border: var(--cl-focus-width) solid var(--cl-color-border-decorative);
+    width: var(--cl-size-spinner);
+    height: var(--cl-size-spinner);
+    border: var(--cl-size-spinner-border) solid var(--cl-color-border-decorative);
     border-top-color: var(--cl-color-action-primary);
     border-radius: var(--cl-radius-action);
     animation: spin var(--cl-motion-loading) linear infinite;
@@ -20,7 +20,7 @@
     font-size: var(--cl-font-size-label);
   }
   .title {
-    font-size: var(--cl-font-size-label);
+    font-size: var(--cl-font-size-title-medium);
     font-weight: var(--cl-font-weight-medium);
   }
   .error {
@@ -44,7 +44,7 @@
   }
   .description {
     margin-top: var(--cl-space-field-gap);
-    font-size: var(--cl-font-size-label);
+    font-size: var(--cl-font-size-body-medium);
     color: var(--cl-color-text-muted);
   }
   .action {

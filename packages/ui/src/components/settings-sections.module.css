@@ -75,8 +75,13 @@
     justify-content: flex-start;
     color: var(--cl-color-error);
     cursor: pointer;
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
   }
-  .logout:hover {
-    background: var(--cl-color-surface-tonal);
+  @media (hover: hover) {
+    .logout:hover {
+      background: var(--cl-color-surface-tonal);
+    }
   }
 }

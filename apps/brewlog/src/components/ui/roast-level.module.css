@@ -1,7 +1,7 @@
 @layer components {
   .dot {
-    width: var(--cl-space-field-gap);
-    height: var(--cl-space-field-gap);
+    width: var(--cl-size-dot);
+    height: var(--cl-size-dot);
     border-radius: var(--cl-radius-action);
     background: var(--cl-color-text-muted);
     flex-shrink: 0;

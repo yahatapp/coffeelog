@@ -4,25 +4,51 @@
     --cl-ref-brand-muted: #4c623e;
     --cl-ref-brand-text: #1a2e0a;
     --cl-ref-brand-tonal: #e6eddf;
+
+    /* Text & Surface hierarchy (Light scheme; ready for future Dark scheme overrides) */
     --cl-color-text: var(--cl-ref-brand-text);
     --cl-color-text-muted: var(--cl-ref-brand-muted);
     --cl-color-text-subtle: #617555;
+    --cl-color-surface-container-lowest: #ffffff;
+    --cl-color-surface-container-low: #f4f7f1;
+    --cl-color-surface-container: #eef2ea;
+    --cl-color-surface-container-high: #e8ede4;
+    --cl-color-surface-container-highest: #e1e7dc;
     --cl-color-surface-tonal: var(--cl-ref-brand-tonal);
+
+    /* Primary & Secondary & Tertiary roles */
     --cl-color-action-primary: var(--cl-ref-brand-primary);
     --cl-color-on-action-primary: #ffffff;
     --cl-color-primary-container: #dceccb;
     --cl-color-on-primary-container: #172d0c;
+    --cl-color-secondary: #4d6146;
+    --cl-color-on-secondary: #ffffff;
+    --cl-color-secondary-container: var(--cl-ref-brand-tonal);
+    --cl-color-on-secondary-container: var(--cl-ref-brand-text);
     --cl-color-tertiary: #365e78;
+    --cl-color-on-tertiary: #ffffff;
     --cl-color-tertiary-container: #dfedf9;
     --cl-color-on-tertiary-container: #1f3546;
-    --cl-color-on-tertiary: #ffffff;
-    --cl-color-action-secondary: var(--cl-ref-brand-tonal);
-    --cl-color-on-action-secondary: var(--cl-ref-brand-text);
+
+    /* Backward-compatible action aliases & interactive states */
+    --cl-color-action-secondary: var(--cl-color-secondary-container);
+    --cl-color-on-action-secondary: var(--cl-color-on-secondary-container);
+    --cl-color-action-primary-hover: #244112;
+    --cl-color-action-secondary-hover: #d5e1c9;
+
+    /* Outline & Focus */
     --cl-color-outline: #6e7568;
     --cl-color-outline-variant: #ced4ca;
     --cl-color-border-decorative: var(--cl-color-outline-variant);
     --cl-color-border-input: var(--cl-color-outline);
     --cl-color-focus: var(--cl-ref-brand-primary);
+
+    /* Inverse roles */
+    --cl-color-inverse-surface: #2e322c;
+    --cl-color-inverse-on-surface: #eff3eb;
+    --cl-color-inverse-primary: #a9d28c;
+
+    /* Status & Error roles */
     --cl-color-success: #166534;
     --cl-color-on-success: #ffffff;
     --cl-color-success-surface: #f0fdf4;
@@ -31,9 +57,8 @@
     --cl-color-warning-surface: #fefce8;
     --cl-color-error: #991b1b;
     --cl-color-on-error: #ffffff;
+    --cl-color-error-container: #f9dedc;
+    --cl-color-on-error-container: #410e0b;
     --cl-color-error-surface: #fef2f2;
-    --cl-color-overlay: rgb(0 0 0 / 45%);
-    --cl-color-action-primary-hover: #244112;
-    --cl-color-action-secondary-hover: #d5e1c9;
   }
 }

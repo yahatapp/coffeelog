@@ -66,8 +66,8 @@
     position: absolute;
     pointer-events: none;
     top: 50%;
-    width: var(--cl-space-tight);
-    height: var(--cl-space-tight);
+    width: var(--cl-size-dot-sm);
+    height: var(--cl-size-dot-sm);
     transform: translate(-50%, -50%);
     border-radius: var(--cl-radius-action);
   }

@@ -77,7 +77,7 @@
   .duration {
     font-size: var(--cl-font-size-helper);
     color: var(--cl-color-text-muted);
-    font-weight: normal;
+    font-weight: var(--cl-font-weight-regular);
   }
   .duration {
     display: flex;

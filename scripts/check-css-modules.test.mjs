@@ -9,8 +9,20 @@ test("module rules reject global selectors, wrong layers, raw values and private
     ).errors,
     [],
   );
+  assert.deepEqual(
+    moduleIssues(
+      "@layer components { .root { background: color-mix(in srgb, var(--cl-color-on-primary-container) 8%, var(--cl-color-primary-container)); } }",
+      "components",
+    ).errors,
+    [],
+  );
   for (const css of [
     ".root { color: red; }",
+    "@layer components { .root { background: red; } }",
+    "@layer components { .root { background: #ffffff; } }",
+    "@layer components { .root { background: oklch(0.5 0.1 120); } }",
+    "@layer components { .root { background: color-mix(in srgb, red 8%, var(--cl-color-surface)); } }",
+    "@layer components { .root { background: color-mix(in srgb, #123456 8%, transparent); } }",
     "@layer pages { .root { margin: 1rem; } }",
     "@layer components { button { color: #123456; } }",
     "@layer components { .root { color: var(--cl-ref-brand-primary); } }",

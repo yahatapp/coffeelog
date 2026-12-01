@@ -88,8 +88,10 @@
     color: var(--cl-color-action-primary);
     overflow-wrap: anywhere;
   }
-  .recordLink:hover {
-    background: var(--cl-color-surface-tonal);
+  @media (hover: hover) {
+    .recordLink:hover {
+      background: var(--cl-color-surface-tonal);
+    }
   }
   .recordLink:focus-visible {
     outline: var(--cl-focus-width) solid var(--cl-color-focus);

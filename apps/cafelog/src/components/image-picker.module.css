@@ -66,12 +66,14 @@
     font-size: var(--cl-font-size-helper);
     font-weight: var(--cl-font-weight-medium);
   }
-  .add:hover:not(:disabled) {
-    background: color-mix(
-      in srgb,
-      var(--cl-color-on-tertiary-container) 8%,
-      var(--cl-color-tertiary-container)
-    );
+  @media (hover: hover) {
+    .add:hover:not(:disabled) {
+      background: color-mix(
+        in srgb,
+        var(--cl-color-on-tertiary-container) 8%,
+        var(--cl-color-tertiary-container)
+      );
+    }
   }
   .file {
     position: absolute;

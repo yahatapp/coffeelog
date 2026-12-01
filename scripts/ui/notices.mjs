@@ -35,8 +35,8 @@ export async function verifyNotices(page, { app, width, output }) {
     expect(b.y).toBeGreaterThanOrEqual(Math.max(h.y + h.height, c.y + c.height));
     expect(c.y).toBeLessThan(h.y + h.height);
     expect(c.y + c.height).toBeGreaterThan(h.y);
-    expect(c.width).toBeGreaterThanOrEqual(44);
-    expect(c.height).toBeGreaterThanOrEqual(44);
+    expect(c.width).toBeGreaterThanOrEqual(48);
+    expect(c.height).toBeGreaterThanOrEqual(48);
     expect(b.x).toBeGreaterThanOrEqual(0);
     expect(b.x + b.width).toBeLessThanOrEqual(width);
     if (variant === "success") {

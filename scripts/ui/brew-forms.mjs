@@ -14,7 +14,7 @@ export async function verifyBrewForms(
       .getByRole("button", { name: /注ぎ回数を|評価上げる|評価下げる/ })
       .all()) {
       const box = await button.boundingBox();
-      if (!box || box.width < 44 || box.height < 44) throw new Error("Counter target below 44px");
+      if (!box || box.width < 48 || box.height < 48) throw new Error("Counter target below 48px");
     }
     const result = await new AxeBuilder({ page })
       .include("form")

@@ -308,7 +308,7 @@ try {
                 await expect(nav.locator('a[aria-current="page"]')).toHaveCount(1);
                 for (const link of await nav.getByRole("link").all()) {
                   const box = await link.boundingBox();
-                  if (!box || box.height < 44 || box.width < 44)
+                  if (!box || box.height < 48 || box.width < 48)
                     throw new Error("Navigation target too small");
                 }
                 if ((await page.locator('[data-clarity-mask="True"]').count()) !== 1)
@@ -659,8 +659,8 @@ try {
             const checkbox = page.locator("#catalog-check");
             await expect(checkbox.locator("+ span")).toHaveCSS("border-top-color", outline);
             const targetBox = await checkbox.boundingBox();
-            expect(targetBox.width).toBeGreaterThanOrEqual(44);
-            expect(targetBox.height).toBeGreaterThanOrEqual(44);
+            expect(targetBox.width).toBeGreaterThanOrEqual(48);
+            expect(targetBox.height).toBeGreaterThanOrEqual(48);
             const indicatorBox = await checkbox.locator("+ span").boundingBox();
             expect(indicatorBox.width).toBeLessThan(targetBox.width);
             await checkbox.click({ position: { x: 2, y: 2 } });
@@ -764,13 +764,13 @@ try {
               const box = await page
                 .getByRole("button", { name: `サイズ ${size}`, exact: true })
                 .boundingBox();
-              if (!box || box.height < 44) throw new Error(`Insufficient target size: ${size}`);
+              if (!box || box.height < 48) throw new Error(`Insufficient target size: ${size}`);
             }
             const outlineChip = page.getByRole("button", { name: "枠線のチップ", exact: true });
             const chipFace = outlineChip.locator(":scope > span");
             const chipTarget = await outlineChip.boundingBox();
-            expect(chipTarget.width).toBeGreaterThanOrEqual(44);
-            expect(chipTarget.height).toBeGreaterThanOrEqual(44);
+            expect(chipTarget.width).toBeGreaterThanOrEqual(48);
+            expect(chipTarget.height).toBeGreaterThanOrEqual(48);
             expect((await chipFace.boundingBox()).height).toBeLessThan(chipTarget.height);
             await expect(chipFace).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
             await expect(chipFace).toHaveCSS("border-top-style", "solid");

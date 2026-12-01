@@ -23,7 +23,7 @@
     width: var(--cl-size-icon);
     height: var(--cl-size-icon);
     border: var(--cl-border-width) solid var(--cl-color-border-input);
-    border-radius: var(--cl-space-tight);
+    border-radius: var(--cl-radius-checkbox);
     background: var(--cl-color-surface-container-lowest);
     pointer-events: none;
   }

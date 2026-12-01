@@ -38,7 +38,6 @@ declare const styles: {
   readonly onPrimary: string;
   readonly optionalDetails: string;
   readonly pill: string;
-  readonly placeholder: string;
   readonly primaryBadge: string;
   readonly ratingFilled: string;
   readonly relative: string;
@@ -46,7 +45,6 @@ declare const styles: {
   readonly rounded: string;
   readonly row: string;
   readonly separated: string;
-  readonly spinner: string;
   readonly spread: string;
   readonly stack: string;
   readonly start: string;

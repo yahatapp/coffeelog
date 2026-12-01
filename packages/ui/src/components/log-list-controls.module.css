@@ -27,6 +27,9 @@
     white-space: nowrap;
     font-weight: var(--cl-font-weight-medium);
     cursor: pointer;
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
   }
   .option[aria-pressed="true"] {
     color: var(--cl-color-action-primary);
@@ -46,8 +49,8 @@
     outline-offset: var(--cl-focus-offset);
   }
   .marker {
-    width: var(--cl-space-tight);
-    height: var(--cl-space-tight);
+    width: var(--cl-size-dot-sm);
+    height: var(--cl-size-dot-sm);
     border-radius: var(--cl-radius-action);
     background: var(--cl-color-temperature-hot);
   }

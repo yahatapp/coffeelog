@@ -1,13 +1,47 @@
 :root {
+  /* Space */
   --cl-ref-space-1: 0.25rem;
   --cl-ref-space-2: 0.5rem;
   --cl-ref-space-3: 0.75rem;
   --cl-ref-space-4: 1rem;
   --cl-ref-space-6: 1.5rem;
   --cl-ref-space-8: 2rem;
+
+  /* Shape (M3 7-step scale + checkbox) */
+  --cl-ref-radius-none: 0;
+  --cl-ref-radius-checkbox: 0.125rem;
+  --cl-ref-radius-xs: 0.25rem;
   --cl-ref-radius-sm: 0.5rem;
-  --cl-ref-radius-md: 1rem;
-  --cl-ref-radius-pill: 9999px;
-  --cl-ref-duration-fast: 120ms;
-  --cl-ref-duration-normal: 200ms;
+  --cl-ref-radius-md: 0.75rem;
+  --cl-ref-radius-lg: 1rem;
+  --cl-ref-radius-xl: 1.75rem;
+  --cl-ref-radius-full: 9999px;
+
+  /* Motion duration (M3 50ms increments) */
+  --cl-ref-duration-short1: 50ms;
+  --cl-ref-duration-short2: 100ms;
+  --cl-ref-duration-short3: 150ms;
+  --cl-ref-duration-short4: 200ms;
+  --cl-ref-duration-medium1: 250ms;
+  --cl-ref-duration-medium2: 300ms;
+  --cl-ref-duration-medium4: 400ms;
+  --cl-ref-duration-long2: 500ms;
+  --cl-ref-duration-extra-long4: 1000ms;
+
+  /* Motion easing (M3 curves) */
+  --cl-ref-easing-standard: cubic-bezier(0.2, 0, 0, 1);
+  --cl-ref-easing-standard-decelerate: cubic-bezier(0, 0, 0, 1);
+  --cl-ref-easing-standard-accelerate: cubic-bezier(0.3, 0, 1, 1);
+  --cl-ref-easing-emphasized: cubic-bezier(0.2, 0, 0, 1);
+  --cl-ref-easing-emphasized-decelerate: cubic-bezier(0.05, 0.7, 0.1, 1);
+  --cl-ref-easing-emphasized-accelerate: cubic-bezier(0.3, 0, 0.8, 0.15);
+  --cl-ref-easing-linear: linear;
+
+  /* Elevation (M3 key + ambient two-layer shadows) */
+  --cl-ref-elevation-0: none;
+  --cl-ref-elevation-1: 0 1px 2px 0 rgb(0 0 0 / 30%), 0 1px 3px 1px rgb(0 0 0 / 15%);
+  --cl-ref-elevation-2: 0 1px 2px 0 rgb(0 0 0 / 30%), 0 2px 6px 2px rgb(0 0 0 / 15%);
+  --cl-ref-elevation-3: 0 1px 3px 0 rgb(0 0 0 / 30%), 0 4px 8px 3px rgb(0 0 0 / 15%);
+  --cl-ref-elevation-4: 0 2px 3px 0 rgb(0 0 0 / 30%), 0 6px 10px 4px rgb(0 0 0 / 15%);
+  --cl-ref-elevation-5: 0 4px 4px 0 rgb(0 0 0 / 30%), 0 8px 12px 6px rgb(0 0 0 / 15%);
 }

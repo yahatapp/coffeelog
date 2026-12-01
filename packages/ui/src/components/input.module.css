@@ -7,7 +7,7 @@
     border: var(--cl-border-width) solid var(--cl-color-border-input);
     border-radius: var(--cl-radius-control);
     padding: var(--cl-space-field-gap);
-    font-size: var(--cl-font-size-label);
+    font-size: var(--cl-font-size-body-large);
     color: var(--cl-color-text);
     background: var(--cl-color-surface-container-lowest);
     transition: border-color var(--cl-motion-fast);

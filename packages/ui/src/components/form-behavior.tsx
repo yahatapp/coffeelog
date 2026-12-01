@@ -57,26 +57,30 @@ export function useUnsavedChanges(
       >
         <AlertDialog.Portal>
           <AlertDialog.Backdrop className={styles.backdrop} />
-          <AlertDialog.Popup className={styles.dialog}>
-            <AlertDialog.Title className={styles.title}>入力内容を破棄しますか？</AlertDialog.Title>
-            <AlertDialog.Description>保存していない変更が失われます。</AlertDialog.Description>
-            <div className={styles.actions}>
-              <Button type="button" variant="outline-variant" onClick={close}>
-                入力を続ける
-              </Button>
-              <Button
-                type="button"
-                variant="danger"
-                onClick={() => {
-                  if (blocker.state === "blocked") blocker.proceed();
-                  else discard?.();
-                  setDiscard(null);
-                }}
-              >
-                破棄する
-              </Button>
-            </div>
-          </AlertDialog.Popup>
+          <AlertDialog.Viewport className={styles.viewport}>
+            <AlertDialog.Popup className={styles.dialog}>
+              <AlertDialog.Title className={styles.title}>入力内容を破棄しますか？</AlertDialog.Title>
+              <AlertDialog.Description className={styles.description}>
+                保存していない変更が失われます。
+              </AlertDialog.Description>
+              <div className={styles.actions}>
+                <Button type="button" variant="outline-variant" onClick={close}>
+                  入力を続ける
+                </Button>
+                <Button
+                  type="button"
+                  variant="danger"
+                  onClick={() => {
+                    if (blocker.state === "blocked") blocker.proceed();
+                    else discard?.();
+                    setDiscard(null);
+                  }}
+                >
+                  破棄する
+                </Button>
+              </div>
+            </AlertDialog.Popup>
+          </AlertDialog.Viewport>
         </AlertDialog.Portal>
       </AlertDialog.Root>
     ),

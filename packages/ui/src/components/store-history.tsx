@@ -188,6 +188,7 @@ export function StoreList({
           <Input
             ref={searchRef}
             type="search"
+            enterKeyHint="search"
             value={search}
             onChange={(event) => updateOptions({ ...current, search: event.target.value })}
             placeholder="店舗名・都道府県"
@@ -256,7 +257,14 @@ function SearchIcon() {
 const dateLabel = (date: string | null) => formatDisplayDate(date) ?? "日付未登録";
 
 function Rating({ rating }: { rating: number | null }) {
-  return <span className={styles.rating}>{rating == null ? "評価なし" : `★ ${rating}`}</span>;
+  if (rating == null) {
+    return <span className={styles.rating}>評価なし</span>;
+  }
+  return (
+    <span className={styles.rating} role="img" aria-label={`評価 ${rating}`}>
+      <span aria-hidden="true">★</span> {rating}
+    </span>
+  );
 }
 
 function CafeRecordModal({

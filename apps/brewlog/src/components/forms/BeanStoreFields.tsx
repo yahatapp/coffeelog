@@ -85,6 +85,7 @@ export function BeanStoreFields({ form, disabled }: { form: BeanFormApi; disable
                             {...control}
                             id="bean-store-name"
                             required
+                            enterKeyHint="next"
                             value={field.state.value}
                             disabled={disabled}
                             onChange={(event) => field.handleChange(event.target.value)}
@@ -144,6 +145,10 @@ export function BeanStoreFields({ form, disabled }: { form: BeanFormApi; disable
                           <div className={styles.row}>
                             <Input
                               type="url"
+                              inputMode="url"
+                              autoCapitalize="none"
+                              spellCheck={false}
+                              enterKeyHint="next"
                               aria-label={`お店のリンク ${index + 1}`}
                               value={link.state.value}
                               disabled={disabled}

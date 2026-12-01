@@ -53,6 +53,9 @@
     max-inline-size: 100%;
     border-radius: var(--cl-radius-action);
     vertical-align: middle;
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
   }
   .action > .filled {
     color: var(--cl-color-on-action-secondary);
@@ -61,8 +64,10 @@
   .action > .chip {
     transition: background-color var(--cl-motion-fast);
   }
-  .action:hover:not(:disabled) > .chip {
-    background: var(--cl-color-action-secondary-hover);
+  @media (hover: hover) {
+    .action:hover:not(:disabled) > .chip {
+      background: var(--cl-color-action-secondary-hover);
+    }
   }
   .action:focus-visible {
     outline: var(--cl-focus-width) solid var(--cl-color-focus);

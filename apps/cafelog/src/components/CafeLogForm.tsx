@@ -106,6 +106,7 @@ export const CafeLogForm = ({
                     <Input
                       {...control}
                       type="text"
+                      enterKeyHint="next"
                       list="registered-stores"
                       value={field.state.value}
                       onChange={(event) => {
@@ -296,6 +297,10 @@ export const CafeLogForm = ({
                             <Input
                               {...control}
                               type="url"
+                              inputMode="url"
+                              autoCapitalize="none"
+                              spellCheck={false}
+                              enterKeyHint="next"
                               value={linkField.state.value}
                               onChange={(event) => {
                                 manualLinks.current[index] = true;
@@ -553,6 +558,8 @@ export const CafeLogForm = ({
                     <Input
                       {...control}
                       type="number"
+                      inputMode="numeric"
+                      enterKeyHint="done"
                       min="0"
                       step="1"
                       pattern="[0-9]*"

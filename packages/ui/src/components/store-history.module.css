@@ -39,6 +39,9 @@
     font-size: var(--cl-font-size-helper);
     font-weight: var(--cl-font-weight-medium);
     cursor: pointer;
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
   }
   .sortOption[aria-pressed="true"] {
     background: var(--cl-color-surface-container-lowest);
@@ -55,6 +58,9 @@
     border-radius: var(--cl-radius-action);
     color: var(--cl-color-action-primary);
     cursor: pointer;
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
   }
   .largeIcon {
     font-size: var(--cl-font-size-heading);
@@ -113,10 +119,12 @@
     min-height: var(--cl-size-target-min);
     cursor: pointer;
   }
-  .storeButton:hover,
-  .recordButton:hover,
-  .iconButton:hover {
-    background: var(--cl-color-surface-tonal);
+  @media (hover: hover) {
+    .storeButton:hover,
+    .recordButton:hover,
+    .iconButton:hover {
+      background: var(--cl-color-surface-tonal);
+    }
   }
   .storeButton:focus-visible,
   .recordButton:focus-visible,
@@ -143,13 +151,13 @@
     margin-top: var(--cl-space-tight);
   }
   .icon {
-    width: var(--cl-font-size-heading);
-    height: var(--cl-font-size-heading);
+    width: var(--cl-size-icon);
+    height: var(--cl-size-icon);
   }
   .backdrop {
     position: fixed;
     inset: 0;
-    z-index: var(--cl-layer-overlay);
+    z-index: var(--cl-layer-scrim);
     background: var(--cl-color-overlay);
   }
   .overlay {
@@ -159,14 +167,18 @@
     display: flex;
     align-items: flex-end;
     justify-content: center;
-    padding: max(var(--cl-space-page-inline), env(safe-area-inset-top)) var(--cl-space-page-inline)
-      max(var(--cl-space-page-inline), env(safe-area-inset-bottom));
+    overscroll-behavior: contain;
+    padding: calc(var(--cl-space-page-inline) + env(safe-area-inset-top))
+      calc(var(--cl-space-page-inline) + env(safe-area-inset-right))
+      calc(var(--cl-space-page-inline) + env(safe-area-inset-bottom))
+      calc(var(--cl-space-page-inline) + env(safe-area-inset-left));
   }
   .modal {
     width: 100%;
     max-width: var(--cl-size-content-max);
-    max-height: var(--cl-size-dialog-max);
+    max-height: min(var(--cl-size-dialog-max), 100%);
     overflow-y: auto;
+    overscroll-behavior: contain;
     padding: var(--cl-space-section-gap);
     border-radius: var(--cl-radius-card);
     background: var(--cl-color-surface-container-lowest);

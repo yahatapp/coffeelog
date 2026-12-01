@@ -56,7 +56,7 @@ const Settings = () => {
       {/* Equipment manager section */}
       <section className={styles.fieldStack}>
         <div className={styles.row}>
-          <Settings2 size={16} className={styles.accent} />
+          <Settings2 size={16} className={styles.accent} aria-hidden="true" />
           <h2 className={[styles.body, styles.strong, styles.accent].join(" ")}>器具マスタ管理</h2>
         </div>
         <Card>
@@ -71,7 +71,7 @@ const Settings = () => {
                 <span className={[styles.helper, styles.muted].join(" ")}>
                   {isLoading ? "-" : drippers.length}個
                 </span>
-                <ChevronRight size={16} className={styles.muted} />
+                <ChevronRight size={16} className={styles.muted} aria-hidden="true" />
               </div>
             </button>
             <button
@@ -84,7 +84,7 @@ const Settings = () => {
                 <span className={[styles.helper, styles.muted].join(" ")}>
                   {isLoading ? "-" : grinders.length}個
                 </span>
-                <ChevronRight size={16} className={styles.muted} />
+                <ChevronRight size={16} className={styles.muted} aria-hidden="true" />
               </div>
             </button>
           </div>

@@ -10,7 +10,7 @@
   }
   .secondaryLabel {
     font-size: var(--cl-font-size-helper);
-    font-weight: normal;
+    font-weight: var(--cl-font-weight-regular);
     color: var(--cl-color-text-muted);
   }
   .error {

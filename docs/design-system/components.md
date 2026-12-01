@@ -13,10 +13,10 @@
 - variant・size・状態の正確な型は定義元を参照する。
 - CardContentはカードの先頭に置くと全方向に余白が入り、CardHeaderの後では上の余白を省く。
 - iconボタンには操作名を付ける。装飾アイコンは読み上げ対象から外す。
-- Checkboxは見た目と操作領域を分ける。小さな枠の周囲も44px以上の範囲で操作でき、ラベルのクリックとSpaceキーで切り替えられる。
+- Checkboxは見た目と操作領域を分ける。小さな枠の周囲も48px以上の範囲で操作でき、ラベルのクリックとSpaceキーで切り替えられる。
 - ButtonにclassNameを渡して見た目を変える前に、既存の型付きAPIで表せるか確認する。
 - Buttonの`outline-variant`は、ラベルやアイコンが背景に対して4.5:1以上あり、それだけで操作対象が分かる場合に使う。
-- Chipは表示用のラベル、ChipButtonはボタン、ChipLinkはリンクに使う。背景付きは`filled`、背景なしで Outline Variant の枠線を添える場合は`outline`を指定する。操作できるチップは、表示部分の余白を詰めながら44px以上の操作領域を保つ。
+- Chipは表示用のラベル、ChipButtonはボタン、ChipLinkはリンクに使う。背景付きは`filled`、背景なしで Outline Variant の枠線を添える場合は`outline`を指定する。操作できるチップは、表示部分の余白を詰めながら48px以上の操作領域を保つ。
 - Cardの外枠は Outline Variant で囲い、選択状態を示す枠にはフォーカス色と同じ色を使う。
 - チップの文字サイズは通常 `helper` を使う。抽出コメントの定型文のような短い候補には `textSize="caption"` で一段階小さくできる。
 - 必須、invalid、read-only、disabled、loading、hover、focusは、利用する部品の状態として確認する。

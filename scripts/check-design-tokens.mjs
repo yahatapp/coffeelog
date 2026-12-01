@@ -8,6 +8,61 @@ export function declarations(css) {
   );
 }
 
+function splitTopLevelCommas(input) {
+  const parts = [];
+  let depth = 0;
+  let start = 0;
+  for (let i = 0; i < input.length; i += 1) {
+    const ch = input[i];
+    if (ch === "(") depth += 1;
+    else if (ch === ")") {
+      depth -= 1;
+      if (depth < 0) return null;
+    } else if (ch === "," && depth === 0) {
+      parts.push(input.slice(start, i).trim());
+      start = i + 1;
+    }
+  }
+  if (depth !== 0) return null;
+  parts.push(input.slice(start).trim());
+  return parts;
+}
+
+const COLOR_MIX_SPACE =
+  /^in\s+(?:srgb|srgb-linear|display-p3|a98-rgb|prophoto-rgb|rec2020|lab|oklab|xyz|xyz-d50|xyz-d65|(?:hsl|hwb|lch|oklch)(?:\s+(?:shorter|longer|increasing|decreasing)\s+hue)?)$/i;
+const OKLCH_PATTERN =
+  /^oklch\(\s*\d*\.?\d+%?\s+\d*\.?\d+%?\s+-?\d*\.?\d+(?:deg|rad|grad|turn)?(?:\s*\/\s*\d*\.?\d+%?)?\s*\)$/i;
+
+function isValidColorMixColor(value) {
+  return /^(?:transparent|currentColor)$/i.test(value) || isValidColor(value);
+}
+
+function isValidColorMixOperand(operand) {
+  const trimmed = operand.trim();
+  const leadingPct = trimmed.match(/^\d*\.?\d+%\s+([\s\S]+)$/);
+  if (leadingPct) return isValidColorMixColor(leadingPct[1].trim());
+  const trailingPct = trimmed.match(/^([\s\S]+?)\s+\d*\.?\d+%$/);
+  if (trailingPct) return isValidColorMixColor(trailingPct[1].trim());
+  return isValidColorMixColor(trimmed);
+}
+
+function isValidColor(value) {
+  const trimmed = value.trim();
+  if (/^(#[\da-f]{6}|rgba?\([\d\s.,/%]+\))$/i.test(trimmed)) return true;
+  if (OKLCH_PATTERN.test(trimmed)) return true;
+  if (/^color-mix\(/i.test(trimmed) && trimmed.endsWith(")")) {
+    const inner = trimmed.slice(trimmed.indexOf("(") + 1, -1).trim();
+    const parts = splitTopLevelCommas(inner);
+    if (!parts || parts.length !== 3) return false;
+    return (
+      COLOR_MIX_SPACE.test(parts[0]) &&
+      isValidColorMixOperand(parts[1]) &&
+      isValidColorMixOperand(parts[2])
+    );
+  }
+  return false;
+}
+
 export function validateTokens(contract, common, theme) {
   const values = new Map([...common, ...theme]);
   const errors = [];
@@ -25,19 +80,23 @@ export function validateTokens(contract, common, theme) {
     cache.set(name, result);
     return result;
   }
-  const patterns = {
-    color: /^(#[\da-f]{6}|rgba?\([\d\s.,/%]+\))$/i,
-    length: /^\d*\.?\d+(rem|px|dvh|vh|vw|%)$/,
-    duration: /^\d+(ms|s)$/,
-    number: /^\d+(\.\d+)?$/,
-    font: /\S/,
-    shadow: /^.+$/,
+  const validators = {
+    color: isValidColor,
+    length: (value) => /^(?:0|-?\d*\.?\d+(?:rem|em|px|dvh|vh|vw|%))$/.test(value),
+    duration: (value) => /^\d+(ms|s)$/.test(value),
+    easing: (value) =>
+      /^(?:linear|cubic-bezier\(\s*-?\d*\.?\d+(?:\s*,\s*-?\d*\.?\d+){3}\s*\)|linear\(\s*-?\d*\.?\d+(?:\s+\d*\.?\d+%){0,2}(?:\s*,\s*-?\d*\.?\d+(?:\s+\d*\.?\d+%){0,2})+\s*\))$/i.test(
+        value,
+      ),
+    number: (value) => /^\d+(\.\d+)?$/.test(value),
+    font: (value) => /\S/.test(value),
+    shadow: (value) => /^.+$/.test(value),
   };
   for (const [name, rule] of Object.entries(contract)) {
     if (!values.has(name) && !rule.required) continue;
     try {
       const value = expand(name);
-      if (!patterns[rule.type]?.test(value))
+      if (!validators[rule.type]?.(value))
         errors.push(`Invalid ${rule.type}: ${name} = ${value}`);
     } catch (error) {
       errors.push(error.message);

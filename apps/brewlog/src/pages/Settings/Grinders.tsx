@@ -68,6 +68,7 @@ const GrinderFields = ({
                   {...control}
                   id="grinderName"
                   placeholder="例: コマンダンテ C40、タイムモア C3"
+                  enterKeyHint="next"
                   value={field.state.value}
                   onChange={(event) => field.handleChange(event.target.value)}
                   onBlur={field.handleBlur}
@@ -103,6 +104,8 @@ const GrinderFields = ({
                         {...control}
                         id={id}
                         type="number"
+                        inputMode="numeric"
+                        enterKeyHint={name === "mediumCoarseMax" ? "done" : "next"}
                         min="1"
                         max="40"
                         value={field.state.value}
@@ -283,7 +286,7 @@ const Grinders = () => {
     <div className={styles.stack}>
       <div className={styles.row}>
         <Button variant="ghost" size="icon" onClick={goBack} type="button" aria-label="戻る">
-          <ArrowLeft size={20} />
+          <ArrowLeft size={20} aria-hidden="true" />
         </Button>
         <PageHeading className={[styles.heading, styles.strong, styles.accent].join(" ")}>
           グラインダー管理
@@ -330,11 +333,11 @@ const Grinders = () => {
                 )}
                 <Button type="submit" disabled={isSubmitting} fullWidth loading={isSubmitting}>
                   {isSubmitting ? (
-                    <Loader2 className={styles.spinner} size={14} />
+                    <Loader2 className={styles.spinner} size={14} aria-hidden="true" />
                   ) : editingId ? (
-                    <Pencil size={14} />
+                    <Pencil size={14} aria-hidden="true" />
                   ) : (
-                    <Plus size={14} />
+                    <Plus size={14} aria-hidden="true" />
                   )}
                   {editingId ? "変更を保存" : "グラインダーを登録"}
                 </Button>
@@ -385,7 +388,11 @@ const Grinders = () => {
                         variant="ghost"
                         size="icon"
                       >
-                        <CheckCircle size={18} className={grinder.isDefault ? styles.accent : ""} />
+                        <CheckCircle
+                          size={18}
+                          className={grinder.isDefault ? styles.accent : ""}
+                          aria-hidden="true"
+                        />
                       </Button>
                       <span className={styles.masterName}>
                         {grinder.name}

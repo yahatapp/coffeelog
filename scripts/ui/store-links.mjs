@@ -50,8 +50,8 @@ export async function verifyStoreLinks(
     expect(appearance.background).not.toBe("rgba(0, 0, 0, 0)");
     expect(appearance.radius).toBeGreaterThanOrEqual(20);
     const box = await link.boundingBox();
-    expect(box.height).toBeGreaterThanOrEqual(44);
-    expect(box.width).toBeGreaterThanOrEqual(44);
+    expect(box.height).toBeGreaterThanOrEqual(48);
+    expect(box.width).toBeGreaterThanOrEqual(48);
     if (iconOnly) {
       expect(box.width).toBe(56);
       expect(box.height).toBe(56);

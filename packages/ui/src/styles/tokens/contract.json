@@ -1,6 +1,66 @@
 {
+  "--cl-font-plain": {
+    "type": "font",
+    "required": true
+  },
+  "--cl-font-brand": {
+    "type": "font",
+    "required": true
+  },
   "--cl-font-body": {
     "type": "font",
+    "required": true
+  },
+  "--cl-font-size-headline-small": {
+    "type": "length",
+    "required": true
+  },
+  "--cl-font-size-title-large": {
+    "type": "length",
+    "required": true
+  },
+  "--cl-font-size-title-medium": {
+    "type": "length",
+    "required": true
+  },
+  "--cl-font-size-title-small": {
+    "type": "length",
+    "required": true
+  },
+  "--cl-font-size-body-large": {
+    "type": "length",
+    "required": true
+  },
+  "--cl-font-size-body-medium": {
+    "type": "length",
+    "required": true
+  },
+  "--cl-font-size-body-small": {
+    "type": "length",
+    "required": true
+  },
+  "--cl-font-size-label-large": {
+    "type": "length",
+    "required": true
+  },
+  "--cl-font-size-label-medium": {
+    "type": "length",
+    "required": true
+  },
+  "--cl-font-size-label-small": {
+    "type": "length",
+    "required": true
+  },
+  "--cl-font-size-page-title": {
+    "type": "length",
+    "required": true
+  },
+  "--cl-font-size-section-title": {
+    "type": "length",
+    "required": true
+  },
+  "--cl-font-size-heading": {
+    "type": "length",
     "required": true
   },
   "--cl-font-size-body": {
@@ -15,15 +75,67 @@
     "type": "length",
     "required": true
   },
+  "--cl-font-size-caption": {
+    "type": "length",
+    "required": true
+  },
+  "--cl-font-weight-regular": {
+    "type": "number",
+    "required": true
+  },
+  "--cl-font-weight-medium": {
+    "type": "number",
+    "required": true
+  },
+  "--cl-font-weight-semibold": {
+    "type": "number",
+    "required": true
+  },
+  "--cl-font-weight-strong": {
+    "type": "number",
+    "required": true
+  },
+  "--cl-line-height-tight": {
+    "type": "number",
+    "required": true
+  },
+  "--cl-line-height-heading": {
+    "type": "number",
+    "required": true
+  },
   "--cl-line-height-body": {
     "type": "number",
     "required": true
   },
-  "--cl-space-page-inline": {
+  "--cl-line-height-prose": {
+    "type": "number",
+    "required": true
+  },
+  "--cl-tracking-tight": {
+    "type": "length",
+    "required": true
+  },
+  "--cl-tracking-normal": {
+    "type": "length",
+    "required": true
+  },
+  "--cl-tracking-wide": {
+    "type": "length",
+    "required": true
+  },
+  "--cl-space-tight": {
     "type": "length",
     "required": true
   },
   "--cl-space-field-gap": {
+    "type": "length",
+    "required": true
+  },
+  "--cl-space-slider-inline": {
+    "type": "length",
+    "required": true
+  },
+  "--cl-space-page-inline": {
     "type": "length",
     "required": true
   },
@@ -47,11 +159,163 @@
     "type": "length",
     "required": true
   },
+  "--cl-size-textarea-min": {
+    "type": "length",
+    "required": true
+  },
+  "--cl-size-notice-max": {
+    "type": "length",
+    "required": true
+  },
+  "--cl-size-dialog-max": {
+    "type": "length",
+    "required": true
+  },
+  "--cl-size-viewport": {
+    "type": "length",
+    "required": true
+  },
+  "--cl-size-nav-icon": {
+    "type": "length",
+    "required": true
+  },
+  "--cl-size-state-min": {
+    "type": "length",
+    "required": true
+  },
+  "--cl-size-icon-xs": {
+    "type": "length",
+    "required": true
+  },
+  "--cl-size-icon-sm": {
+    "type": "length",
+    "required": true
+  },
+  "--cl-size-icon": {
+    "type": "length",
+    "required": true
+  },
+  "--cl-size-icon-md": {
+    "type": "length",
+    "required": true
+  },
+  "--cl-size-icon-lg": {
+    "type": "length",
+    "required": true
+  },
+  "--cl-size-icon-small": {
+    "type": "length",
+    "required": true
+  },
+  "--cl-size-icon-large": {
+    "type": "length",
+    "required": true
+  },
+  "--cl-size-icon-action-large": {
+    "type": "length",
+    "required": true
+  },
+  "--cl-size-spinner": {
+    "type": "length",
+    "required": true
+  },
+  "--cl-size-spinner-border": {
+    "type": "length",
+    "required": true
+  },
+  "--cl-size-dot-sm": {
+    "type": "length",
+    "required": true
+  },
+  "--cl-size-dot": {
+    "type": "length",
+    "required": true
+  },
+  "--cl-size-slider-thumb": {
+    "type": "length",
+    "required": true
+  },
+  "--cl-size-slider-track": {
+    "type": "length",
+    "required": true
+  },
+  "--cl-size-slider-labels": {
+    "type": "length",
+    "required": true
+  },
+  "--cl-size-flag-small": {
+    "type": "length",
+    "required": true
+  },
+  "--cl-size-flag-medium": {
+    "type": "length",
+    "required": true
+  },
+  "--cl-size-flag-large": {
+    "type": "length",
+    "required": true
+  },
+  "--cl-size-avatar": {
+    "type": "length",
+    "required": true
+  },
+  "--cl-size-brand-icon": {
+    "type": "length",
+    "required": true
+  },
+  "--cl-size-floating-action": {
+    "type": "length",
+    "required": true
+  },
+  "--cl-border-width": {
+    "type": "length",
+    "required": true
+  },
+  "--cl-focus-width": {
+    "type": "length",
+    "required": true
+  },
+  "--cl-focus-offset": {
+    "type": "length",
+    "required": true
+  },
+  "--cl-radius-none": {
+    "type": "length",
+    "required": true
+  },
+  "--cl-radius-checkbox": {
+    "type": "length",
+    "required": true
+  },
+  "--cl-radius-xs": {
+    "type": "length",
+    "required": true
+  },
+  "--cl-radius-field": {
+    "type": "length",
+    "required": true
+  },
+  "--cl-radius-control-inner": {
+    "type": "length",
+    "required": true
+  },
+  "--cl-radius-chip": {
+    "type": "length",
+    "required": true
+  },
   "--cl-radius-control": {
     "type": "length",
     "required": true
   },
+  "--cl-radius-md": {
+    "type": "length",
+    "required": true
+  },
   "--cl-radius-card": {
+    "type": "length",
+    "required": true
+  },
+  "--cl-radius-dialog": {
     "type": "length",
     "required": true
   },
@@ -67,7 +331,91 @@
     "type": "duration",
     "required": true
   },
+  "--cl-motion-standard": {
+    "type": "duration",
+    "required": true
+  },
+  "--cl-motion-enter": {
+    "type": "duration",
+    "required": true
+  },
+  "--cl-motion-exit": {
+    "type": "duration",
+    "required": true
+  },
+  "--cl-motion-loading": {
+    "type": "duration",
+    "required": true
+  },
+  "--cl-easing-standard": {
+    "type": "easing",
+    "required": true
+  },
+  "--cl-easing-standard-enter": {
+    "type": "easing",
+    "required": true
+  },
+  "--cl-easing-standard-exit": {
+    "type": "easing",
+    "required": true
+  },
+  "--cl-easing-emphasized": {
+    "type": "easing",
+    "required": true
+  },
+  "--cl-easing-enter": {
+    "type": "easing",
+    "required": true
+  },
+  "--cl-easing-exit": {
+    "type": "easing",
+    "required": true
+  },
+  "--cl-easing-linear": {
+    "type": "easing",
+    "required": true
+  },
+  "--cl-elevation-0": {
+    "type": "shadow",
+    "required": true
+  },
+  "--cl-elevation-1": {
+    "type": "shadow",
+    "required": true
+  },
+  "--cl-elevation-2": {
+    "type": "shadow",
+    "required": true
+  },
+  "--cl-elevation-3": {
+    "type": "shadow",
+    "required": true
+  },
+  "--cl-elevation-4": {
+    "type": "shadow",
+    "required": true
+  },
+  "--cl-elevation-5": {
+    "type": "shadow",
+    "required": true
+  },
+  "--cl-shadow-card": {
+    "type": "shadow",
+    "required": true
+  },
   "--cl-layer-nav": {
+    "type": "number",
+    "required": true
+  },
+  "--cl-layer-floating": {
+    "type": "number",
+    "required": true
+  },
+  "--cl-layer-popover": {
+    "type": "number",
+    "required": true
+  },
+  "--cl-layer-scrim": {
     "type": "number",
     "required": true
   },
@@ -79,8 +427,48 @@
     "type": "number",
     "required": true
   },
-  "--cl-border-width": {
+  "--cl-state-hover-opacity": {
+    "type": "number",
+    "required": true
+  },
+  "--cl-state-focus-opacity": {
+    "type": "number",
+    "required": true
+  },
+  "--cl-state-pressed-opacity": {
+    "type": "number",
+    "required": true
+  },
+  "--cl-state-dragged-opacity": {
+    "type": "number",
+    "required": true
+  },
+  "--cl-state-hover-percent": {
     "type": "length",
+    "required": true
+  },
+  "--cl-state-focus-percent": {
+    "type": "length",
+    "required": true
+  },
+  "--cl-state-pressed-percent": {
+    "type": "length",
+    "required": true
+  },
+  "--cl-state-dragged-percent": {
+    "type": "length",
+    "required": true
+  },
+  "--cl-opacity-disabled": {
+    "type": "number",
+    "required": true
+  },
+  "--cl-opacity-disabled-container": {
+    "type": "number",
+    "required": true
+  },
+  "--cl-opacity-disabled-content": {
+    "type": "number",
     "required": true
   },
   "--cl-color-text": {
@@ -115,6 +503,22 @@
     "type": "color",
     "required": true
   },
+  "--cl-color-surface-container-low": {
+    "type": "color",
+    "required": true
+  },
+  "--cl-color-surface-container": {
+    "type": "color",
+    "required": true
+  },
+  "--cl-color-surface-container-high": {
+    "type": "color",
+    "required": true
+  },
+  "--cl-color-surface-container-highest": {
+    "type": "color",
+    "required": true
+  },
   "--cl-color-surface-tonal": {
     "type": "color",
     "required": true
@@ -132,6 +536,22 @@
     "required": true
   },
   "--cl-color-on-primary-container": {
+    "type": "color",
+    "required": true
+  },
+  "--cl-color-secondary": {
+    "type": "color",
+    "required": true
+  },
+  "--cl-color-on-secondary": {
+    "type": "color",
+    "required": true
+  },
+  "--cl-color-secondary-container": {
+    "type": "color",
+    "required": true
+  },
+  "--cl-color-on-secondary-container": {
     "type": "color",
     "required": true
   },
@@ -159,6 +579,14 @@
     "type": "color",
     "required": true
   },
+  "--cl-color-action-primary-hover": {
+    "type": "color",
+    "required": true
+  },
+  "--cl-color-action-secondary-hover": {
+    "type": "color",
+    "required": true
+  },
   "--cl-color-outline": {
     "type": "color",
     "required": true
@@ -176,6 +604,18 @@
     "required": true
   },
   "--cl-color-focus": {
+    "type": "color",
+    "required": true
+  },
+  "--cl-color-inverse-surface": {
+    "type": "color",
+    "required": true
+  },
+  "--cl-color-inverse-on-surface": {
+    "type": "color",
+    "required": true
+  },
+  "--cl-color-inverse-primary": {
     "type": "color",
     "required": true
   },
@@ -211,7 +651,23 @@
     "type": "color",
     "required": true
   },
+  "--cl-color-error-container": {
+    "type": "color",
+    "required": true
+  },
+  "--cl-color-on-error-container": {
+    "type": "color",
+    "required": true
+  },
   "--cl-color-error-surface": {
+    "type": "color",
+    "required": true
+  },
+  "--cl-color-error-hover": {
+    "type": "color",
+    "required": true
+  },
+  "--cl-color-scrim": {
     "type": "color",
     "required": true
   },
@@ -219,47 +675,51 @@
     "type": "color",
     "required": true
   },
-  "--cl-size-textarea-min": {
-    "type": "length",
-    "required": true
-  },
-  "--cl-focus-width": {
-    "type": "length",
-    "required": true
-  },
-  "--cl-focus-offset": {
-    "type": "length",
-    "required": true
-  },
-  "--cl-font-weight-medium": {
-    "type": "number",
-    "required": true
-  },
-  "--cl-opacity-disabled": {
-    "type": "number",
-    "required": true
-  },
-  "--cl-font-size-heading": {
-    "type": "length",
-    "required": true
-  },
-  "--cl-font-weight-strong": {
-    "type": "number",
-    "required": true
-  },
-  "--cl-space-tight": {
-    "type": "length",
-    "required": true
-  },
-  "--cl-shadow-card": {
-    "type": "shadow",
-    "required": true
-  },
-  "--cl-color-action-primary-hover": {
+  "--cl-color-state-hover": {
     "type": "color",
     "required": true
   },
-  "--cl-color-action-secondary-hover": {
+  "--cl-color-state-focus": {
+    "type": "color",
+    "required": true
+  },
+  "--cl-color-state-pressed": {
+    "type": "color",
+    "required": true
+  },
+  "--cl-color-state-dragged": {
+    "type": "color",
+    "required": true
+  },
+  "--cl-color-state-primary-hover": {
+    "type": "color",
+    "required": true
+  },
+  "--cl-color-state-primary-pressed": {
+    "type": "color",
+    "required": true
+  },
+  "--cl-color-primary-container-hover": {
+    "type": "color",
+    "required": true
+  },
+  "--cl-color-primary-container-pressed": {
+    "type": "color",
+    "required": true
+  },
+  "--cl-color-tertiary-container-hover": {
+    "type": "color",
+    "required": true
+  },
+  "--cl-color-tertiary-container-pressed": {
+    "type": "color",
+    "required": true
+  },
+  "--cl-color-disabled-container": {
+    "type": "color",
+    "required": true
+  },
+  "--cl-color-disabled-content": {
     "type": "color",
     "required": true
   },
@@ -279,76 +739,8 @@
     "type": "color",
     "required": true
   },
-  "--cl-motion-loading": {
-    "type": "duration",
-    "required": true
-  },
-  "--cl-size-notice-max": {
-    "type": "length",
-    "required": true
-  },
-  "--cl-size-dialog-max": {
-    "type": "length",
-    "required": true
-  },
-  "--cl-size-viewport": {
-    "type": "length",
-    "required": true
-  },
-  "--cl-size-nav-icon": {
-    "type": "length",
-    "required": true
-  },
-  "--cl-size-state-min": {
-    "type": "length",
-    "required": true
-  },
-  "--cl-size-icon": {
-    "type": "length",
-    "required": true
-  },
-  "--cl-space-slider-inline": {
-    "type": "length",
-    "required": true
-  },
-  "--cl-size-slider-thumb": {
-    "type": "length",
-    "required": true
-  },
-  "--cl-size-slider-track": {
-    "type": "length",
-    "required": true
-  },
-  "--cl-size-slider-labels": {
-    "type": "length",
-    "required": true
-  },
-  "--cl-font-size-page-title": {
-    "type": "length",
-    "required": true
-  },
-  "--cl-font-size-section-title": {
-    "type": "length",
-    "required": true
-  },
   "--cl-color-rating": {
     "type": "color",
-    "required": true
-  },
-  "--cl-color-error-hover": {
-    "type": "color",
-    "required": true
-  },
-  "--cl-size-flag-small": {
-    "type": "length",
-    "required": true
-  },
-  "--cl-size-flag-medium": {
-    "type": "length",
-    "required": true
-  },
-  "--cl-size-flag-large": {
-    "type": "length",
     "required": true
   },
   "--cl-color-roast-light": {
@@ -371,44 +763,12 @@
     "type": "color",
     "required": true
   },
-  "--cl-size-avatar": {
-    "type": "length",
-    "required": true
-  },
-  "--cl-size-brand-icon": {
-    "type": "length",
-    "required": true
-  },
   "--cl-color-media-surface": {
     "type": "color",
     "required": true
   },
   "--cl-color-on-media": {
     "type": "color",
-    "required": true
-  },
-  "--cl-size-floating-action": {
-    "type": "length",
-    "required": true
-  },
-  "--cl-layer-floating": {
-    "type": "number",
-    "required": true
-  },
-  "--cl-font-size-caption": {
-    "type": "length",
-    "required": true
-  },
-  "--cl-size-icon-small": {
-    "type": "length",
-    "required": true
-  },
-  "--cl-size-icon-large": {
-    "type": "length",
-    "required": true
-  },
-  "--cl-size-icon-action-large": {
-    "type": "length",
     "required": true
   }
 }

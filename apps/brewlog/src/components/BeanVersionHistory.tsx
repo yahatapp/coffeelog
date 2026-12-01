@@ -18,7 +18,7 @@ export const BeanVersionHistory = ({ bean }: { bean: Bean }) => {
       <CardContent>
         {beansQuery.isPending ? (
           <p className={[styles.row, styles.body, styles.muted].join(" ")} role="status">
-            <Loader2 size={16} className={styles.spinner} /> 履歴を読み込み中
+            <Loader2 size={16} className={styles.spinner} aria-hidden="true" /> 履歴を読み込み中
           </p>
         ) : beansQuery.isError ? (
           <div className={[styles.body, styles.muted].join(" ")} role="status">

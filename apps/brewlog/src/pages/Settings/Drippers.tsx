@@ -136,7 +136,7 @@ const Drippers = () => {
     <div className={styles.stack}>
       <div className={styles.row}>
         <Button variant="ghost" size="icon" onClick={goBack} type="button" aria-label="戻る">
-          <ArrowLeft size={20} />
+          <ArrowLeft size={20} aria-hidden="true" />
         </Button>
         <PageHeading className={[styles.heading, styles.strong, styles.accent].join(" ")}>
           ドリッパー管理
@@ -172,6 +172,7 @@ const Drippers = () => {
                         <Input
                           {...control}
                           placeholder="新しいドリッパー名..."
+                          enterKeyHint="done"
                           value={field.state.value}
                           onChange={(event) => field.handleChange(event.target.value)}
                           onBlur={field.handleBlur}
@@ -208,11 +209,11 @@ const Drippers = () => {
                 )}
                 <Button type="submit" disabled={isSubmitting} loading={isSubmitting}>
                   {isSubmitting ? (
-                    <Loader2 className={styles.spinner} size={16} />
+                    <Loader2 className={styles.spinner} size={16} aria-hidden="true" />
                   ) : editingId ? (
-                    <Pencil size={16} />
+                    <Pencil size={16} aria-hidden="true" />
                   ) : (
-                    <Plus size={16} />
+                    <Plus size={16} aria-hidden="true" />
                   )}
                   {editingId ? "保存" : "追加"}
                 </Button>
@@ -261,7 +262,11 @@ const Drippers = () => {
                       variant="ghost"
                       size="icon"
                     >
-                      <CheckCircle size={18} className={dripper.isDefault ? styles.accent : ""} />
+                      <CheckCircle
+                        size={18}
+                        className={dripper.isDefault ? styles.accent : ""}
+                        aria-hidden="true"
+                      />
                     </Button>
                     <span className={styles.masterName}>
                       {dripper.name}

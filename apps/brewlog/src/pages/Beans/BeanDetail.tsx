@@ -122,7 +122,7 @@ const BeanDetail = () => {
             <h2 className={styles.beanName}>{bean.name}</h2>
             {bean.origin && (
               <div className={styles.origin}>
-                <OriginFlag origin={bean.origin} size="sm" />
+                <OriginFlag origin={bean.origin} size="sm" decorative />
                 <span>{bean.origin}</span>
               </div>
             )}

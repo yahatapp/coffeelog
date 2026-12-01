@@ -6,6 +6,58 @@ const files = (dir) =>
   readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
     e.isDirectory() ? files(`${dir}/${e.name}`) : [`${dir}/${e.name}`],
   );
+function splitTopLevelCommas(input) {
+  const parts = [];
+  let depth = 0;
+  let start = 0;
+  for (let i = 0; i < input.length; i += 1) {
+    const ch = input[i];
+    if (ch === "(") depth += 1;
+    else if (ch === ")") {
+      depth -= 1;
+      if (depth < 0) return null;
+    } else if (ch === "," && depth === 0) {
+      parts.push(input.slice(start, i).trim());
+      start = i + 1;
+    }
+  }
+  if (depth !== 0) return null;
+  parts.push(input.slice(start).trim());
+  return parts;
+}
+
+const COLOR_MIX_SPACE =
+  /^in\s+(?:srgb|srgb-linear|display-p3|a98-rgb|prophoto-rgb|rec2020|lab|oklab|xyz|xyz-d50|xyz-d65|(?:hsl|hwb|lch|oklch)(?:\s+(?:shorter|longer|increasing|decreasing)\s+hue)?)$/i;
+
+function isApprovedColorMixOperand(operand) {
+  const trimmed = operand.trim();
+  const pct = "(?:\\d*\\.?\\d+%|var\\(--[\\w-]+\\))";
+  const leadingPct = trimmed.match(new RegExp(`^${pct}\\s+([\\s\\S]+)$`));
+  if (leadingPct && isApprovedColorValue(leadingPct[1].trim())) return true;
+  const trailingPct = trimmed.match(new RegExp(`^([\\s\\S]+?)\\s+${pct}$`));
+  if (trailingPct && isApprovedColorValue(trailingPct[1].trim())) return true;
+  return isApprovedColorValue(trimmed);
+}
+
+function isApprovedColorValue(value) {
+  const trimmed = value.trim();
+  if (/^(?:currentColor|transparent|none|inherit)$/i.test(trimmed)) return true;
+  if (/^var\(--[\w-]+\)$/.test(trimmed)) return true;
+  const varWithFallback = trimmed.match(/^var\(--[\w-]+\s*,\s*([\s\S]+)\)$/);
+  if (varWithFallback) return isApprovedColorValue(varWithFallback[1]);
+  if (/^color-mix\(/i.test(trimmed) && trimmed.endsWith(")")) {
+    const inner = trimmed.slice(trimmed.indexOf("(") + 1, -1).trim();
+    const parts = splitTopLevelCommas(inner);
+    if (!parts || parts.length !== 3) return false;
+    return (
+      COLOR_MIX_SPACE.test(parts[0]) &&
+      isApprovedColorMixOperand(parts[1]) &&
+      isApprovedColorMixOperand(parts[2])
+    );
+  }
+  return false;
+}
+
 export function moduleIssues(css, layer) {
   const errors = [];
   const classes = new Set();
@@ -26,13 +78,14 @@ export function moduleIssues(css, layer) {
   tree.walkDecls((d) => {
     if (/var\(--cl-ref-/.test(d.value)) errors.push("Primitive token reference");
     if (
-      /^(color|background-color|border-color|outline-color|accent-color|fill|stroke)$/.test(
+      /^(color|background|background-color|border-color|outline-color|accent-color|fill|stroke)$/.test(
         d.prop,
       ) &&
-      !/^var\(|^(currentColor|transparent|none|inherit)$/.test(d.value)
+      !isApprovedColorValue(d.value)
     )
       errors.push(`Unapproved color in ${d.prop}`);
-    if (/#[\da-f]{3,8}\b|\b(?:rgb|hsl)a?\(/i.test(d.value)) errors.push(`Raw color in ${d.prop}`);
+    if (/#[\da-f]{3,8}\b|\b(?:rgb|hsl|oklch|oklab|lab|lch|hwb)a?\(/i.test(d.value))
+      errors.push(`Raw color in ${d.prop}`);
     const withoutVars = d.value.replace(/var\([^)]*\)/g, "");
     if (/\b\d*\.?\d+(?:px|rem|ms|s)\b/.test(withoutVars)) errors.push(`Raw dimension in ${d.prop}`);
     if (

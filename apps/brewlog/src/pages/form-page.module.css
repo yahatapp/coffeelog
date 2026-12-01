@@ -24,11 +24,6 @@
     justify-content: center;
     min-height: var(--cl-size-state-min);
   }
-  .spinner {
-    width: var(--cl-size-icon);
-    height: var(--cl-size-icon);
-    color: var(--cl-color-action-primary);
-  }
   .icon {
     width: var(--cl-size-icon);
     height: var(--cl-size-icon);

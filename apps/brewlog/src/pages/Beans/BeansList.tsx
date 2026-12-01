@@ -95,7 +95,7 @@ const BeansList = () => {
           onClick={() => navigate("/beans/new")}
           type="button"
         >
-          <Plus size={16} /> 追加
+          <Plus size={16} aria-hidden="true" /> 追加
         </Button>
       </div>
 
@@ -197,7 +197,13 @@ const BeansList = () => {
                             if (!isBlend && countryCode) {
                               return <OriginFlag origin={latestBean.origin} size="lg" />;
                             }
-                            return <CoffeeBeansIcon size="md" className={styles.accent} />;
+                            return (
+                              <CoffeeBeansIcon
+                                size="md"
+                                className={styles.accent}
+                                aria-hidden="true"
+                              />
+                            );
                           })()}
                         </div>
                         <div className={[styles.fieldStack, styles.grow].join(" ")}>
@@ -266,7 +272,7 @@ const BeansList = () => {
                           >
                             {latestBean.origin && (
                               <Chip>
-                                <OriginFlag origin={latestBean.origin} size="sm" />
+                                <OriginFlag origin={latestBean.origin} size="sm" decorative />
                                 {latestBean.origin}
                               </Chip>
                             )}

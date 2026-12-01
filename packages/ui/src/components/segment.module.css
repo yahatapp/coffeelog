@@ -20,6 +20,9 @@
     font-size: var(--cl-font-size-label);
     font-weight: var(--cl-font-weight-medium);
     cursor: pointer;
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
   }
   .option[data-selected] {
     color: var(--cl-color-action-primary);

@@ -2,19 +2,30 @@
   .backdrop {
     position: fixed;
     inset: 0;
-    z-index: var(--cl-layer-overlay);
+    z-index: var(--cl-layer-scrim);
     background: var(--cl-color-overlay);
   }
 
-  .dialog {
+  .viewport {
     position: fixed;
-    inset: 50% auto auto 50%;
+    inset: 0;
     z-index: var(--cl-layer-overlay);
-    transform: translate(-50%, -50%);
-    width: calc(100% - 2 * var(--cl-space-page-inline));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overscroll-behavior: contain;
+    padding: calc(var(--cl-space-page-inline) + env(safe-area-inset-top))
+      calc(var(--cl-space-page-inline) + env(safe-area-inset-right))
+      calc(var(--cl-space-page-inline) + env(safe-area-inset-bottom))
+      calc(var(--cl-space-page-inline) + env(safe-area-inset-left));
+  }
+
+  .dialog {
+    width: 100%;
     max-width: var(--cl-size-content-max);
-    max-height: calc(100dvh - 2 * var(--cl-space-page-inline));
+    max-height: 100%;
     overflow: auto;
+    overscroll-behavior: contain;
     display: grid;
     gap: var(--cl-space-field-gap);
     padding: var(--cl-space-section-gap);
@@ -24,8 +35,14 @@
   }
 
   .title {
-    font-size: var(--cl-font-size-label);
+    font-size: var(--cl-font-size-title-large);
+    line-height: var(--cl-line-height-heading);
     font-weight: var(--cl-font-weight-strong);
+  }
+
+  .description {
+    font-size: var(--cl-font-size-body-medium);
+    color: var(--cl-color-text-muted);
   }
 
   .actions {

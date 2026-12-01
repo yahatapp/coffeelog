@@ -9,15 +9,28 @@
 
 ## 色の役割
 
-[Material Design 3の色の役割](https://m3.material.io/styles/color/the-color-system/)に沿って、面とその上の文字・アイコンの色を組み合わせる。
+[Material Design 3の色の役割](https://m3.material.io/styles/color/the-color-system/)に沿って、面とその上の文字・アイコンの色を組み合わせる。現時点はライト配色固定（`color-scheme: light`）とし、将来のダーク配色追加に備えてテーマ層へ面・役割を集約する。
 
 | 役割 | 用途 |
 | --- | --- |
-| Surface | 両アプリのページ背景。白いカードや入力欄などの面には Surface Container Lowest を使う。 |
-| Primary Container / On Primary Container | 記録一覧から記録を追加するボタンの背景と文字・アイコン。 |
+| Surface / Surface Container (Lowest〜Highest) | ページ背景は Surface、カード・ナビゲーション・ダイアログなどの階層はブランド色相を微かに含む 5 段階の Surface Container（Lowest〜Highest）で表現する。 |
+| Primary Container / On Primary Container | 記録一覧から記録を追加する主要操作（FAB など）の背景と文字・アイコン。 |
+| Secondary / On Secondary・Secondary Container / On Secondary Container | 選択状態のピル（ボトムナビゲーションなど）や補助的な強調面の背景と文字・アイコン。 |
 | Tertiary / On Tertiary | 差し色と、その色で塗った面に載せる文字・アイコン。 |
 | Tertiary Container / On Tertiary Container | 器具の「デフォルト」ラベルや写真追加のような、個別に目を留めてほしい要素の背景と文字・アイコン。 |
+| Error / Error Container / On Error Container | エラー・破壊的操作の強調色と、エラー面・メッセージ用のコンテナ配色。 |
+| Inverse Surface / Inverse On Surface / Inverse Primary | 反転面（スナックバーや暗色オーバーレイ上の要素）の背景・文字・操作色。 |
 | Outline / Outline Variant | 入力欄やチェックボックスなど、境界が操作の手がかりになる場合は Outline。カード、区切り線、ラベルやアイコンで識別できる補助操作の枠は Outline Variant を使う。 |
+| Scrim・State Layer・Disabled | モーダル背面の遮蔽には Scrim、ホバー・フォーカス・押下・ドラッグ状態には State Layer（不透明度・`color-mix()`）、無効状態には Disabled コンテナ・コンテンツ用トークンを使う。 |
+
+## Elevation・Shape・Motion・Typography の体系
+
+- **Elevation・Layer**: 6 段階の 2 層シャドウ（`--cl-elevation-0`〜`5`）と、重なり順を表す階層トークン（`nav` < `floating` < `popover` < `scrim` < `overlay` < `notice`）を使う。
+- **Shape**: 基本値に M3 の 7 段階角丸スケールとチェックボックス角丸を置き、用途別トークン（`none` / `checkbox` / `xs` / `field` / `control-inner` / `chip` / `card` / `dialog` / `action` など）から参照する。
+- **Motion**: 50ms 刻みの時間トークンと M3 イージング曲線（Standard / Emphasized / Enter / Exit / Linear）を組み合わせて使う。
+- **Typography**: 日本語環境を前提としたフォントスタック（`--cl-font-plain` / `--cl-font-brand`）と M3 Type Scale、ウェイト（400/500/600/700）、行高、CJK 向け文字間トークンを使う。
+- **アイコン・スピナー・ドット寸法**: タッチ領域（`--cl-size-target-min`、M3 基準の 48px 最小操作領域）や文字サイズを流用せず、アイコン・スピナー・ドット専用の寸法トークンを使う。
+- 移行期間中は既存の互換トークン（`--cl-color-action-*`、`--cl-shadow-card`、`--cl-font-size-*`、`--cl-radius-control` など）をエイリアスで維持する。
 
 ## 公開名の追加
 
@@ -57,6 +70,6 @@
 
 ## 検査
 
-- `pnpm check:design`は、両テーマの欠落・参照切れ・循環・型の不適合、基本値への直接参照を検出する。
-- 値の検査は、現在使う静的な値と`var(--name)`参照を対象にする。新しいCSS構文を値に使う場合は、検証器と失敗検出テストも更新する。
+- `pnpm check:design`は、両テーマの欠落・参照切れ・循環・型の不適合、基本値への直接参照、`background`ショートハンドを含む生カラー直書きを検出する。
+- 値の検査は、`color`（hex / `rgb()` / `oklch()` / `color-mix()`）、`length`（単位なし`0`・負値・`em`含む）、`duration`、`easing`（`linear` / `cubic-bezier()` / `linear()`）、`number`、`font`、`shadow`と`var(--name)`参照を対象にする。新しいCSS構文を値に使う場合は、検証器と失敗検出テストも更新する。
 - 新しい単位や色表現を、検査だけ無効にして導入しない。

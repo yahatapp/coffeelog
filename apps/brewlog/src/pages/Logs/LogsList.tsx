@@ -112,7 +112,7 @@ const LogsList = () => {
           onClick={() => navigate("/logs/new")}
           type="button"
         >
-          <Plus size={16} /> 追加
+          <Plus size={16} aria-hidden="true" /> 追加
         </Button>
       </div>
 

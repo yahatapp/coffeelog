@@ -349,6 +349,8 @@ export const BrewLogFields = ({
                             {...control}
                             id="iceAmt"
                             type="number"
+                            inputMode="decimal"
+                            enterKeyHint="next"
                             step="0.1"
                             value={field.state.value}
                             onChange={(event) =>
@@ -382,6 +384,8 @@ export const BrewLogFields = ({
                               {...control}
                               id="temp"
                               type="number"
+                              inputMode="numeric"
+                              enterKeyHint="next"
                               value={field.state.value}
                               onChange={(event) =>
                                 field.handleChange(parseNumber(event.target.value, true))
@@ -410,6 +414,8 @@ export const BrewLogFields = ({
                               {...control}
                               id="beanAmt"
                               type="number"
+                              inputMode="decimal"
+                              enterKeyHint="next"
                               step="0.1"
                               value={field.state.value}
                               onChange={(event) =>
@@ -439,6 +445,8 @@ export const BrewLogFields = ({
                               {...control}
                               id="waterAmt"
                               type="number"
+                              inputMode="numeric"
+                              enterKeyHint="next"
                               value={field.state.value}
                               onChange={(event) =>
                                 field.handleChange(parseNumber(event.target.value, true))
@@ -523,6 +531,8 @@ export const BrewLogFields = ({
                   </Button>
                   <Input
                     type="number"
+                    inputMode="numeric"
+                    enterKeyHint="next"
                     min="0"
                     max="10"
                     value={values.pours.length}
