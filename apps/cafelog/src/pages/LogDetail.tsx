@@ -273,7 +273,7 @@ const LogDetailPage = () => {
             </Button>
             <Button
               type="button"
-              variant="outline"
+              variant="outline-variant"
               disabled={isSubmitting}
               onClick={() => setShowDeleteConfirm(false)}
             >

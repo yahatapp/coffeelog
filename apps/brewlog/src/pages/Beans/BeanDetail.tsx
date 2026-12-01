@@ -95,7 +95,7 @@ const BeanDetail = () => {
         </div>
         <Button
           size="sm"
-          variant="outline"
+          variant="outline-variant"
           disabled={bean.isArchived}
           onClick={() => navigate(`/beans/${bean.id}/edit`)}
           type="button"
@@ -136,7 +136,7 @@ const BeanDetail = () => {
               >
                 <Coffee size={18} aria-hidden="true" /> 淹れる
               </Button>
-              <Button asChild variant="outline" fullWidth>
+              <Button asChild variant="outline-variant" fullWidth>
                 <Link to={`/beans/new?parentBeanId=${bean.parentBeanId ?? bean.id}`}>
                   <CopyPlus size={16} aria-hidden="true" /> バージョン追加
                 </Link>

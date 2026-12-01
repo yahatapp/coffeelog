@@ -89,7 +89,12 @@ const BeansList = () => {
         <PageHeading className={[styles.heading, styles.strong, styles.accent].join(" ")}>
           コーヒー豆一覧
         </PageHeading>
-        <Button size="sm" variant="outline" onClick={() => navigate("/beans/new")} type="button">
+        <Button
+          size="sm"
+          variant="outline-variant"
+          onClick={() => navigate("/beans/new")}
+          type="button"
+        >
           <Plus size={16} /> 追加
         </Button>
       </div>

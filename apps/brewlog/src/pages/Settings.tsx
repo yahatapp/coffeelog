@@ -97,14 +97,12 @@ const Settings = () => {
           styles.surface,
           styles.border,
           styles.rounded,
-          styles.elevated,
           styles.content,
           styles.row,
           styles.spread,
           styles.body,
           styles.strong,
           styles.accent,
-          styles.selected,
         ].join(" ")}
       >
         <span>お店・コーヒー記録</span>

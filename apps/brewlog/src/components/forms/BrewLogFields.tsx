@@ -465,7 +465,7 @@ export const BrewLogFields = ({
                   onClick={() => form.setFieldValue("rating", Math.max(1, values.rating - 0.5))}
                   disabled={values.rating <= 1}
                   aria-label="評価下げる"
-                  variant="outline"
+                  variant="outline-variant"
                   size="icon"
                 >
                   <Minus size={18} aria-hidden={true} />
@@ -497,7 +497,7 @@ export const BrewLogFields = ({
                   onClick={() => form.setFieldValue("rating", Math.min(5, values.rating + 0.5))}
                   disabled={values.rating >= 5}
                   aria-label="評価上げる"
-                  variant="outline"
+                  variant="outline-variant"
                   size="icon"
                 >
                   <Plus size={18} aria-hidden={true} />
@@ -513,7 +513,7 @@ export const BrewLogFields = ({
                 <div className={styles.row}>
                   <Button
                     type="button"
-                    variant="outline"
+                    variant="outline-variant"
                     size="icon"
                     onClick={() => setPourCount(values.pours.length - 1)}
                     disabled={values.pours.length <= 0}
@@ -531,7 +531,7 @@ export const BrewLogFields = ({
                   />
                   <Button
                     type="button"
-                    variant="outline"
+                    variant="outline-variant"
                     size="icon"
                     onClick={() => setPourCount(values.pours.length + 1)}
                     disabled={values.pours.length >= 10}

@@ -4,7 +4,6 @@
     border-radius: var(--cl-radius-card);
     color: var(--cl-color-text);
     background: var(--cl-color-surface-container-lowest);
-    box-shadow: var(--cl-shadow-card);
   }
   .header {
     display: flex;

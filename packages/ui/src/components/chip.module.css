@@ -42,7 +42,7 @@
     background: var(--_chip-surface);
   }
   .outline {
-    border-color: var(--cl-color-text-muted);
+    border-color: var(--cl-color-border-decorative);
   }
   .action {
     display: inline-flex;

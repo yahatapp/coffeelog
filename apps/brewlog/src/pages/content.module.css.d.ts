@@ -11,7 +11,6 @@ declare const styles: {
   readonly content: string;
   readonly dangerText: string;
   readonly divided: string;
-  readonly elevated: string;
   readonly end: string;
   readonly entryLink: string;
   readonly errorPanel: string;
@@ -46,7 +45,6 @@ declare const styles: {
   readonly roomy: string;
   readonly rounded: string;
   readonly row: string;
-  readonly selected: string;
   readonly separated: string;
   readonly spinner: string;
   readonly spread: string;

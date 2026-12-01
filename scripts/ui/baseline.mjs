@@ -636,7 +636,28 @@ try {
             const inputHeight = await page
               .locator("#catalog-input")
               .evaluate((el) => el.getBoundingClientRect().height);
+            const [outline, outlineVariant, error] = await page.evaluate(() => {
+              const theme = getComputedStyle(document.documentElement);
+              const swatch = document.createElement("span");
+              return ["outline", "outline-variant", "error"].map((role) => {
+                swatch.style.color = theme.getPropertyValue(`--cl-color-${role}`);
+                return swatch.style.color;
+              });
+            });
+            await expect(page.locator("#catalog-input")).toHaveCSS("border-top-color", outline);
+            await expect(page.locator("#catalog-select")).toHaveCSS("border-top-color", outline);
+            await expect(page.locator("#catalog-note")).toHaveCSS("border-top-color", outline);
+            await expect(page.locator("#catalog-invalid")).toHaveCSS("border-top-color", error);
+            const outlinedButton = page.getByRole("button", {
+              name: "outline-variant",
+              exact: true,
+            });
+            await expect(outlinedButton).toHaveCSS("border-top-color", outlineVariant);
+            const outlinedCard = page.getByText("ヘッダーなしの本文").locator("../..");
+            await expect(outlinedCard).toHaveCSS("border-top-color", outlineVariant);
+            await expect(outlinedCard).toHaveCSS("box-shadow", "none");
             const checkbox = page.locator("#catalog-check");
+            await expect(checkbox.locator("+ span")).toHaveCSS("border-top-color", outline);
             const targetBox = await checkbox.boundingBox();
             expect(targetBox.width).toBeGreaterThanOrEqual(44);
             expect(targetBox.height).toBeGreaterThanOrEqual(44);
@@ -753,6 +774,7 @@ try {
             expect((await chipFace.boundingBox()).height).toBeLessThan(chipTarget.height);
             await expect(chipFace).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
             await expect(chipFace).toHaveCSS("border-top-style", "solid");
+            await expect(chipFace).toHaveCSS("border-top-color", outlineVariant);
             await expect(chipFace).toHaveCSS("font-size", "11px");
             await expect(
               page

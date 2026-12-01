@@ -14,9 +14,6 @@
   .pill {
     border-radius: var(--cl-radius-action);
   }
-  .elevated {
-    box-shadow: var(--cl-shadow-card);
-  }
   .content {
     padding: var(--cl-space-page-inline);
   }
@@ -191,11 +188,6 @@
   }
   .separated {
     margin-top: var(--cl-space-field-gap);
-  }
-  .selected {
-    color: var(--cl-color-action-primary);
-    background: var(--cl-color-surface-container-lowest);
-    box-shadow: var(--cl-shadow-card);
   }
   .visuallyHidden {
     position: absolute;

@@ -20,7 +20,7 @@
     bottom: 0;
     left: calc(var(--cl-space-section-gap) / 2);
     width: var(--cl-border-width);
-    background: var(--cl-color-border-input);
+    background: var(--cl-color-border-decorative);
   }
   .marker {
     position: relative;
