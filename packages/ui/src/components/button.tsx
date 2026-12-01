@@ -1,7 +1,8 @@
 import styles from "./button.module.css";
 import * as React from "react";
-import { Slot } from "@radix-ui/react-slot";
+import { Slot, Slottable } from "@radix-ui/react-slot";
 import { cn } from "../lib/cn";
+import { Spinner } from "./status";
 
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   asChild?: boolean;
@@ -68,7 +69,8 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
           props.onClick?.(event);
         }}
       >
-        {children}
+        {loading && <Spinner size="sm" />}
+        <Slottable>{children}</Slottable>
       </Comp>
     );
   },

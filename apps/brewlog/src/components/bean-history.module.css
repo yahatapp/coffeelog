@@ -6,7 +6,7 @@
     border: var(--cl-border-width) solid var(--cl-color-border-decorative);
   }
   .rounded {
-    border-radius: var(--cl-radius-card);
+    border-radius: var(--cl-radius-control);
   }
   .content {
     padding: var(--cl-space-page-inline);
@@ -52,18 +52,5 @@
   }
   .wrap {
     overflow-wrap: anywhere;
-  }
-  .spinner {
-    animation: spin var(--cl-motion-loading) linear infinite;
-  }
-  @keyframes spin {
-    to {
-      transform: rotate(360deg);
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .spinner {
-      animation: none;
-    }
   }
 }

@@ -3,9 +3,14 @@ import { PageLayout } from "./layout";
 import { Button } from "./button";
 import { Card, CardContent, CardHeader, CardTitle } from "./card";
 import { Loading } from "./status";
-import { cn } from "../lib/cn";
 import styles from "./app-shell.module.css";
-export type NavigationItem = { href: string; label: string; icon: ReactNode; active: boolean };
+export type NavigationItem = {
+  href: string;
+  label: string;
+  icon: ReactNode;
+  activeIcon?: ReactNode;
+  active: boolean;
+};
 export type NavigationLinkProps = {
   className: string;
   children: ReactNode;
@@ -27,7 +32,7 @@ export function BottomNavigation({ items, renderLink }: BottomNavigationProps) {
               children: (
                 <>
                   <span className={styles.navigationIcon} aria-hidden="true">
-                    {item.icon}
+                    {item.active ? (item.activeIcon ?? item.icon) : item.icon}
                   </span>
                   <span className={styles.navigationLabel}>{item.label}</span>
                 </>
@@ -39,27 +44,31 @@ export function BottomNavigation({ items, renderLink }: BottomNavigationProps) {
     </nav>
   );
 }
+export type AppShellProps = {
+  children: ReactNode;
+  navigation?: ReactNode;
+  banner?: ReactNode;
+  textTone?: "default" | "neutral";
+  hideNavigation?: boolean;
+  hasFab?: boolean;
+};
 export function AppShell({
   children,
   navigation,
   banner,
-  textTone = "default",
-}: {
-  children: ReactNode;
-  navigation: ReactNode;
-  banner?: ReactNode;
-  textTone?: "default" | "neutral";
-}) {
+  textTone: _textTone,
+  hideNavigation = false,
+  hasFab = false,
+}: AppShellProps) {
   return (
-    <div
-      className={cn(styles.root, textTone === "neutral" && styles.neutralText)}
-      data-clarity-mask="True"
-    >
+    <div className={styles.root} data-clarity-mask="True">
       {banner}
       <main className={styles.main}>
-        <PageLayout>{children}</PageLayout>
+        <PageLayout withoutNavigation={hideNavigation} hasFab={hasFab}>
+          {children}
+        </PageLayout>
       </main>
-      {navigation}
+      {!hideNavigation && navigation}
     </div>
   );
 }

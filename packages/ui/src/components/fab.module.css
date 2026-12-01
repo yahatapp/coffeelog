@@ -1,0 +1,65 @@
+@layer components {
+  .root {
+    position: fixed;
+    inset-block-end: calc(
+      var(--cl-size-nav) + env(safe-area-inset-bottom) + var(--cl-space-page-inline)
+    );
+    inset-inline-end: calc(env(safe-area-inset-right) + var(--cl-space-page-inline));
+    z-index: var(--cl-layer-floating);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: var(--cl-size-floating-action);
+    min-inline-size: var(--cl-size-floating-action);
+    block-size: var(--cl-size-floating-action);
+    padding: 0;
+    border-radius: var(--cl-radius-card);
+    color: var(--cl-color-on-primary-container);
+    background: var(--cl-color-primary-container);
+    box-shadow: var(--cl-elevation-3);
+    text-decoration: none;
+    cursor: pointer;
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+    transition:
+      background-color var(--cl-motion-fast) var(--cl-easing-standard),
+      box-shadow var(--cl-motion-fast) var(--cl-easing-standard);
+  }
+  .extended {
+    inline-size: auto;
+    gap: var(--cl-space-field-gap);
+    padding-inline: var(--cl-space-page-inline);
+  }
+  .noNavOffset {
+    inset-block-end: calc(env(safe-area-inset-bottom) + var(--cl-space-page-inline));
+  }
+  .label {
+    font-size: var(--cl-font-size-label-large);
+    font-weight: var(--cl-font-weight-medium);
+    line-height: var(--cl-line-height-tight);
+    letter-spacing: var(--cl-tracking-normal);
+    white-space: nowrap;
+  }
+  .root:focus-visible {
+    outline: var(--cl-focus-width) solid var(--cl-color-focus);
+    outline-offset: var(--cl-focus-offset);
+  }
+  @media (hover: hover) {
+    .root:hover:not(:disabled, [aria-disabled="true"]) {
+      background: var(--cl-color-primary-container-hover);
+      box-shadow: var(--cl-elevation-4);
+    }
+  }
+  .root:active:not(:disabled, [aria-disabled="true"]) {
+    background: var(--cl-color-primary-container-pressed);
+    box-shadow: var(--cl-elevation-3);
+  }
+  .root:disabled,
+  .root[aria-disabled="true"] {
+    cursor: not-allowed;
+    color: var(--cl-color-disabled-content);
+    background: var(--cl-color-disabled-container);
+    box-shadow: var(--cl-elevation-0);
+  }
+}

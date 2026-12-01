@@ -1,11 +1,11 @@
 import { useForm } from "@tanstack/react-form";
 import { useQuery } from "@tanstack/react-query";
-import { Minus, Plus, Save, Star } from "lucide-react";
 import { useRef, useState, type RefObject } from "react";
 import {
   Button,
   ErrorState,
   Field,
+  Icon,
   Input,
   Select,
   Textarea,
@@ -322,7 +322,7 @@ export const CafeLogForm = ({
                               field.removeValue(index);
                             }}
                           >
-                            <Minus size={18} aria-hidden="true" />
+                            <Icon name="remove" size="sm" />
                           </Button>
                         </div>
                       </div>
@@ -338,7 +338,7 @@ export const CafeLogForm = ({
                       field.pushValue("");
                     }}
                   >
-                    <Plus size={14} aria-hidden="true" />
+                    <Icon name="add" size="xs" />
                     リンクを追加
                   </Button>
                 )}
@@ -384,19 +384,19 @@ export const CafeLogForm = ({
                     }
                     disabled={field.state.value !== null && field.state.value <= 1}
                   >
-                    <Minus size={18} aria-hidden="true" />
+                    <Icon name="remove" size="sm" />
                   </Button>
                   <div className={styles.ratingValue}>
                     <div className={styles.stars} aria-hidden="true">
                       {Array.from({ length: 5 }, (_, index) => (
                         <span key={index} className={styles.star}>
-                          <Star size={20} className={styles.starEmpty} />
+                          <Icon name="star" size="md" className={styles.starEmpty} />
                           {field.state.value !== null && field.state.value > index && (
                             <span
                               className={styles.starFill}
                               data-half={field.state.value < index + 1 || undefined}
                             >
-                              <Star size={20} />
+                              <Icon name="star" size="md" filled />
                             </span>
                           )}
                         </span>
@@ -420,7 +420,7 @@ export const CafeLogForm = ({
                     }
                     disabled={field.state.value !== null && field.state.value >= 5}
                   >
-                    <Plus size={18} aria-hidden="true" />
+                    <Icon name="add" size="sm" />
                   </Button>
                 </div>
                 {field.state.value !== null && (
@@ -530,7 +530,7 @@ export const CafeLogForm = ({
                                 aria-label={`フレーバーノート ${index + 1}を削除`}
                                 onClick={() => field.removeValue(index)}
                               >
-                                <Minus size={18} aria-hidden="true" />
+                                <Icon name="remove" size="sm" />
                               </Button>
                             </div>
                           </div>
@@ -538,7 +538,7 @@ export const CafeLogForm = ({
                       </form.Field>
                     ))}
                     <Button type="button" variant="ghost" onClick={() => field.pushValue("")}>
-                      <Plus size={14} aria-hidden="true" />
+                      <Icon name="add" size="xs" />
                       フレーバーを追加
                     </Button>
                   </fieldset>
@@ -577,7 +577,7 @@ export const CafeLogForm = ({
         <div className={styles.actions}>
           {error && <FormNotice message={error} />}
           <Button type="submit" loading={isSubmitting} fullWidth>
-            <Save size={18} aria-hidden="true" />
+            {!isSubmitting && <Icon name="check" size="sm" />}
             {isSubmitting ? "保存中..." : submitLabel}
           </Button>
           {onCancel && (

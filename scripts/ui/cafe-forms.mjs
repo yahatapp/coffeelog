@@ -14,14 +14,18 @@ export async function verifyCafeControlHeights(page) {
   const controls = await page.evaluate(() => {
     const process = document.getElementById("cafe-process").getBoundingClientRect();
     const roast = document.getElementById("cafe-roast").getBoundingClientRect();
+    const singleColumn = window.matchMedia("(max-width: 22rem)").matches;
     return {
       processHeight: process.height,
       roastHeight: roast.height,
       aligned: process.y === roast.y,
+      stacked: roast.y >= process.y + process.height,
+      singleColumn,
     };
   });
   expect(controls.processHeight).toBe(controls.roastHeight);
-  expect(controls.aligned).toBe(true);
+  if (controls.singleColumn) expect(controls.stacked).toBe(true);
+  else expect(controls.aligned).toBe(true);
   if (!wasOpen)
     await details.evaluate((el) => {
       el.open = false;
@@ -35,7 +39,12 @@ export async function verifyCafeForms(
   const records = [];
   const visit = async (path) => {
     await page.goto(baseURL + path);
-    await page.getByRole("navigation").waitFor();
+    if (path === "/logs/new" || path.endsWith("/edit")) {
+      await page.locator("form").waitFor();
+      await expect(page.getByRole("navigation")).toHaveCount(0);
+    } else {
+      await page.getByRole("navigation").waitFor();
+    }
   };
   const audit = async (name) => {
     await verifyCafeControlHeights(page);
@@ -67,9 +76,14 @@ export async function verifyCafeForms(
   const submit = async (label) => {
     const button = page.getByRole("button", { name: label, exact: true });
     await button.evaluate((el) => el.scrollIntoView({ block: "center" }));
-    const b = await button.boundingBox(),
-      n = await page.getByRole("navigation").boundingBox();
-    if (b.y + b.height > n.y) throw new Error("Save obscured");
+    const b = await button.boundingBox();
+    const nav = page.getByRole("navigation");
+    if (await nav.count()) {
+      const n = await nav.boundingBox();
+      if (b.y + b.height > n.y) throw new Error("Save obscured");
+    } else if (b.y + b.height > page.viewportSize().height) {
+      throw new Error("Save obscured");
+    }
     await button.click();
   };
   const preview = async (name) => {

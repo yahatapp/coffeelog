@@ -1,0 +1,45 @@
+@layer components {
+  .root {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--cl-space-tight);
+    max-inline-size: 100%;
+    min-inline-size: 0;
+    padding-block: calc(var(--cl-space-tight) / 2);
+    padding-inline: var(--cl-space-field-gap);
+    border-radius: var(--cl-radius-xs);
+    font-size: var(--cl-font-size-label-medium);
+    font-weight: var(--cl-font-weight-medium);
+    line-height: var(--cl-line-height-tight);
+    overflow-wrap: anywhere;
+  }
+  .neutral {
+    color: var(--cl-color-on-surface-variant);
+    background: var(--cl-color-surface-container-high);
+  }
+  .tonal {
+    color: var(--cl-color-on-secondary-container);
+    background: var(--cl-color-secondary-container);
+  }
+  .tertiary {
+    color: var(--cl-color-on-tertiary-container);
+    background: var(--cl-color-tertiary-container);
+  }
+  .warning {
+    color: var(--cl-color-warning);
+    background: var(--cl-color-warning-surface);
+  }
+  .hot {
+    color: var(--cl-color-temperature-hot);
+    background: var(--cl-color-temperature-hot-surface);
+  }
+  .iced {
+    color: var(--cl-color-temperature-iced);
+    background: var(--cl-color-temperature-iced-surface);
+  }
+  .error {
+    color: var(--cl-color-on-error-container);
+    background: var(--cl-color-error-container);
+  }
+}

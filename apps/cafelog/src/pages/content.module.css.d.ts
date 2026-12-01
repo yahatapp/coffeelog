@@ -3,6 +3,8 @@ declare const styles: {
   readonly header: string;
   readonly heading: string;
   readonly listPage: string;
+  readonly menuLink: string;
+  readonly menuLinkLabel: string;
   readonly muted: string;
   readonly notFound: string;
   readonly page: string;

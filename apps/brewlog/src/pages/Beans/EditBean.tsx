@@ -1,12 +1,17 @@
-import { PageHeading, PageStatus, useAppBack, useUnsavedChanges } from "@yahatapp/ui";
-import { Loading } from "@yahatapp/ui";
+import {
+  Icon,
+  Loading,
+  PageHeading,
+  PageStatus,
+  useAppBack,
+  useUnsavedChanges,
+} from "@yahatapp/ui";
 import styles from "../form-page.module.css";
 import { mutationNotices } from "@/lib/mutationNotices";
 import { useEffect, useRef, useState } from "react";
 import { useForm } from "@tanstack/react-form";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useNavigate, useParams } from "react-router-dom";
-import { ArrowLeft, Save } from "lucide-react";
 import { beanUpdateSchema } from "@/contracts";
 import { beanQueries, mutations, queryKeys } from "@/lib/queries";
 import { toBeanUpdateInput, type BeanFormValues } from "@/lib/form-values";
@@ -139,9 +144,9 @@ const EditBean = () => {
           aria-label="戻る"
           disabled={updateMutation.isPending}
         >
-          <ArrowLeft size={20} aria-hidden={true} />
+          <Icon name="arrow_back" size="md" />
         </Button>
-        <PageHeading className={styles.pageHeading}>豆の編集</PageHeading>
+        <PageHeading variant="toolbar">豆の編集</PageHeading>
       </div>
       {confirmation}
 
@@ -173,7 +178,7 @@ const EditBean = () => {
             "保存中..."
           ) : (
             <>
-              <Save size={18} className={styles.icon} aria-hidden={true} />
+              <Icon name="check" size="sm" />
               変更を保存する
             </>
           )}

@@ -11,6 +11,9 @@
   .rounded {
     border-radius: var(--cl-radius-card);
   }
+  .controlRadius {
+    border-radius: var(--cl-radius-control);
+  }
   .pill {
     border-radius: var(--cl-radius-action);
   }
@@ -137,7 +140,7 @@
   }
   .errorPanel {
     padding: var(--cl-space-page-inline);
-    border-radius: var(--cl-radius-card);
+    border-radius: var(--cl-radius-control);
     color: var(--cl-color-error);
     background: var(--cl-color-error-surface);
   }
@@ -168,6 +171,9 @@
   }
   .wrap {
     overflow-wrap: anywhere;
+  }
+  .tabular {
+    font-variant-numeric: tabular-nums;
   }
   .textLink {
     text-decoration: underline;

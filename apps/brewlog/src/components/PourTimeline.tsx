@@ -1,4 +1,4 @@
-import { Check, Clock } from "lucide-react";
+import { Icon, Tag } from "@yahatapp/ui";
 import type { BrewLogResponse } from "@/lib/queries";
 import styles from "./pour-timeline.module.css";
 
@@ -16,9 +16,7 @@ export function PourTimeline({ pours, drawdownTime, waterAmount }: PourTimelineP
             <div className={styles.heading}>
               <span className={styles.stepTitle}>
                 {pour.pourNumber}投目
-                {pour.pourNumber === 1 && pour.duration > 0 && (
-                  <span className={styles.bloom}>蒸らし</span>
-                )}
+                {pour.pourNumber === 1 && pour.duration > 0 && <Tag tone="warning">蒸らし</Tag>}
               </span>
               <span className={styles.amount}>
                 {pour.waterAmount}
@@ -34,7 +32,7 @@ export function PourTimeline({ pours, drawdownTime, waterAmount }: PourTimelineP
             </span>
             {index < (pours?.length ?? 0) - 1 && (
               <span className={styles.duration}>
-                <Clock size={14} aria-hidden="true" />
+                <Icon name="schedule" size="xs" />
                 {pour.duration} 秒後に次の注水
               </span>
             )}
@@ -44,12 +42,12 @@ export function PourTimeline({ pours, drawdownTime, waterAmount }: PourTimelineP
       {drawdownTime != null && (
         <li className={styles.step}>
           <span className={styles.marker} aria-hidden="true">
-            <Check size={14} />
+            <Icon name="check" size="xs" />
           </span>
           <div className={styles.completion}>
             <span className={styles.stepTitle}>落ち切り・抽出完了</span>
             <span className={styles.amount}>
-              <Clock size={16} aria-hidden="true" />
+              <Icon name="schedule" size="xs" />
               {Math.floor(drawdownTime / 60)}分{drawdownTime % 60}秒
             </span>
             {waterAmount != null && (

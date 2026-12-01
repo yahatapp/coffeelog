@@ -17,8 +17,8 @@
     flex-shrink: 0;
   }
   .fallback {
-    width: var(--_flag-height);
-    height: var(--_flag-height);
+    inline-size: var(--_flag-height);
+    block-size: var(--_flag-height);
     color: var(--cl-color-text-muted);
     flex-shrink: 0;
   }

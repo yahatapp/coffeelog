@@ -57,13 +57,6 @@
     font-size: var(--cl-font-size-label);
     font-weight: var(--cl-font-weight-medium);
   }
-  .bloom {
-    padding: var(--cl-space-tight) var(--cl-space-field-gap);
-    border-radius: var(--cl-radius-action);
-    color: var(--cl-color-warning);
-    background: var(--cl-color-warning-surface);
-    font-size: var(--cl-font-size-helper);
-  }
   .amount {
     display: flex;
     align-items: baseline;

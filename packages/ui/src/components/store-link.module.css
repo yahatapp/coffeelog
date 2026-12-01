@@ -2,11 +2,11 @@
   .icon,
   .brandIcon {
     flex-shrink: 0;
-    width: var(--cl-size-icon-small);
-    height: var(--cl-size-icon-small);
+    width: var(--cl-size-icon-xs);
+    height: var(--cl-size-icon-xs);
   }
   .largeIcon {
-    width: var(--cl-size-icon-large);
-    height: var(--cl-size-icon-large);
+    width: var(--cl-size-icon-md);
+    height: var(--cl-size-icon-md);
   }
 }

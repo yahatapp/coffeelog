@@ -1,8 +1,20 @@
 @layer components {
   .heading {
-    margin-block-end: var(--cl-space-field-gap);
     color: var(--cl-color-text);
-    font-size: var(--cl-font-size-heading);
-    font-weight: var(--cl-font-weight-strong);
+    font-weight: var(--cl-font-weight-semibold);
+    line-height: var(--cl-line-height-heading);
+    letter-spacing: var(--cl-tracking-tight);
+  }
+  .page {
+    margin-block-end: var(--cl-space-field-gap);
+    font-size: var(--cl-font-size-title-large);
+  }
+  .hero {
+    margin-block-end: var(--cl-space-field-gap);
+    font-size: var(--cl-font-size-headline-small);
+  }
+  .toolbar {
+    margin-block-end: 0;
+    font-size: var(--cl-font-size-title-large);
   }
 }

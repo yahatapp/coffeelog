@@ -15,10 +15,12 @@ import {
   ChipLink,
   Label,
   Segment,
+  Tag,
   Card,
   CardHeader,
   CardTitle,
   CardContent,
+  Icon,
   Loading,
   ErrorState,
   EmptyState,
@@ -79,10 +81,33 @@ function Catalog() {
         </ChipButton>
         <ChipLink href="#catalog-input">入力欄へのリンク</ChipLink>
       </section>
+      <section className={styles.section} aria-label="アイコンとタグ">
+        <Icon name="home" size="lg" />
+        <Icon name="home" size="lg" filled />
+        <Icon name="coffee" size="lg" />
+        <Icon name="local_cafe" size="lg" />
+        <Tag>標準タグ</Tag>
+        <Tag tone="tonal">トナル</Tag>
+        <Tag tone="tertiary">デフォルト</Tag>
+        <Tag tone="hot">ホット</Tag>
+        <Tag tone="iced">アイス</Tag>
+        <Tag tone="warning">注意</Tag>
+        <Tag tone="error">エラー</Tag>
+      </section>
       <section className={styles.section} aria-label="入力部品">
         <Card>
           <CardContent>
             <p>ヘッダーなしの本文</p>
+          </CardContent>
+        </Card>
+        <Card variant="filled">
+          <CardContent>
+            <p>塗りつぶしカード</p>
+          </CardContent>
+        </Card>
+        <Card variant="elevated">
+          <CardContent>
+            <p>浮き上がりカード</p>
           </CardContent>
         </Card>
         <Card>

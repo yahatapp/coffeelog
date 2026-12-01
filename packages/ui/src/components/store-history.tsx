@@ -1,10 +1,11 @@
 import { formatDisplayDate } from "../lib/display-date";
 import styles from "./store-history.module.css";
 import { Dialog } from "@base-ui/react/dialog";
-import { Button } from "./button";
+import { Button, cn } from "./button";
+import { Icon } from "./icons";
 import { Input } from "./input";
 import { StoreLink } from "./store-link";
-import { useMemo, useRef, useState } from "react";
+import { useMemo, useRef, useState, type RefObject } from "react";
 import { EmptyState } from "./status";
 
 export type StoreInfo = {
@@ -173,13 +174,7 @@ export function StoreList({
           }}
           className={styles.iconButton}
         >
-          {isSearchOpen ? (
-            <span className={styles.largeIcon} aria-hidden="true">
-              ×
-            </span>
-          ) : (
-            <SearchIcon />
-          )}
+          {isSearchOpen ? <Icon name="close" size="md" /> : <Icon name="search" size="md" />}
         </button>
       </div>
       {isSearchOpen && (
@@ -238,22 +233,6 @@ export function StoreList({
   );
 }
 
-function SearchIcon() {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 24 24"
-      className={styles.icon}
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-    >
-      <circle cx="11" cy="11" r="7" />
-      <path d="m20 20-4-4" />
-    </svg>
-  );
-}
-
 const dateLabel = (date: string | null) => formatDisplayDate(date) ?? "日付未登録";
 
 function Rating({ rating }: { rating: number | null }) {
@@ -261,73 +240,96 @@ function Rating({ rating }: { rating: number | null }) {
     return <span className={styles.rating}>評価なし</span>;
   }
   return (
-    <span className={styles.rating} role="img" aria-label={`評価 ${rating}`}>
-      <span aria-hidden="true">★</span> {rating}
+    <span
+      className={cn(styles.rating, styles.ratingValue)}
+      role="img"
+      aria-label={`評価 ${rating}`}
+    >
+      <Icon name="star" size="xs" filled />
+      <span>{rating}</span>
     </span>
   );
 }
 
 function CafeRecordModal({
   record,
+  returnFocus,
   onClose,
   onOpen,
 }: {
-  record: CafeRecord;
+  record: CafeRecord | null;
+  returnFocus: RefObject<HTMLElement | null>;
   onClose: () => void;
-  onOpen?: () => void;
+  onOpen?: (id: string) => void;
 }) {
-  const returnFocus = useRef<HTMLElement | null>(
-    typeof document !== "undefined" && document.activeElement instanceof HTMLElement
-      ? document.activeElement
-      : null,
-  );
-  const details = [
-    ["豆の種類", record.isBlend == null ? null : record.isBlend ? "ブレンド" : "シングル"],
-    ["国", record.origin],
-    ["地域", record.region],
-    ["品種", record.variety],
-    ["農園", record.farm],
-    ["生産者", record.producer],
-    ["精製", record.process],
-    ["焙煎", record.roast],
-    ["フレーバー", record.flavorNotes.join("\n")],
-    ["金額", record.price == null ? null : `¥${record.price.toLocaleString()}`],
-    ["コメント", record.note],
-  ] as const;
+  const [renderedRecord, setRenderedRecord] = useState<CafeRecord | null>(record);
+  if (record && record !== renderedRecord) {
+    setRenderedRecord(record);
+  }
+  const displayRecord = record ?? renderedRecord;
+  const details = displayRecord
+    ? ([
+        [
+          "豆の種類",
+          displayRecord.isBlend == null ? null : displayRecord.isBlend ? "ブレンド" : "シングル",
+        ],
+        ["国", displayRecord.origin],
+        ["地域", displayRecord.region],
+        ["品種", displayRecord.variety],
+        ["農園", displayRecord.farm],
+        ["生産者", displayRecord.producer],
+        ["精製", displayRecord.process],
+        ["焙煎", displayRecord.roast],
+        ["フレーバー", displayRecord.flavorNotes.join("\n")],
+        ["金額", displayRecord.price == null ? null : `¥${displayRecord.price.toLocaleString()}`],
+        ["コメント", displayRecord.note],
+      ] as const)
+    : [];
   return (
     <Dialog.Root
-      open
+      open={Boolean(record)}
       onOpenChange={(open) => {
         if (!open) onClose();
+      }}
+      onOpenChangeComplete={(open) => {
+        if (!open) setRenderedRecord(null);
       }}
     >
       <Dialog.Portal>
         <Dialog.Backdrop className={styles.backdrop} />
         <Dialog.Viewport className={styles.overlay}>
           <Dialog.Popup className={styles.modal} finalFocus={returnFocus}>
-            <div className={styles.modalHeader}>
-              <div>
-                <p className={styles.helper}>{dateLabel(record.visitDate)}</p>
-                <Dialog.Title className={styles.modalTitle}>飲んだコーヒーの詳細</Dialog.Title>
-              </div>
-              <Dialog.Close render={<Button variant="ghost" size="icon" />} aria-label="閉じる">
-                ×
-              </Dialog.Close>
-            </div>
-            <dl className={styles.details}>
-              {details
-                .filter(([, value]) => value != null && value !== "")
-                .map(([label, value]) => (
-                  <div key={label} className={styles.detailRow}>
-                    <dt className={styles.muted}>{label}</dt>
-                    <dd className={styles.detailValue}>{value}</dd>
+            {displayRecord && (
+              <>
+                <div className={styles.modalHeader}>
+                  <div>
+                    <p className={styles.helper}>{dateLabel(displayRecord.visitDate)}</p>
+                    <Dialog.Title className={styles.modalTitle}>飲んだコーヒーの詳細</Dialog.Title>
                   </div>
-                ))}
-            </dl>
-            {onOpen && (
-              <Button type="button" onClick={onOpen} className={styles.open}>
-                記録ページを開く
-              </Button>
+                  <Dialog.Close render={<Button variant="ghost" size="icon" />} aria-label="閉じる">
+                    <Icon name="close" size="md" />
+                  </Dialog.Close>
+                </div>
+                <dl className={styles.details}>
+                  {details
+                    .filter(([, value]) => value != null && value !== "")
+                    .map(([label, value]) => (
+                      <div key={label} className={styles.detailRow}>
+                        <dt className={styles.muted}>{label}</dt>
+                        <dd className={styles.detailValue}>{value}</dd>
+                      </div>
+                    ))}
+                </dl>
+                {onOpen && (
+                  <Button
+                    type="button"
+                    onClick={() => onOpen(displayRecord.id)}
+                    className={styles.open}
+                  >
+                    記録ページを開く
+                  </Button>
+                )}
+              </>
             )}
           </Dialog.Popup>
         </Dialog.Viewport>
@@ -350,6 +352,7 @@ export function StoreHistory({
   onOpenBrewRecord?: (id: string) => void;
 }) {
   const [selectedCafeRecord, setSelectedCafeRecord] = useState<CafeRecord | null>(null);
+  const modalTriggerRef = useRef<HTMLElement | null>(null);
   const brewGroups = useMemo(
     () => Array.from(Map.groupBy(brewRecords, (record) => record.beanId).values()),
     [brewRecords],
@@ -379,7 +382,10 @@ export function StoreHistory({
           cafeRecords.map((record) => (
             <button
               type="button"
-              onClick={() => setSelectedCafeRecord(record)}
+              onClick={(event) => {
+                modalTriggerRef.current = event.currentTarget;
+                setSelectedCafeRecord(record);
+              }}
               key={record.id}
               className={styles.recordButton}
             >
@@ -460,13 +466,12 @@ export function StoreHistory({
           })
         )}
       </section>
-      {selectedCafeRecord && (
-        <CafeRecordModal
-          record={selectedCafeRecord}
-          onClose={() => setSelectedCafeRecord(null)}
-          onOpen={onOpenCafeRecord ? () => onOpenCafeRecord(selectedCafeRecord.id) : undefined}
-        />
-      )}
+      <CafeRecordModal
+        record={selectedCafeRecord}
+        returnFocus={modalTriggerRef}
+        onClose={() => setSelectedCafeRecord(null)}
+        onOpen={onOpenCafeRecord}
+      />
     </div>
   );
 }

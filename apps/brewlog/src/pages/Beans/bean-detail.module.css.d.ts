@@ -10,7 +10,6 @@ declare const styles: {
   readonly origin: string;
   readonly overview: string;
   readonly page: string;
-  readonly pageTitle: string;
   readonly primaryActions: string;
   readonly secondaryActions: string;
   readonly storeLink: string;

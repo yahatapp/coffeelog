@@ -2,11 +2,26 @@ import styles from "./card.module.css";
 import * as React from "react";
 import { cn } from "../lib/cn";
 
-type CardProps = React.HTMLAttributes<HTMLDivElement> & { selected?: boolean };
+export type CardVariant = "outlined" | "filled" | "elevated";
+
+export type CardProps = React.HTMLAttributes<HTMLDivElement> & {
+  selected?: boolean;
+  variant?: CardVariant;
+};
+
+const variantClasses: Record<CardVariant, string> = {
+  outlined: styles.outlined,
+  filled: styles.filled,
+  elevated: styles.elevated,
+};
 
 export const Card = React.forwardRef<HTMLDivElement, CardProps>(
-  ({ className, selected = false, ...props }, ref) => (
-    <div ref={ref} className={cn(styles.root, selected && styles.selected, className)} {...props} />
+  ({ className, selected = false, variant = "outlined", ...props }, ref) => (
+    <div
+      ref={ref}
+      className={cn(styles.root, variantClasses[variant], selected && styles.selected, className)}
+      {...props}
+    />
   ),
 );
 Card.displayName = "Card";

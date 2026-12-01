@@ -1,12 +1,17 @@
-import { PageHeading, PageStatus, useAppBack, useUnsavedChanges } from "@yahatapp/ui";
-import { Loading } from "@yahatapp/ui";
+import {
+  Icon,
+  Loading,
+  PageHeading,
+  PageStatus,
+  useAppBack,
+  useUnsavedChanges,
+} from "@yahatapp/ui";
 import styles from "../form-page.module.css";
 import { mutationNotices } from "@/lib/mutationNotices";
 import { useEffect, useRef, useState } from "react";
 import { useForm } from "@tanstack/react-form";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useNavigate, useSearchParams } from "react-router-dom";
-import { ArrowLeft, Save } from "lucide-react";
 import { beanCreateSchema } from "@/contracts";
 import { beanQueries, mutations, queryKeys } from "@/lib/queries";
 import { getTodayJSTString, toBeanCreateInput, type BeanFormValues } from "@/lib/form-values";
@@ -131,9 +136,9 @@ const AddBean = () => {
           aria-label="戻る"
           disabled={createMutation.isPending}
         >
-          <ArrowLeft size={20} aria-hidden={true} />
+          <Icon name="arrow_back" size="md" />
         </Button>
-        <PageHeading className={styles.pageHeading}>
+        <PageHeading variant="toolbar">
           {isVersionMode ? "豆のバージョンを追加" : "豆を登録する"}
         </PageHeading>
       </div>
@@ -167,7 +172,7 @@ const AddBean = () => {
             "保存中..."
           ) : (
             <>
-              <Save size={18} className={styles.icon} aria-hidden={true} />
+              <Icon name="check" size="sm" />
               保存する
             </>
           )}

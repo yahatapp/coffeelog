@@ -1,6 +1,7 @@
 import { createContext, useContext, useLayoutEffect, useRef, type ReactNode } from "react";
 import styles from "./app-navigation.module.css";
 import { useLocation, useMatches, useNavigate, useNavigationType } from "react-router-dom";
+import { cn } from "../lib/cn";
 
 const PreviousEntry = createContext<string | undefined>(undefined);
 const PageTitle = createContext("");
@@ -123,10 +124,24 @@ export function usePreviousAppPath() {
   return useContext(PreviousEntry);
 }
 
-export function PageHeading({ children, className }: { children?: ReactNode; className?: string }) {
+export type PageHeadingVariant = "page" | "hero" | "toolbar";
+
+export type PageHeadingProps = {
+  children?: ReactNode;
+  variant?: PageHeadingVariant;
+  className?: string;
+};
+
+const headingVariants: Record<PageHeadingVariant, string> = {
+  page: styles.page,
+  hero: styles.hero,
+  toolbar: styles.toolbar,
+};
+
+export function PageHeading({ children, variant = "page", className }: PageHeadingProps) {
   const title = useContext(PageTitle);
   return (
-    <h1 tabIndex={-1} className={className ?? styles.heading}>
+    <h1 tabIndex={-1} className={cn(styles.heading, headingVariants[variant], className)}>
       {children ?? title}
     </h1>
   );

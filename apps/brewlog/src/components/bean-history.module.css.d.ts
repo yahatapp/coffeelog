@@ -10,7 +10,6 @@ declare const styles: {
   readonly muted: string;
   readonly rounded: string;
   readonly row: string;
-  readonly spinner: string;
   readonly spread: string;
   readonly strong: string;
   readonly tonal: string;

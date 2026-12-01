@@ -3,7 +3,13 @@
     position: fixed;
     inset: 0;
     z-index: var(--cl-layer-scrim);
-    background: var(--cl-color-overlay);
+    background: var(--cl-color-scrim);
+    opacity: 1;
+    transition: opacity var(--cl-motion-fast) var(--cl-easing-standard);
+  }
+  .backdrop[data-starting-style],
+  .backdrop[data-ending-style] {
+    opacity: 0;
   }
 
   .viewport {
@@ -29,20 +35,38 @@
     display: grid;
     gap: var(--cl-space-field-gap);
     padding: var(--cl-space-section-gap);
-    border-radius: var(--cl-radius-card);
-    background: var(--cl-color-surface-container-lowest);
-    color: var(--cl-color-text);
+    border: var(--cl-border-width) solid transparent;
+    border-radius: var(--cl-radius-dialog);
+    background: var(--cl-color-surface-container-high);
+    color: var(--cl-color-on-surface);
+    box-shadow: var(--cl-elevation-3);
+    opacity: 1;
+    transform: scale(1);
+    transition:
+      opacity var(--cl-motion-enter) var(--cl-easing-enter),
+      transform var(--cl-motion-enter) var(--cl-easing-enter);
+  }
+  .dialog[data-starting-style] {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  .dialog[data-ending-style] {
+    opacity: 0;
+    transform: scale(0.96);
+    transition-duration: var(--cl-motion-exit);
+    transition-timing-function: var(--cl-easing-exit);
   }
 
   .title {
+    color: var(--cl-color-on-surface);
     font-size: var(--cl-font-size-title-large);
     line-height: var(--cl-line-height-heading);
-    font-weight: var(--cl-font-weight-strong);
+    font-weight: var(--cl-font-weight-semibold);
   }
 
   .description {
     font-size: var(--cl-font-size-body-medium);
-    color: var(--cl-color-text-muted);
+    color: var(--cl-color-on-surface-variant);
   }
 
   .actions {
@@ -50,6 +74,7 @@
     justify-content: flex-end;
     flex-wrap: wrap;
     gap: var(--cl-space-field-gap);
+    margin-top: var(--cl-space-field-gap);
   }
 
   .error,

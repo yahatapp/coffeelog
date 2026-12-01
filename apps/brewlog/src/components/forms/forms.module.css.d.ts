@@ -34,6 +34,7 @@ declare const styles: {
   readonly starEmpty: string;
   readonly starFilled: string;
   readonly starHalf: string;
+  readonly starHalfFill: string;
   readonly stars: string;
   readonly step: string;
   readonly stepTitle: string;

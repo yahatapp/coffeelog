@@ -6,7 +6,7 @@
   }
   .photo {
     min-height: var(--cl-size-target-min);
-    border-radius: var(--cl-radius-card);
+    border-radius: var(--cl-radius-control);
     overflow: hidden;
   }
   .photo[data-single] {

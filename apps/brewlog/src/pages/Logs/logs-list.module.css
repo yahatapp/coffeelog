@@ -10,5 +10,6 @@
   }
   .rating {
     align-self: center;
+    font-variant-numeric: tabular-nums;
   }
 }

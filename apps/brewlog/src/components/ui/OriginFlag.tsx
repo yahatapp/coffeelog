@@ -1,6 +1,6 @@
 import { clsx } from "clsx";
 import { getCountryCode } from "@/utils/flag";
-import { Globe } from "lucide-react";
+import { Icon } from "@yahatapp/ui";
 import styles from "./origin-flag.module.css";
 interface OriginFlagProps {
   origin: string | null | undefined;
@@ -18,11 +18,11 @@ export function OriginFlag({
   const code = getCountryCode(origin);
   if (!code)
     return (
-      <Globe
+      <Icon
+        name="language"
+        size={size === "lg" ? "lg" : "xs"}
         className={clsx(styles.fallback, sizes[size], className)}
-        {...(decorative
-          ? { "aria-hidden": "true" as const }
-          : { role: "img" as const, "aria-label": origin || "産地未登録" })}
+        label={decorative ? undefined : origin || "産地未登録"}
       />
     );
   return (

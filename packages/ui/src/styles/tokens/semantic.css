@@ -80,7 +80,7 @@
 
   /* Borders & Focus */
   --cl-border-width: 1px;
-  --cl-focus-width: 2px;
+  --cl-focus-width: 3px;
   --cl-focus-offset: 2px;
 
   /* Shape */

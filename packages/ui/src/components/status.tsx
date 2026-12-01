@@ -3,6 +3,27 @@ import { Button } from "./button";
 import type { ReactNode } from "react";
 import { cn } from "../lib/cn";
 
+export type SpinnerSize = "sm" | "md";
+
+export type SpinnerProps = {
+  readonly size?: SpinnerSize;
+  readonly className?: string;
+};
+
+export function Spinner({ size = "md", className }: SpinnerProps) {
+  return (
+    <span
+      aria-hidden="true"
+      className={cn(styles.spinner, size === "sm" ? styles.spinnerSm : styles.spinnerMd, className)}
+    >
+      <svg className={styles.spinnerSvg} viewBox="0 0 48 48" fill="none">
+        <circle className={styles.spinnerTrack} cx="24" cy="24" r="19" />
+        <circle className={styles.spinnerArc} cx="24" cy="24" r="19" />
+      </svg>
+    </span>
+  );
+}
+
 export type LoadingProps = {
   readonly label?: ReactNode;
   readonly className?: string;
@@ -11,7 +32,7 @@ export type LoadingProps = {
 export function Loading({ label = "読み込み中...", className }: LoadingProps) {
   return (
     <div role="status" aria-live="polite" className={cn(styles.loading, className)}>
-      <span aria-hidden="true" className={styles.spinner} />
+      <Spinner size="md" />
       <span className={styles.text}>{label}</span>
     </div>
   );

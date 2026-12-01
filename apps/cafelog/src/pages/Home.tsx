@@ -1,23 +1,23 @@
-import { PageHeading } from "@yahatapp/ui";
-import styles from "./content.module.css";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import {
   Button,
   Card,
   CardContent,
-  Loading,
-  ErrorState,
   EmptyState,
+  ErrorState,
+  Icon,
+  Loading,
+  PageHeading,
   RecentRecord,
   RecentRecords,
   RecentRecordsHeader,
   formatDisplayDate,
 } from "@yahatapp/ui";
-import { MapPin, Plus, Star } from "lucide-react";
 import { OriginFlag } from "@/components/OriginFlag";
 import { useLiff } from "@/hooks/useLiff";
 import { cafelogQueries } from "@/lib/queries";
+import styles from "./content.module.css";
 
 const HomePage = () => {
   const { profile } = useLiff();
@@ -29,12 +29,12 @@ const HomePage = () => {
 
   return (
     <div className={styles.page}>
-      <PageHeading className={styles.greeting}>
+      <PageHeading variant="hero" className={styles.greeting}>
         こんにちは、{profile?.displayName || "ゲスト"}さん
       </PageHeading>
       <Button asChild fullWidth>
         <Link to="/logs/new">
-          <Plus size={18} aria-hidden="true" />
+          <Icon name="add" size="sm" />
           新しい一杯を記録する
         </Link>
       </Button>
@@ -64,7 +64,7 @@ const HomePage = () => {
                       <span className={styles.visit}>
                         {log.origin && (
                           <span>
-                            <MapPin size={11} aria-hidden="true" />
+                            <Icon name="map" size="xs" />
                             {log.origin}
                           </span>
                         )}
@@ -76,7 +76,7 @@ const HomePage = () => {
                     </span>
                     {log.rating != null && (
                       <span className={styles.rating} role="img" aria-label={`評価 ${log.rating}`}>
-                        <Star size={14} className={styles.star} aria-hidden="true" />
+                        <Icon name="star" size="xs" filled className={styles.star} />
                         {log.rating}
                       </span>
                     )}

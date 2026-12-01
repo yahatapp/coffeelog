@@ -1,7 +1,6 @@
 import styles from "./forms.module.css";
 import { getFirstValidationError } from "./formValidation";
-import { Field, Select } from "@yahatapp/ui";
-import { Trash2 } from "lucide-react";
+import { Field, Icon, Select } from "@yahatapp/ui";
 import { useQuery } from "@tanstack/react-query";
 import { PREFECTURES } from "@yahatapp/database/store-contracts";
 import { storeQueries } from "@/lib/queries";
@@ -168,7 +167,7 @@ export function BeanStoreFields({ form, disabled }: { form: BeanFormApi; disable
                                 )
                               }
                             >
-                              <Trash2 size={18} aria-hidden="true" />
+                              <Icon name="delete" size="sm" />
                             </Button>
                           </div>
                         )}

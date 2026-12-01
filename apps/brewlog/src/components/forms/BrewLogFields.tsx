@@ -1,7 +1,6 @@
 import styles from "./forms.module.css";
 import { getFirstValidationError } from "./formValidation";
-import { Checkbox, ChipButton, Field, Label, Select, Textarea } from "@yahatapp/ui";
-import { Minus, Plus, Star } from "lucide-react";
+import { Checkbox, ChipButton, Field, Icon, Label, Select, Textarea } from "@yahatapp/ui";
 import { Button, cn } from "../ui/button";
 import { Input } from "../ui/input";
 import { Card } from "../ui/card";
@@ -317,7 +316,8 @@ export const BrewLogFields = ({
                   )}
                   aria-pressed={values.tempType === "hot"}
                 >
-                  ☕ ホット
+                  <Icon name="local_fire_department" size="sm" filled={values.tempType === "hot"} />
+                  ホット
                 </button>
                 <button
                   type="button"
@@ -328,7 +328,8 @@ export const BrewLogFields = ({
                   )}
                   aria-pressed={values.tempType === "ice"}
                 >
-                  ❄️ アイス
+                  <Icon name="ac_unit" size="sm" />
+                  アイス
                 </button>
               </div>
             </div>
@@ -339,7 +340,7 @@ export const BrewLogFields = ({
                   <div className={styles.field}>
                     <Field
                       id="iceAmt"
-                      label={<>🧊 氷の量 (g)</>}
+                      label="氷の量 (g)"
                       required
                       error={getFirstValidationError(field.state.meta.errors)}
                     >
@@ -476,24 +477,28 @@ export const BrewLogFields = ({
                   variant="outline-variant"
                   size="icon"
                 >
-                  <Minus size={18} aria-hidden={true} />
+                  <Icon name="remove" size="sm" />
                 </Button>
                 <div className={styles.center}>
                   <div className={styles.stars}>
-                    {[1, 2, 3, 4, 5].map((star) => (
-                      <Star
-                        key={star}
-                        size={22}
-                        className={
-                          star <= values.rating
-                            ? styles.starFilled
-                            : star - 0.5 <= values.rating
-                              ? styles.starHalf
-                              : styles.starEmpty
-                        }
-                        aria-hidden={true}
-                      />
-                    ))}
+                    {[1, 2, 3, 4, 5].map((star) =>
+                      star <= values.rating ? (
+                        <Icon
+                          key={star}
+                          name="star"
+                          size="md"
+                          filled
+                          className={styles.starFilled}
+                        />
+                      ) : star - 0.5 <= values.rating ? (
+                        <span key={star} className={styles.starHalf} aria-hidden="true">
+                          <Icon name="star" size="md" />
+                          <Icon name="star" size="md" filled className={styles.starHalfFill} />
+                        </span>
+                      ) : (
+                        <Icon key={star} name="star" size="md" className={styles.starEmpty} />
+                      ),
+                    )}
                   </div>
                   <span className={styles.ratingValue}>
                     {values.rating.toFixed(1)}
@@ -508,7 +513,7 @@ export const BrewLogFields = ({
                   variant="outline-variant"
                   size="icon"
                 >
-                  <Plus size={18} aria-hidden={true} />
+                  <Icon name="add" size="sm" />
                 </Button>
               </div>
             </div>
@@ -527,7 +532,7 @@ export const BrewLogFields = ({
                     disabled={values.pours.length <= 0}
                     aria-label="注ぎ回数を減らす"
                   >
-                    -
+                    <Icon name="remove" size="sm" />
                   </Button>
                   <Input
                     type="number"
@@ -547,7 +552,7 @@ export const BrewLogFields = ({
                     disabled={values.pours.length >= 10}
                     aria-label="注ぎ回数を増やす"
                   >
-                    +
+                    <Icon name="add" size="sm" />
                   </Button>
                 </div>
               </div>

@@ -1,6 +1,5 @@
 declare const styles: {
   readonly amount: string;
-  readonly bloom: string;
   readonly completion: string;
   readonly content: string;
   readonly duration: string;

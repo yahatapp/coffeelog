@@ -1,14 +1,12 @@
 @layer components {
   .root {
+    --cl-color-text: var(--cl-color-on-surface);
+    --cl-color-text-muted: var(--cl-color-on-surface-variant);
     display: flex;
     flex-direction: column;
     min-height: var(--cl-size-viewport);
-    color: var(--cl-color-text);
+    color: var(--cl-color-on-surface);
     background: var(--cl-color-surface);
-  }
-  .neutralText {
-    --cl-color-text: var(--cl-color-on-surface);
-    --cl-color-text-muted: var(--cl-color-on-surface-variant);
   }
   .main {
     flex: 1;
@@ -19,12 +17,12 @@
     inset-inline: 0;
     bottom: 0;
     z-index: var(--cl-layer-nav);
-    height: calc(var(--cl-size-nav) + env(safe-area-inset-bottom));
+    min-height: calc(var(--cl-size-nav) + env(safe-area-inset-bottom));
     padding-right: env(safe-area-inset-right);
     padding-bottom: env(safe-area-inset-bottom);
     padding-left: env(safe-area-inset-left);
-    background: var(--cl-color-surface-container-lowest);
-    border-top: var(--cl-border-width) solid var(--cl-color-border-decorative);
+    background: var(--cl-color-surface-container);
+    border-top: var(--cl-border-width) solid transparent;
   }
   .navigationItems {
     display: flex;
@@ -32,7 +30,7 @@
     justify-content: space-around;
     width: 100%;
     max-width: var(--cl-size-content-max);
-    height: 100%;
+    min-height: var(--cl-size-nav);
     margin-inline: auto;
   }
   .navigationEntry {
@@ -46,31 +44,57 @@
     align-items: center;
     justify-content: center;
     gap: var(--cl-space-tight);
-    color: var(--cl-color-text-muted);
+    color: var(--cl-color-on-surface-variant);
     touch-action: manipulation;
     user-select: none;
     -webkit-user-select: none;
+    transition: color var(--cl-motion-fast) var(--cl-easing-standard);
   }
   .navigationIcon {
     display: flex;
-    width: var(--cl-size-target-min);
+    width: calc(var(--cl-size-target-min) + var(--cl-space-page-inline));
     height: var(--cl-size-nav-icon);
     align-items: center;
     justify-content: center;
     border-radius: var(--cl-radius-action);
+    transition:
+      background-color var(--cl-motion-fast) var(--cl-easing-standard),
+      color var(--cl-motion-fast) var(--cl-easing-standard);
+  }
+  @media (hover: hover) {
+    .navigationLink:hover .navigationIcon {
+      background: var(--cl-color-state-hover);
+    }
+    .navigationLink[aria-current="page"]:hover .navigationIcon {
+      background: color-mix(
+        in srgb,
+        var(--cl-color-on-secondary-container) var(--cl-state-hover-percent),
+        var(--cl-color-secondary-container)
+      );
+    }
+  }
+  .navigationLink:active .navigationIcon {
+    background: var(--cl-color-state-pressed);
   }
   .navigationLink[aria-current="page"] {
-    color: var(--cl-color-action-primary);
+    color: var(--cl-color-on-surface);
   }
   .navigationLink[aria-current="page"] .navigationIcon {
-    background: var(--cl-color-surface-tonal);
+    background: var(--cl-color-secondary-container);
+    color: var(--cl-color-on-secondary-container);
+  }
+  .navigationLink[aria-current="page"]:active .navigationIcon {
+    background: color-mix(
+      in srgb,
+      var(--cl-color-on-secondary-container) var(--cl-state-pressed-percent),
+      var(--cl-color-secondary-container)
+    );
   }
   .navigationLabel {
     font-size: var(--cl-font-size-helper);
     font-weight: var(--cl-font-weight-medium);
-  }
-  .neutralText .navigationLink[aria-current="page"] .navigationLabel {
-    color: var(--cl-color-text);
+    line-height: var(--cl-line-height-tight);
+    white-space: nowrap;
   }
   .navigationLink:focus-visible {
     outline: var(--cl-focus-width) solid var(--cl-color-focus);
@@ -85,7 +109,7 @@
     padding: var(--cl-space-page-inline)
       calc(var(--cl-space-page-inline) + env(safe-area-inset-right)) var(--cl-space-page-inline)
       calc(var(--cl-space-page-inline) + env(safe-area-inset-left));
-    border: var(--cl-border-width) solid var(--cl-color-border-decorative);
+    border: var(--cl-border-width) solid var(--cl-color-outline-variant);
     border-radius: var(--cl-radius-card);
     background: var(--cl-color-surface-container-lowest);
   }
@@ -95,7 +119,7 @@
   .consentDescription {
     margin-top: var(--cl-space-field-gap);
     font-size: var(--cl-font-size-helper);
-    color: var(--cl-color-text-muted);
+    color: var(--cl-color-on-surface-variant);
   }
   .consentActions {
     display: grid;
@@ -116,6 +140,6 @@
   .sessionMessage {
     margin-bottom: var(--cl-space-section-gap);
     overflow-wrap: anywhere;
-    color: var(--cl-color-text-muted);
+    color: var(--cl-color-on-surface-variant);
   }
 }

@@ -1,0 +1,28 @@
+@layer components {
+  .root {
+    display: inline-block;
+    flex-shrink: 0;
+    vertical-align: middle;
+    fill: currentColor;
+  }
+  .xs {
+    inline-size: var(--cl-size-icon-xs);
+    block-size: var(--cl-size-icon-xs);
+  }
+  .sm {
+    inline-size: var(--cl-size-icon-sm);
+    block-size: var(--cl-size-icon-sm);
+  }
+  .md {
+    inline-size: var(--cl-size-icon);
+    block-size: var(--cl-size-icon);
+  }
+  .lg {
+    inline-size: var(--cl-size-icon-md);
+    block-size: var(--cl-size-icon-md);
+  }
+  .xl {
+    inline-size: var(--cl-size-icon-lg);
+    block-size: var(--cl-size-icon-lg);
+  }
+}

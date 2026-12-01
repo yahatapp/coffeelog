@@ -11,11 +11,10 @@
     width: var(--cl-size-avatar);
     height: var(--cl-size-avatar);
     overflow: hidden;
-    border: var(--cl-border-width) solid var(--cl-color-border-decorative);
+    border: var(--cl-border-width) solid var(--cl-color-outline-variant);
     border-radius: var(--cl-radius-action);
     background: var(--cl-color-surface-tonal);
     color: var(--cl-color-text-muted);
-    box-shadow: var(--cl-shadow-card);
   }
   .avatarImage {
     width: 100%;
@@ -53,7 +52,7 @@
     overflow: hidden;
   }
   .item + .item {
-    border-block-start: var(--cl-border-width) solid var(--cl-color-border-decorative);
+    border-block-start: var(--cl-border-width) solid var(--cl-color-outline-variant);
   }
   .action {
     display: flex;
@@ -66,6 +65,9 @@
     color: var(--cl-color-text-muted);
     font-size: var(--cl-font-size-label);
     text-align: start;
+    transition:
+      background-color var(--cl-motion-fast) var(--cl-easing-standard),
+      color var(--cl-motion-fast) var(--cl-easing-standard);
   }
   .action:focus-visible {
     outline: var(--cl-focus-width) solid var(--cl-color-focus);
@@ -81,7 +83,10 @@
   }
   @media (hover: hover) {
     .logout:hover {
-      background: var(--cl-color-surface-tonal);
+      background: var(--cl-color-state-hover);
     }
+  }
+  .logout:active {
+    background: var(--cl-color-state-pressed);
   }
 }

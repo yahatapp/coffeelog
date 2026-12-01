@@ -9,6 +9,7 @@ declare const styles: {
   readonly clipped: string;
   readonly compact: string;
   readonly content: string;
+  readonly controlRadius: string;
   readonly dangerText: string;
   readonly divided: string;
   readonly end: string;
@@ -51,6 +52,7 @@ declare const styles: {
   readonly state: string;
   readonly strong: string;
   readonly surface: string;
+  readonly tabular: string;
   readonly target: string;
   readonly textLink: string;
   readonly tileIcon: string;

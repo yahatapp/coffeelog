@@ -4,6 +4,12 @@
     inset: 0;
     z-index: var(--cl-layer-scrim);
     background: var(--cl-color-media-surface);
+    opacity: 1;
+    transition: opacity var(--cl-motion-fast) var(--cl-easing-standard);
+  }
+  .backdrop[data-starting-style],
+  .backdrop[data-ending-style] {
+    opacity: 0;
   }
   .viewport {
     position: fixed;
@@ -26,6 +32,21 @@
     overscroll-behavior: contain;
     background: var(--cl-color-media-surface);
     color: var(--cl-color-on-media);
+    opacity: 1;
+    transform: scale(1);
+    transition:
+      opacity var(--cl-motion-enter) var(--cl-easing-enter),
+      transform var(--cl-motion-enter) var(--cl-easing-enter);
+  }
+  .popup[data-starting-style] {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  .popup[data-ending-style] {
+    opacity: 0;
+    transform: scale(0.96);
+    transition-duration: var(--cl-motion-exit);
+    transition-timing-function: var(--cl-easing-exit);
   }
   .header {
     display: flex;
@@ -74,7 +95,7 @@
     gap: var(--cl-space-field-gap);
     min-height: var(--cl-size-target-min);
     padding: var(--cl-space-field-gap) var(--cl-space-page-inline);
-    border-radius: var(--cl-radius-control);
+    border-radius: var(--cl-radius-action);
     background: var(--cl-color-on-media);
     color: var(--cl-color-media-surface);
     font-weight: var(--cl-font-weight-medium);

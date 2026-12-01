@@ -3,9 +3,11 @@ import {
   AppShell,
   BottomNavigation,
   ConsentNotice,
+  Icon,
   SessionState,
+  type IconName,
 } from "@yahatapp/ui";
-import { useEffect, useSyncExternalStore } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import {
   createBrowserRouter,
   RouterProvider,
@@ -14,7 +16,6 @@ import {
   useLocation,
   type RouteObject,
 } from "react-router-dom";
-import { Home as HomeIcon, ClipboardList, User } from "lucide-react";
 import { LiffProvider, useLiff } from "./hooks/useLiff";
 import { analytics } from "./lib/analytics";
 
@@ -27,31 +28,42 @@ import LogDetailPage from "./pages/LogDetail";
 import SettingsPage from "./pages/Settings";
 import StoresPage, { StoreDetailPage } from "./pages/Stores";
 
+const navItems: readonly {
+  to: string;
+  paths: readonly string[];
+  label: string;
+  icon: IconName;
+}[] = [
+  { to: "/", paths: ["/"], label: "ホーム", icon: "home" },
+  { to: "/logs", paths: ["/logs"], label: "記録", icon: "local_cafe" },
+  { to: "/settings", paths: ["/settings", "/stores"], label: "設定", icon: "settings" },
+];
+
 const Layout = () => {
   const consent = useSyncExternalStore(analytics.subscribe, analytics.getConsent);
   const location = useLocation();
+  const [isEditingDetail, setIsEditingDetail] = useState(false);
 
   useEffect(() => {
     analytics.trackPage(location.pathname);
   }, [location.pathname, consent]);
 
-  const isTabActive = (paths: string[]) => {
+  const isTabActive = (paths: readonly string[]) => {
     return paths.some((path) => {
       if (path === "/") return location.pathname === "/";
       return location.pathname.startsWith(path);
     });
   };
 
-  const navItems = [
-    { to: "/", paths: ["/"], label: "ホーム", icon: HomeIcon },
-    { to: "/logs", paths: ["/logs"], label: "記録", icon: ClipboardList },
-    { to: "/settings", paths: ["/settings", "/stores"], label: "設定", icon: User },
-  ];
+  const hideNavigation =
+    location.pathname === "/logs/new" || location.pathname.endsWith("/edit") || isEditingDetail;
+  const hasFab = location.pathname === "/logs";
 
   return (
     <AppNavigation app="Cafelog">
       <AppShell
-        textTone={location.pathname === "/" ? "neutral" : "default"}
+        hideNavigation={hideNavigation}
+        hasFab={hasFab}
         banner={
           analytics.configured && consent === null ? (
             <ConsentNotice
@@ -63,20 +75,18 @@ const Layout = () => {
         }
         navigation={
           <BottomNavigation
-            items={navItems.map((item) => {
-              const Icon = item.icon;
-              return {
-                href: item.to,
-                label: item.label,
-                active: isTabActive(item.paths),
-                icon: <Icon size={20} />,
-              };
-            })}
+            items={navItems.map((item) => ({
+              href: item.to,
+              label: item.label,
+              active: isTabActive(item.paths),
+              icon: <Icon name={item.icon} size="lg" />,
+              activeIcon: <Icon name={item.icon} size="lg" filled />,
+            }))}
             renderLink={(item, props) => <Link to={item.href} {...props} />}
           />
         }
       >
-        <Outlet />
+        <Outlet context={setIsEditingDetail} />
       </AppShell>
     </AppNavigation>
   );

@@ -3,17 +3,23 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: var(--cl-space-tight);
+    gap: var(--cl-space-field-gap);
     max-inline-size: 100%;
     min-inline-size: 0;
-    padding-block: calc(var(--cl-space-tight) / 2);
-    padding-inline: calc(var(--cl-space-field-gap) - var(--cl-space-tight) / 2);
+    padding-block: var(--cl-space-tight);
+    padding-inline: var(--cl-space-slider-inline);
     border: var(--cl-border-width) solid transparent;
-    border-radius: var(--cl-radius-action);
-    font-size: var(--cl-font-size-helper);
+    border-radius: var(--cl-radius-chip);
+    font-size: var(--cl-font-size-label-medium);
     font-weight: var(--cl-font-weight-medium);
+    line-height: var(--cl-line-height-tight);
     overflow-wrap: anywhere;
     color: var(--_chip-text);
+  }
+  .chip > svg {
+    inline-size: var(--cl-size-icon-sm);
+    block-size: var(--cl-size-icon-sm);
+    flex-shrink: 0;
   }
   .neutral {
     --_chip-text: var(--cl-color-action-primary);
@@ -24,7 +30,7 @@
     --_chip-surface: var(--cl-color-tertiary-container);
   }
   .caption {
-    font-size: var(--cl-font-size-caption);
+    font-size: var(--cl-font-size-label-medium);
   }
   .hot {
     --_chip-text: var(--cl-color-temperature-hot);
@@ -42,7 +48,8 @@
     background: var(--_chip-surface);
   }
   .outline {
-    border-color: var(--cl-color-border-decorative);
+    border-color: var(--cl-color-outline-variant);
+    background: transparent;
   }
   .action {
     display: inline-flex;
@@ -51,7 +58,7 @@
     min-inline-size: var(--cl-size-target-min);
     min-block-size: var(--cl-size-target-min);
     max-inline-size: 100%;
-    border-radius: var(--cl-radius-action);
+    border-radius: var(--cl-radius-chip);
     vertical-align: middle;
     touch-action: manipulation;
     user-select: none;
@@ -62,12 +69,32 @@
     background: var(--cl-color-action-secondary);
   }
   .action > .chip {
-    transition: background-color var(--cl-motion-fast);
+    transition:
+      background-color var(--cl-motion-fast) var(--cl-easing-standard),
+      color var(--cl-motion-fast) var(--cl-easing-standard),
+      border-color var(--cl-motion-fast) var(--cl-easing-standard);
   }
   @media (hover: hover) {
-    .action:hover:not(:disabled) > .chip {
-      background: var(--cl-color-action-secondary-hover);
+    .action:hover:not(:disabled) > .filled {
+      background: color-mix(
+        in srgb,
+        var(--cl-color-on-action-secondary) var(--cl-state-hover-percent),
+        var(--cl-color-action-secondary)
+      );
     }
+    .action:hover:not(:disabled) > .outline {
+      background: var(--cl-color-state-hover);
+    }
+  }
+  .action:active:not(:disabled) > .filled {
+    background: color-mix(
+      in srgb,
+      var(--cl-color-on-action-secondary) var(--cl-state-pressed-percent),
+      var(--cl-color-action-secondary)
+    );
+  }
+  .action:active:not(:disabled) > .outline {
+    background: var(--cl-color-state-pressed);
   }
   .action:focus-visible {
     outline: var(--cl-focus-width) solid var(--cl-color-focus);
@@ -75,6 +102,15 @@
   }
   .action:disabled {
     cursor: not-allowed;
-    opacity: var(--cl-opacity-disabled);
+  }
+  .action:disabled > .filled {
+    color: var(--cl-color-disabled-content);
+    background: var(--cl-color-disabled-container);
+    border-color: transparent;
+  }
+  .action:disabled > .outline {
+    color: var(--cl-color-disabled-content);
+    background: transparent;
+    border-color: var(--cl-color-disabled-container);
   }
 }

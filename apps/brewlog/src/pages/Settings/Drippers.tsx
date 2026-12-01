@@ -1,26 +1,28 @@
-import { PageHeading, useAppBack } from "@yahatapp/ui";
-import { Loading, ErrorState } from "@yahatapp/ui";
-import { getFirstValidationError } from "@/components/forms/formValidation";
-import { Field } from "@yahatapp/ui";
-import styles from "./equipment.module.css";
-import { Checkbox } from "@yahatapp/ui";
-import { mutationNotices } from "@/lib/mutationNotices";
-import { useForm } from "@tanstack/react-form";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useState } from "react";
-import { ArrowLeft, CheckCircle, Loader2, Pencil, Plus, Trash2 } from "lucide-react";
-import { dripperCreateSchema, dripperUpdateSchema } from "@/contracts";
-import { dripperQueries, mutations, queryKeys, type Dripper } from "@/lib/queries";
-import { Button } from "@/components/ui/button";
 import {
   Card,
   CardHeader,
   CardTitle,
   CardContent,
-  Chip,
-  ChipButton,
+  Checkbox,
+  ConfirmDialog,
   EmptyState,
+  ErrorState,
+  Field,
+  Icon,
+  Loading,
+  PageHeading,
+  Tag,
+  useAppBack,
 } from "@yahatapp/ui";
+import { getFirstValidationError } from "@/components/forms/formValidation";
+import styles from "./equipment.module.css";
+import { mutationNotices } from "@/lib/mutationNotices";
+import { useForm } from "@tanstack/react-form";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useState } from "react";
+import { dripperCreateSchema, dripperUpdateSchema } from "@/contracts";
+import { dripperQueries, mutations, queryKeys, type Dripper } from "@/lib/queries";
+import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 type DripperFormValues = {
   name: string;
@@ -37,6 +39,7 @@ const Drippers = () => {
   const drippers = drippersQuery.data ?? [];
   const [editingId, setEditingId] = useState<string | null>(null);
   const [defaultValues, setDefaultValues] = useState(emptyValues);
+  const [deleteTarget, setDeleteTarget] = useState<Dripper | null>(null);
   const form = useForm({
     defaultValues,
     onSubmit: async ({ value }) => {
@@ -136,11 +139,9 @@ const Drippers = () => {
     <div className={styles.stack}>
       <div className={styles.row}>
         <Button variant="ghost" size="icon" onClick={goBack} type="button" aria-label="戻る">
-          <ArrowLeft size={20} aria-hidden="true" />
+          <Icon name="arrow_back" size="md" />
         </Button>
-        <PageHeading className={[styles.heading, styles.strong, styles.accent].join(" ")}>
-          ドリッパー管理
-        </PageHeading>
+        <PageHeading variant="page">ドリッパー管理</PageHeading>
       </div>
 
       <Card>
@@ -208,14 +209,8 @@ const Drippers = () => {
                   </Button>
                 )}
                 <Button type="submit" disabled={isSubmitting} loading={isSubmitting}>
-                  {isSubmitting ? (
-                    <Loader2 className={styles.spinner} size={16} aria-hidden="true" />
-                  ) : editingId ? (
-                    <Pencil size={16} aria-hidden="true" />
-                  ) : (
-                    <Plus size={16} aria-hidden="true" />
-                  )}
-                  {editingId ? "保存" : "追加"}
+                  {!isSubmitting && <Icon name={editingId ? "edit" : "add"} size="xs" />}
+                  {isSubmitting ? "保存中..." : editingId ? "保存" : "追加"}
                 </Button>
               </div>
               {formError && (
@@ -262,38 +257,43 @@ const Drippers = () => {
                       variant="ghost"
                       size="icon"
                     >
-                      <CheckCircle
-                        size={18}
-                        className={dripper.isDefault ? styles.accent : ""}
-                        aria-hidden="true"
+                      <Icon
+                        name="check_circle"
+                        size="sm"
+                        filled={dripper.isDefault}
+                        className={dripper.isDefault ? styles.accent : undefined}
                       />
                     </Button>
                     <span className={styles.masterName}>
                       {dripper.name}
-                      {dripper.isDefault && <Chip tone="tertiary">デフォルト</Chip>}
+                      {dripper.isDefault && <Tag tone="tertiary">デフォルト</Tag>}
                     </span>
                   </div>
                   <div className={styles.masterActions}>
-                    <ChipButton
+                    <Button
+                      type="button"
+                      size="sm"
+                      variant="outline"
                       onClick={() => handleStartEdit(dripper)}
                       title="編集"
                       aria-label="編集"
-                      variant="outline"
                     >
-                      <Pencil size={16} aria-hidden="true" /> 編集
-                    </ChipButton>
-                    <ChipButton
-                      onClick={() => {
-                        if (confirm("このドリッパーを削除しますか？"))
-                          deleteMutation.mutate(dripper.id);
-                      }}
+                      <Icon name="edit" size="xs" />
+                      編集
+                    </Button>
+                    <Button
+                      type="button"
+                      size="sm"
+                      variant="ghost"
+                      className={styles.dangerButton}
+                      onClick={() => setDeleteTarget(dripper)}
                       title="削除"
                       disabled={editingId !== null || deleteMutation.isPending}
                       aria-label="削除"
-                      variant="outline"
                     >
-                      <Trash2 size={16} aria-hidden="true" /> 削除
-                    </ChipButton>
+                      <Icon name="delete" size="xs" />
+                      削除
+                    </Button>
                   </div>
                 </div>
               ))}
@@ -301,6 +301,24 @@ const Drippers = () => {
           </CardContent>
         </Card>
       )}
+
+      <ConfirmDialog
+        open={deleteTarget !== null}
+        onOpenChange={(open) => {
+          if (!open) setDeleteTarget(null);
+        }}
+        title="このドリッパーを削除しますか？"
+        description={deleteTarget ? `「${deleteTarget.name}」を削除します。` : undefined}
+        confirmLabel="削除する"
+        confirmVariant="danger"
+        loading={deleteMutation.isPending}
+        onConfirm={() => {
+          if (!deleteTarget) return;
+          deleteMutation.mutate(deleteTarget.id, {
+            onSettled: () => setDeleteTarget(null),
+          });
+        }}
+      />
     </div>
   );
 };

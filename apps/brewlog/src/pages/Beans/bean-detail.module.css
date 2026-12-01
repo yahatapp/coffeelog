@@ -15,11 +15,6 @@
   .toolbar {
     justify-content: space-between;
   }
-  .pageTitle {
-    font-size: var(--cl-font-size-section-title);
-    font-weight: var(--cl-font-weight-medium);
-    color: var(--cl-color-action-primary);
-  }
   .overview {
     display: flex;
     flex-direction: column;

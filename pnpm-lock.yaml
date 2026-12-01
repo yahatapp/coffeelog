@@ -63,9 +63,6 @@ catalogs:
     lefthook:
       specifier: 2.2.2
       version: 2.2.2
-    lucide-react:
-      specifier: 1.76.0
-      version: 1.76.0
     postcss:
       specifier: 8.5.33
       version: 8.5.33
@@ -189,9 +186,6 @@ importers:
       jose:
         specifier: 'catalog:'
         version: 6.2.18
-      lucide-react:
-        specifier: 'catalog:'
-        version: 1.76.0(@types/react@19.3.0)(react@19.3.1)
       postgres:
         specifier: 'catalog:'
         version: 4.1.1
@@ -292,9 +286,6 @@ importers:
       jose:
         specifier: 'catalog:'
         version: 6.2.18
-      lucide-react:
-        specifier: 'catalog:'
-        version: 1.76.0(@types/react@19.3.0)(react@19.3.1)
       postgres:
         specifier: 'catalog:'
         version: 4.1.1
@@ -2747,15 +2738,6 @@ packages:
     resolution: {integrity: sha512-WkUDrojuJs0xkgGf2udWxa3yGBRxPtxUkB79i6aCZLRgc7PM8fZe9TosfPDcvEpQZbuFASnHYmRLBLUbmLOIIA==}
     engines: {node: '>= 12.0.0'}
 
-  lucide-react@1.76.0:
-    resolution: {integrity: sha512-wRVHt2Xf64GXndB4rQOY9+3Wy9oJ59HDMYv6vwhT0hpSwUxQhG/RM9YijnOmvmIQ+VI/n+1V/FKd6gP4XL2aBQ==}
-    peerDependencies:
-      '@types/react': '*'
-      react: ^16.5.1 || ^17.0.0 || ^18.0.0 || ^19.0.0
-    peerDependenciesMeta:
-      '@types/react':
-        optional: true
-
   lz-string@1.5.0:
     resolution: {integrity: sha512-h5bgJWpxJNswbU7qCrV0tIKQCaS3blPDrqKWx+QxzuzL1zGUzij9XCWLrSLsJPu5t+eWA/ycetzYAO5IOMcWAQ==}
     hasBin: true
@@ -5196,12 +5178,6 @@ snapshots:
       lightningcss-linux-x64-musl: 1.33.0
       lightningcss-win32-arm64-msvc: 1.33.0
       lightningcss-win32-x64-msvc: 1.33.0
-
-  lucide-react@1.76.0(@types/react@19.3.0)(react@19.3.1):
-    dependencies:
-      react: 19.3.1
-    optionalDependencies:
-      '@types/react': 19.3.0
 
   lz-string@1.5.0: {}
 

@@ -15,11 +15,6 @@
   .toolbar {
     justify-content: space-between;
   }
-  .pageTitle {
-    font-size: var(--cl-font-size-section-title);
-    font-weight: var(--cl-font-weight-medium);
-    color: var(--cl-color-action-primary);
-  }
   .overview {
     display: flex;
     flex-direction: column;
@@ -43,31 +38,8 @@
     align-items: center;
     gap: var(--cl-space-field-gap);
   }
-  .hot,
-  .iced,
-  .rating {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--cl-space-tight);
-    padding: var(--cl-space-tight) var(--cl-space-field-gap);
-    border-radius: var(--cl-radius-action);
-    font-size: var(--cl-font-size-helper);
-    font-weight: var(--cl-font-weight-medium);
-  }
-  .hot {
-    color: var(--cl-color-temperature-hot);
-    background: var(--cl-color-temperature-hot-surface);
-  }
-  .iced {
-    color: var(--cl-color-temperature-iced);
-    background: var(--cl-color-temperature-iced-surface);
-  }
-  .rating {
-    color: var(--cl-color-rating);
-    background: var(--cl-color-warning-surface);
-  }
-  .rating > svg {
-    fill: currentColor;
+  .ratingValue {
+    font-variant-numeric: tabular-nums;
   }
   .ratingMax {
     font-weight: var(--cl-font-weight-regular);

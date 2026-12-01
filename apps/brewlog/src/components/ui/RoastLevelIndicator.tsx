@@ -1,4 +1,4 @@
-import { Chip } from "@yahatapp/ui";
+import { clsx } from "clsx";
 import { getRoastLabel } from "@yahatapp/coffee-reference";
 import styles from "./roast-level.module.css";
 export { getRoastLabel };
@@ -14,11 +14,11 @@ export function RoastLevelIndicator({
 }: RoastLevelIndicatorProps) {
   const label = getRoastLabel(level);
   return (
-    <Chip className={className} title={label}>
+    <span className={clsx(styles.root, className)} title={label}>
       <span className={styles.dot} data-level={level} aria-hidden="true" />
       <span className={styles.visuallyHidden}>焙煎度: </span>
       <span className={showLabel ? undefined : styles.visuallyHidden}>{label}</span>
-    </Chip>
+    </span>
   );
 }
 export default RoastLevelIndicator;

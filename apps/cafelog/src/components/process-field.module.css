@@ -7,4 +7,9 @@
   .other {
     grid-column: 1/-1;
   }
+  @media (max-width: 22rem) {
+    .root {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
 }

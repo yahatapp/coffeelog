@@ -28,10 +28,15 @@ export async function verifyStoreLinks(
     );
     const surface = iconOnly ? link : link.locator(":scope > span");
     if (!iconOnly) {
-      await expect(surface).toHaveCSS("padding-top", "2px");
-      await expect(surface).toHaveCSS("padding-inline-start", "6px");
+      await expect(surface).toHaveCSS("padding-top", "4px");
+      await expect(surface).toHaveCSS("padding-inline-start", "12px");
     }
-    for (const icon of await link.locator("img, svg").all()) {
+    for (const icon of await link.locator("svg").all()) {
+      const iconBox = await icon.boundingBox();
+      expect(iconBox.width).toBe(iconOnly ? 24 : 18);
+      expect(iconBox.height).toBe(iconOnly ? 24 : 18);
+    }
+    for (const icon of await link.locator("img").all()) {
       const iconBox = await icon.boundingBox();
       expect(iconBox.width).toBe(iconOnly ? 24 : 16);
       expect(iconBox.height).toBe(iconOnly ? 24 : 16);
@@ -48,7 +53,8 @@ export async function verifyStoreLinks(
       };
     });
     expect(appearance.background).not.toBe("rgba(0, 0, 0, 0)");
-    expect(appearance.radius).toBeGreaterThanOrEqual(20);
+    if (iconOnly) expect(appearance.radius).toBeGreaterThanOrEqual(20);
+    else expect(appearance.radius).toBe(8);
     const box = await link.boundingBox();
     expect(box.height).toBeGreaterThanOrEqual(48);
     expect(box.width).toBeGreaterThanOrEqual(48);

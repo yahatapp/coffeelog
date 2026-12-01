@@ -10,4 +10,18 @@
     );
     padding-left: calc(var(--cl-space-page-inline) + env(safe-area-inset-left));
   }
+  .withoutNavigation {
+    padding-bottom: calc(var(--cl-space-section-gap) + env(safe-area-inset-bottom));
+  }
+  .hasFab {
+    padding-bottom: calc(
+      var(--cl-size-nav) + var(--cl-size-floating-action) + env(safe-area-inset-bottom) +
+        var(--cl-space-section-gap)
+    );
+  }
+  .withoutNavigation.hasFab {
+    padding-bottom: calc(
+      var(--cl-size-floating-action) + env(safe-area-inset-bottom) + var(--cl-space-section-gap)
+    );
+  }
 }

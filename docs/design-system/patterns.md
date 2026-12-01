@@ -18,16 +18,23 @@
 ## 通知と確認
 
 - 操作が完了したら結果を通知する。失敗の通知には、次にできる操作を書く。
-- Base UIの通知は、未展開時の読み上げ用領域と、フォーカス時の操作を分けて提供する。
+- 操作結果通知はM3暗色Snackbar（`inverse-surface` / `inverse-on-surface`）で統一し、Base UIの通知機能で未展開時の読み上げ用領域とフォーカス時の操作を分けて提供する。
 - モーダルは名前を持たせ、背景の操作制限、Tab移動、Escape、閉じた後のフォーカスを確認する。
-- ページ内の削除確認では、確認見出しへフォーカスを移し、キャンセル後に元のボタンへ戻す。[記録詳細](../../apps/cafelog/src/pages/LogDetail.tsx)が実装例である。
+- 削除確認・未保存変更の破棄・ログアウトなどの確認操作では、`window.confirm()`やページ内確認枠ではなく共通の[ConfirmDialog](../../packages/ui/src/components/form-behavior.tsx)（M3 Basic Dialog、`confirmVariant="danger"`）を使う。開いた際にダイアログ内へフォーカスが移り、キャンセル後に元のボタンへ戻ることを確認する。[記録詳細](../../apps/cafelog/src/pages/LogDetail.tsx)と[豆詳細](../../apps/brewlog/src/pages/Beans/BeanDetail.tsx)が実装例である。
 
 ## 固定ナビと画面の余白
 
 - AppShellとPageLayoutで本文の幅と下余白を決める。ページ側で同じ余白を重ねない。
+- フォーム画面（作成・編集ルートおよびインライン編集モード）では`AppShell`に`hideNavigation`（内部`PageLayout`へ`withoutNavigation`を伝播）を指定して固定ボトムナビゲーションを非表示にし、入力領域と下部操作を見やすく保つ。
+- 一覧画面の主要な追加導線は右下の[FloatingActionButton](../../packages/ui/src/components/fab.tsx)へ集約し、`AppShell`に`hasFab`を指定してリスト末尾がFABと重ならない余白を確保する。
 - 固定ナビの高さ、セーフエリア、本文末尾の余白を揃える。
 - 末尾の入力・保存・フォーカスがナビに隠れないことを実際に操作して確認する。
-- 現在のナビ項目はaria-currentで示す。装飾だけで選択状態を伝えない。
+- 現在のナビ項目はaria-currentと塗り潰しアイコン（`activeIcon`）・アクティブピルで示す。装飾だけで選択状態を伝えない。
+
+## カード内の情報整理
+
+- 一覧カード内の状態・温度・産地・精製などのメタデータに`Chip`を多用しない。
+- 操作不要な状態（アーカイブ済み・デフォルト等）には[Tag](../../packages/ui/src/components/tag.tsx)、補足属性には`·`区切りの軽量メタデータ行と[Icon](../../packages/ui/src/components/icons.tsx)を使い、カード一覧の視認性と走査性を保つ。
 
 ## 日本語の文言
 

@@ -1,20 +1,22 @@
-import { useListSearchParams, PageHeading, PageStatus } from "@yahatapp/ui";
 import {
+  useListSearchParams,
+  PageHeading,
+  PageStatus,
   Checkbox,
-  Chip,
   EmptyState,
   ErrorState,
+  FloatingActionButton,
+  Icon,
   Loading,
   SortControls,
+  Tag,
   formatDisplayDate,
 } from "@yahatapp/ui";
 import beanListStyles from "./beans-list.module.css";
 import styles from "../content.module.css";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useMemo } from "react";
-import { useNavigate } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
-import { Archive, Plus, Coffee, Pencil, Sparkles } from "lucide-react";
 import { beanQueries, logQueries } from "@/lib/queries";
 import { groupBeanVersions } from "@/lib/bean-versions";
 import { analytics } from "@/lib/analytics";
@@ -85,19 +87,7 @@ const BeansList = () => {
   }
   return (
     <div className={styles.stack}>
-      <div className={[styles.row, styles.spread].join(" ")}>
-        <PageHeading className={[styles.heading, styles.strong, styles.accent].join(" ")}>
-          コーヒー豆一覧
-        </PageHeading>
-        <Button
-          size="sm"
-          variant="outline-variant"
-          onClick={() => navigate("/beans/new")}
-          type="button"
-        >
-          <Plus size={16} aria-hidden="true" /> 追加
-        </Button>
-      </div>
+      <PageHeading variant="page">コーヒー豆一覧</PageHeading>
 
       {groupedBeans.length > 0 && (
         <SortControls
@@ -115,7 +105,7 @@ const BeansList = () => {
         <div
           className={[
             styles.tonal,
-            styles.rounded,
+            styles.controlRadius,
             styles.content,
             styles.row,
             styles.spread,
@@ -180,7 +170,7 @@ const BeansList = () => {
                         <div
                           className={[
                             styles.tonal,
-                            styles.rounded,
+                            styles.controlRadius,
                             styles.row,
                             styles.center,
                             styles.fixed,
@@ -213,10 +203,10 @@ const BeansList = () => {
                           {(latestBean.roastLevel || group.isArchived) && (
                             <div className={[styles.row, styles.wrapping].join(" ")}>
                               {group.isArchived && (
-                                <Chip>
-                                  <Archive size={14} aria-hidden="true" />
+                                <Tag tone="neutral">
+                                  <Icon name="archive" size="xs" />
                                   アーカイブ済み
-                                </Chip>
+                                </Tag>
                               )}
                               {latestBean.roastLevel && (
                                 <RoastLevelIndicator level={latestBean.roastLevel} />
@@ -238,18 +228,14 @@ const BeansList = () => {
                               ].join(" ")}
                             >
                               {latestBean.coffeeType === "specialty" && (
-                                <Sparkles
-                                  size={13}
-                                  className={styles.warningText}
-                                  aria-hidden="true"
-                                />
+                                <Icon name="star" size="xs" filled className={styles.warningText} />
                               )}
                               {latestBean.coffeeType === "specialty"
                                 ? "スペシャルティ"
                                 : "レギュラー"}
                             </span>
                             <span className={styles.row}>
-                              <Coffee size={13} aria-hidden="true" />
+                              <Icon name="coffee" size="xs" />
                               {logsQuery.isPending
                                 ? "抽出回数を取得中"
                                 : logsQuery.isError
@@ -262,23 +248,36 @@ const BeansList = () => {
                                 : "日付未設定"}
                             </span>
                           </div>
-                          <div
-                            className={[
-                              styles.row,
-                              styles.wrapping,
-                              styles.separated,
-                              styles.optionalDetails,
-                            ].join(" ")}
-                          >
-                            {latestBean.origin && (
-                              <Chip>
-                                <OriginFlag origin={latestBean.origin} size="sm" decorative />
-                                {latestBean.origin}
-                              </Chip>
-                            )}
-                            {latestBean.purchaseStore && <Chip>{latestBean.purchaseStore}</Chip>}
-                            {latestBean.processMethod && <Chip>{latestBean.processMethod}</Chip>}
-                          </div>
+                          {(latestBean.origin ||
+                            latestBean.purchaseStore ||
+                            latestBean.processMethod) && (
+                            <div
+                              className={[
+                                styles.row,
+                                styles.wrapping,
+                                styles.helper,
+                                styles.muted,
+                                styles.separated,
+                                styles.optionalDetails,
+                              ].join(" ")}
+                            >
+                              {latestBean.origin && (
+                                <span className={styles.row}>
+                                  <OriginFlag origin={latestBean.origin} size="sm" decorative />
+                                  <span>{latestBean.origin}</span>
+                                </span>
+                              )}
+                              {latestBean.origin &&
+                                (latestBean.purchaseStore || latestBean.processMethod) && (
+                                  <span aria-hidden="true">·</span>
+                                )}
+                              {latestBean.purchaseStore && <span>{latestBean.purchaseStore}</span>}
+                              {latestBean.purchaseStore && latestBean.processMethod && (
+                                <span aria-hidden="true">·</span>
+                              )}
+                              {latestBean.processMethod && <span>{latestBean.processMethod}</span>}
+                            </div>
+                          )}
                         </div>
                       </div>
                     </Link>
@@ -291,7 +290,7 @@ const BeansList = () => {
                       variant="ghost"
                       size="icon"
                     >
-                      <Pencil size={18} aria-hidden="true" />
+                      <Icon name="edit" size="sm" />
                     </Button>
                   </div>
                 </Card>
@@ -300,6 +299,7 @@ const BeansList = () => {
           </div>
         )}
       </div>
+      <FloatingActionButton to="/beans/new" icon={<Icon name="add" />} aria-label="豆を登録する" />
     </div>
   );
 };

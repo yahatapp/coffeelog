@@ -1,5 +1,6 @@
 import {
   Button,
+  Icon,
   PageHeading,
   Loading,
   ErrorState,
@@ -11,7 +12,6 @@ import {
 import styles from "./content.module.css";
 import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
-import { ClipboardList, Plus, Star } from "lucide-react";
 import { useLiff } from "../hooks/useLiff";
 import { logQueries, type BrewLog } from "@/lib/queries";
 import { CoffeeBeansIcon } from "../components/ui/CoffeeBeansIcon";
@@ -25,12 +25,10 @@ const Home = () => {
   const recentLogs = logsQuery.data ?? [];
   return (
     <div className={styles.stack}>
-      <PageHeading className={[styles.hero, styles.strong].join(" ")}>
-        こんにちは、{profile?.displayName || "ゲスト"}さん
-      </PageHeading>
+      <PageHeading variant="hero">こんにちは、{profile?.displayName || "ゲスト"}さん</PageHeading>
       <Button asChild fullWidth>
         <Link to="/logs/new">
-          <Plus size={18} aria-hidden="true" />
+          <Icon name="add" size="sm" />
           抽出を記録する
         </Link>
       </Button>
@@ -98,8 +96,10 @@ const Home = () => {
                           role="img"
                           aria-label={`評価 ${log.rating}`}
                         >
-                          <Star size={14} className={styles.filled} aria-hidden="true" />
-                          <span className={[styles.helper, styles.strong].join(" ")}>
+                          <Icon name="star" size="sm" filled className={styles.ratingFilled} />
+                          <span
+                            className={[styles.helper, styles.strong, styles.tabular].join(" ")}
+                          >
                             {log.rating}
                           </span>
                         </div>
@@ -125,7 +125,7 @@ const Home = () => {
         <Link to="/logs" className={styles.entryLink}>
           <Card>
             <div className={[styles.content, styles.stack, styles.center].join(" ")}>
-              <ClipboardList className={styles.tileIcon} aria-hidden="true" />
+              <Icon name="coffee" size="xl" className={styles.tileIcon} />
               <span className={[styles.body, styles.strong].join(" ")}>抽出履歴</span>
             </div>
           </Card>

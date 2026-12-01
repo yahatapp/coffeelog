@@ -3,7 +3,7 @@
     display: grid;
     grid-auto-flow: column;
     grid-auto-columns: minmax(0, 1fr);
-    gap: var(--cl-space-tight);
+    gap: var(--cl-space-field-gap);
     border-radius: var(--cl-radius-control);
     padding: var(--cl-space-tight);
     background: var(--cl-color-surface-tonal);
@@ -14,7 +14,7 @@
     align-items: center;
     justify-content: center;
     min-height: var(--cl-size-target-min);
-    border-radius: var(--cl-radius-control);
+    border-radius: var(--cl-radius-control-inner);
     padding: var(--cl-space-field-gap);
     color: var(--cl-color-text-muted);
     font-size: var(--cl-font-size-label);
@@ -23,11 +23,28 @@
     touch-action: manipulation;
     user-select: none;
     -webkit-user-select: none;
+    transition:
+      background-color var(--cl-motion-fast) var(--cl-easing-standard),
+      color var(--cl-motion-fast) var(--cl-easing-standard);
   }
   .option[data-selected] {
     color: var(--cl-color-action-primary);
     background: var(--cl-color-surface-container-lowest);
-    box-shadow: var(--cl-shadow-card);
+  }
+  @media (hover: hover) {
+    .option:hover:not([data-disabled], [data-selected]) {
+      background: var(--cl-color-state-hover);
+    }
+  }
+  .option:active:not([data-disabled], [data-selected]) {
+    background: var(--cl-color-state-pressed);
+  }
+  .option[data-selected]:active:not([data-disabled]) {
+    background: color-mix(
+      in srgb,
+      var(--cl-color-on-surface) var(--cl-state-pressed-percent),
+      var(--cl-color-surface-container-lowest)
+    );
   }
   .option:has(:focus-visible) {
     outline: var(--cl-focus-width) solid var(--cl-color-focus);
@@ -35,7 +52,10 @@
   }
   .option[data-disabled] {
     cursor: not-allowed;
-    opacity: var(--cl-opacity-disabled);
+    color: var(--cl-color-disabled-content);
+  }
+  .option[data-disabled][data-selected] {
+    background: var(--cl-color-disabled-container);
   }
   .radio {
     position: absolute;

@@ -5,8 +5,9 @@
   .border {
     border: var(--cl-border-width) solid var(--cl-color-border-decorative);
   }
-  .rounded {
-    border-radius: var(--cl-radius-card);
+  .rangeGuide {
+    border-radius: var(--cl-radius-control-inner);
+    font-variant-numeric: tabular-nums;
   }
   .roomy {
     padding: var(--cl-space-section-gap);
@@ -70,9 +71,6 @@
   .separated {
     margin-top: var(--cl-space-field-gap);
   }
-  .spinner {
-    animation: spin var(--cl-motion-loading) linear infinite;
-  }
   .divided {
     display: flex;
     flex-direction: column;
@@ -103,7 +101,18 @@
     display: flex;
     flex-wrap: wrap;
     justify-content: flex-end;
-    column-gap: var(--cl-space-tight);
+    gap: var(--cl-space-field-gap);
+  }
+  .dangerButton:not(:disabled, [aria-disabled="true"]) {
+    color: var(--cl-color-error);
+  }
+  .rangeList {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--cl-space-tight) var(--cl-space-page-inline);
+    font-size: var(--cl-font-size-helper);
+    color: var(--cl-color-text-muted);
+    font-variant-numeric: tabular-nums;
   }
   .form {
     min-width: 0;
@@ -156,16 +165,6 @@
   @media (max-width: 22rem) {
     .tiles {
       grid-template-columns: minmax(0, 1fr);
-    }
-  }
-  @keyframes spin {
-    to {
-      transform: rotate(360deg);
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .spinner {
-      animation: none;
     }
   }
 }

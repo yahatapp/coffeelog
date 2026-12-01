@@ -2,6 +2,7 @@ import { Slot, Slottable } from "@radix-ui/react-slot";
 import type { ReactElement, ReactNode } from "react";
 import { Button } from "./button";
 import { CardHeader, CardTitle } from "./card";
+import { Icon } from "./icons";
 import styles from "./recent-records.module.css";
 
 export function RecentRecordsHeader({ title, action }: { title: string; action?: ReactElement }) {
@@ -39,9 +40,7 @@ export function RecentRecord({ children }: { children: ReactElement }) {
     <li className={styles.item}>
       <Slot className={styles.link}>
         <Slottable>{children}</Slottable>
-        <span className={styles.chevron} aria-hidden="true">
-          ›
-        </span>
+        <Icon name="chevron_right" size="md" className={styles.chevron} />
       </Slot>
     </li>
   );

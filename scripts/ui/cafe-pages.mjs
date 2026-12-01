@@ -28,12 +28,12 @@ export async function verifyCafePages(
   const verifyDetailLayout = async () => {
     const store = page.getByRole("region", { name: "お店の情報", exact: true });
     const coffee = page.getByRole("region", { name: "飲んだコーヒーの概要", exact: true });
-    await expect(
-      page.getByRole("heading", { name: "記録の詳細", level: 1, exact: true }),
-    ).toBeVisible();
+    const pageTitle = page.getByRole("heading", { name: "記録の詳細", level: 1, exact: true });
+    await expect(pageTitle).toBeVisible();
+    await expect(pageTitle).toHaveCSS("font-size", "22px");
     const storeTitle = store.getByRole("heading", { level: 2 });
     await expect(storeTitle).toHaveText(data.log.cafeName);
-    await expect(storeTitle).toHaveCSS("font-size", "24px");
+    await expect(storeTitle).toHaveCSS("font-size", "18px");
     const storeBox = await store.boundingBox();
     const coffeeBox = await coffee.boundingBox();
     expect(coffeeBox.y).toBeGreaterThan(storeBox.y + storeBox.height);
@@ -179,7 +179,7 @@ export async function verifyCafePages(
       const links = page.getByRole("link", { name: "Instagram", exact: true }).locator("../..");
       await expect(store).toHaveCSS("padding-bottom", "4px");
       await expect(links).toHaveCSS("padding-bottom", "8px");
-      await expect(links).toHaveCSS("row-gap", "4px");
+      await expect(links).toHaveCSS("row-gap", "8px");
     }
     await audit(name);
   }
@@ -220,7 +220,7 @@ export async function verifyCafePages(
   expect(createBox.y + createBox.height).toBeLessThan((await recentHeading.boundingBox()).y);
   const recent = page.getByRole("link", { name: /2026\.10\.31（土）/ });
   await expect(recent).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
-  await expect(recent.getByText("›", { exact: true })).toBeVisible();
+  await expect(recent.locator('svg[aria-hidden="true"]').last()).toBeVisible();
   await verifyRecentRecordsLayout(page, "最近登録した記録", recent);
   await expect(recent.locator("..")).toHaveCSS("border-top-width", "0px");
   await expect(page.getByRole("link", { name: /2026\.10\.30（金）/ }).locator("..")).toHaveCSS(
@@ -263,6 +263,12 @@ export async function verifyCafePages(
   ).toBeDisabled();
   await expect(page.getByText("Cafelog v0.1.0", { exact: true })).toBeVisible();
   await page.getByRole("button", { name: "ログアウト / 再ログイン", exact: true }).click();
+  const logoutDialog = page.getByRole("alertdialog", {
+    name: "ログアウト / 再ログインしますか？",
+    exact: true,
+  });
+  await expect(logoutDialog).toBeVisible();
+  await logoutDialog.getByRole("button", { name: "ログアウト / 再ログイン", exact: true }).click();
   await expect.poll(() => page.evaluate(() => globalThis.__uiLoginCount)).toBe(1);
   for (const [name, path] of [
     ["home", "/"],
@@ -340,21 +346,27 @@ export async function verifyCafePages(
   await visit(`/logs/${ids.log}`);
   const deletion = page.getByRole("button", { name: "削除", exact: true });
   await deletion.click();
-  await expect(
-    page.getByRole("heading", { name: "記録を削除しますか？", exact: true }),
-  ).toBeFocused();
+  const deleteDialog = page.getByRole("alertdialog", {
+    name: "記録を削除しますか？",
+    exact: true,
+  });
+  await expect(deleteDialog).toBeVisible();
+  await expect
+    .poll(() => deleteDialog.evaluate((el) => el.contains(document.activeElement)))
+    .toBe(true);
   await audit("delete-confirmation");
-  await page.getByRole("button", { name: "キャンセル", exact: true }).click();
+  await deleteDialog.getByRole("button", { name: "キャンセル", exact: true }).click();
+  await expect(deleteDialog).toHaveCount(0);
   await expect(deletion).toBeFocused();
   await deletion.click();
   hold();
   const before = count();
-  await page.getByRole("button", { name: "削除する", exact: true }).click();
-  await expect(page.getByRole("button", { name: "削除中...", exact: true })).toBeDisabled();
+  await deleteDialog.getByRole("button", { name: "削除する", exact: true }).click();
+  await expect(deleteDialog.getByRole("button", { name: "削除中...", exact: true })).toBeDisabled();
   await expect.poll(count).toBe(before + 1);
   await release(500);
-  await expect(page.getByRole("alert")).toContainText("記録の削除に失敗しました");
-  await page.getByRole("button", { name: "削除する", exact: true }).click();
+  await expect(deleteDialog.getByRole("alert")).toContainText("記録の削除に失敗しました");
+  await deleteDialog.getByRole("button", { name: "削除する", exact: true }).click();
   await expect(page).toHaveURL(baseURL + "/logs");
   await expect(page.getByText("まだ記録がありません", { exact: true })).toBeVisible();
   return records;

@@ -1,5 +1,13 @@
 # デザインシステムの変更記録
 
+## 2026年12月1日　M3 Styles Phase 2（共通 UI 部品・Material Symbols Rounded・モバイル導線刷新）
+
+- **アイコン層の統一（[icons.tsx](../../packages/ui/src/components/icons.tsx)）**: Material Symbols Rounded ベースの共通 `<Icon>`（43 種、`xs` 16px〜`xl` 44px、`filled` 対応）を新設し、共通 UI および Brewlog・Cafelog の `lucide-react` 参照・Unicode 代用記号（`›`, `☕`, `❄️`, `🧊` 等）を一掃した（Brewlog の `CoffeeBeansIcon` も `filled` マスク対応）。
+- **新規・拡張プリミティブ**: 非操作メタデータ用の [Tag](../../packages/ui/src/components/tag.tsx)（4px 角丸・最小 12px）、一覧追加導線用の [FloatingActionButton](../../packages/ui/src/components/fab.tsx)（56×56px `primary-container`・Elevation L3→L4）、SVG ベースの共通 [Spinner](../../packages/ui/src/components/status.tsx)（`prefers-reduced-motion: reduce` 対応）、`Card` バリアント（`outlined` / `filled` / `elevated`、Compact 16px / 640px+ 24px 余白）、`PageHeading` バリアント（`page` / `hero` / `toolbar`）を整備した。
+- **操作・サーフェス・オーバーレイ M3 刷新**: `Button` / `Chip`（8px 角丸・最小 12px・18px アイコン）/ `Input` / `Select` / `Textarea` / `Checkbox` / `Segment` に State Layer・M3 Disabled（12%/38%）・M3 Motion・3px フォーカスリング（`semantic.css`）を適用した。`NoticeProvider` を M3 暗色 Snackbar（`inverse-surface` / `inverse-on-surface` / `inverse-primary`）へ刷新し（スワイプ追従変数のスタイル例外を [exceptions.md](exceptions.md) に記録）、`StoreHistory` 記録モーダルを 640px 未満で Modal Bottom Sheet 化した。
+- **確認ダイアログ・ナビ・カード整理**: [ConfirmDialog](../../packages/ui/src/components/form-behavior.tsx) を新設し、両アプリ・`SettingsAbout` の `window.confirm()` やインライン確認枠を M3 Basic Dialog へ統一した。フォーム画面では `AppShell.hideNavigation` でボトムナビを非表示にし、一覧画面の `+ 追加` ボタンを右下 FAB（`hasFab`）へ移設した。また、`LogsList`・`BeansList`・`CafeLogListCard`・`Drippers`・`Grinders` から不要なカード内 `Chip` を撤去し、`Tag` と `·` 区切りの軽量メタデータ行へ整理した（Cafelog `LogDetail` の `h1` 22px >= `h2` 18px 階層是正を含む）。
+- **テスト・ガイド同期**: [UI検証スクリプト](../../scripts/ui/baseline.mjs) と [部品一覧](../../scripts/ui/catalog.tsx) を M3 Phase 2 仕様に合わせて更新し、静的検査・単体テスト・ビルドを通過させた。
+
 ## 2026年12月1日　M3 Styles 基盤整備・48px タッチ領域・モバイル基本修正
 
 - Material Design 3 に沿ったトークン体系（5 段階 Surface Container、Secondary / Error Container / Inverse ロール、Scrim 32% 一元化、State Layer・Disabled トークン、Elevation 0〜5・レイヤー階層、7 段階 Shape スケール、50ms 刻み Motion Duration と Easing、日本語フォント・M3 Type Scale・ウェイト 400/500/600/700・行高・文字間、アイコン/スピナー/ドット専用寸法）を追加し、既存トークンはエイリアスで互換維持した。

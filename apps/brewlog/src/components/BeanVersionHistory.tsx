@@ -1,8 +1,16 @@
 import styles from "./bean-history.module.css";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
-import { ChevronRight, Loader2 } from "lucide-react";
-import { Button, Card, CardHeader, CardTitle, CardContent, formatDisplayDate } from "@yahatapp/ui";
+import {
+  Button,
+  Card,
+  CardHeader,
+  CardTitle,
+  CardContent,
+  Icon,
+  Spinner,
+  formatDisplayDate,
+} from "@yahatapp/ui";
 import { beanQueries, type Bean } from "@/lib/queries";
 import { getBeanGroupId, getBeanVersionLabel, sortBeanVersions } from "@/lib/bean-versions";
 export const BeanVersionHistory = ({ bean }: { bean: Bean }) => {
@@ -18,7 +26,7 @@ export const BeanVersionHistory = ({ bean }: { bean: Bean }) => {
       <CardContent>
         {beansQuery.isPending ? (
           <p className={[styles.row, styles.body, styles.muted].join(" ")} role="status">
-            <Loader2 size={16} className={styles.spinner} aria-hidden="true" /> 履歴を読み込み中
+            <Spinner size="sm" /> 履歴を読み込み中
           </p>
         ) : beansQuery.isError ? (
           <div className={[styles.body, styles.muted].join(" ")} role="status">
@@ -64,10 +72,10 @@ export const BeanVersionHistory = ({ bean }: { bean: Bean }) => {
                       {version.isArchived && <span>アーカイブ済み</span>}
                     </p>
                   </div>
-                  <ChevronRight
-                    size={16}
+                  <Icon
+                    name="chevron_right"
+                    size="xs"
                     className={[styles.fixed, styles.muted].join(" ")}
-                    aria-hidden="true"
                   />
                 </Link>
               </li>
