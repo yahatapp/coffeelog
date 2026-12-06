@@ -71,6 +71,7 @@
   --cl-size-dot-sm: 0.25rem;
   --cl-size-dot: 0.5rem;
   --cl-size-slider-thumb: 1.25rem;
+  --cl-size-slider-thumb-border: 2px;
   --cl-size-slider-track: 0.5rem;
   --cl-size-slider-labels: 2.5rem;
   --cl-size-flag-small: 0.75rem;
@@ -82,7 +83,7 @@
 
   /* Borders & Focus */
   --cl-border-width: 1px;
-  --cl-focus-width: 3px;
+  --cl-focus-width: 2px;
   --cl-focus-offset: 2px;
 
   /* Shape */

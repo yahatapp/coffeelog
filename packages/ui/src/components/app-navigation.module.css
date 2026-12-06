@@ -5,6 +5,9 @@
     line-height: var(--cl-line-height-heading);
     letter-spacing: var(--cl-tracking-tight);
   }
+  .heading:focus {
+    outline: none;
+  }
   .page {
     margin-block-end: var(--cl-space-field-gap);
     font-size: var(--cl-font-size-title-large);

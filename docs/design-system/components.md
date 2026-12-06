@@ -23,8 +23,8 @@
 - Buttonの`outline-variant`は、ラベルやアイコンが背景に対して4.5:1以上あり、それだけで操作対象が分かる場合に使う。
 - 操作を伴わないカード内の表示ラベルには`Chip`ではなく`Tag`または`·`区切りの軽量メタデータ行を使い、`ChipButton`・`ChipLink`は抽出コメントの定型文入力や店舗外部リンクなど操作対象に限定する。操作できるチップは、表示部分の余白（上下4px・左右12px）と8px角丸・最小12px文字サイズ・18pxアイコンを保ちながら48px以上の操作領域を確保する。
 - チップの`textSize="caption"`もM3最小文字サイズ（12px）を下回らない。
-- Cardの外枠は Outline Variant で囲い、選択状態を示す枠にはフォーカス色と同じ色を使う。
-- 必須、invalid、read-only、disabled、loading、hover、focusは、利用する部品の状態として確認する。
+- Cardの外枠は Outline Variant で囲い、選択状態を示す枠にはアクションプライマリ色を使う。
+- 必須、invalid、read-only、disabled、loading、hover、focusは、利用する部品の状態として確認する。入力欄（`Input`・`Textarea`・`Select`）の`:focus-visible`は外側の二重枠を出さず、`outline-offset: calc(-1 * var(--cl-focus-width))`で自身の枠線を2px相当に強調する（`aria-invalid="true"`時はエラー色を維持）。画面遷移時のプログラム的フォーカス先となる`PageHeading`（`h1[tabindex="-1"]`）は非操作要素のため視覚枠を表示しない。
 - FieldのlabelVariant="secondary"は、fieldset内の繰り返し入力など、親見出しの下にあるラベルに使う。小さめの通常ウェイトと補助文字色で階層を示し、入力との関連付けは保つ。
 
 ## 複合部品と画面状態

@@ -28,10 +28,13 @@
   .root:focus-visible {
     border-color: var(--cl-color-focus);
     outline: var(--cl-focus-width) solid var(--cl-color-focus);
-    outline-offset: var(--cl-focus-offset);
+    outline-offset: calc(-1 * var(--cl-focus-width));
   }
   .root[aria-invalid="true"] {
     border-color: var(--cl-color-error);
+  }
+  .root[aria-invalid="true"]:focus-visible {
+    outline-color: var(--cl-color-error);
   }
   .root:read-only {
     border-color: var(--cl-color-outline-variant);

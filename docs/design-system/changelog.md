@@ -1,5 +1,12 @@
 # デザインシステムの変更記録
 
+## 2026年12月6日　フォーカス表示の調整（#185）
+
+- **フォーカストークンの見直し**: [semantic.css](../../packages/ui/src/styles/tokens/semantic.css) の `--cl-focus-width` を `3px` から `2px` に調整し、[brewlog.css](../../packages/ui/src/styles/themes/brewlog.css)（`#8f6c52`）と [cafelog.css](../../packages/ui/src/styles/themes/cafelog.css)（`#567d40`）の `--cl-color-focus` を各サーフェス面に対して 3.5〜5:1 程度の落ち着いたブランド調和トーンへ調整した。
+- **入力欄の二重枠解消とエラー色維持**: [Input](../../packages/ui/src/components/input.module.css)・[Textarea](../../packages/ui/src/components/textarea.module.css)・[Select](../../packages/ui/src/components/select.module.css) の `:focus-visible` を `outline-offset: calc(-1 * var(--cl-focus-width))` に変更し、スマホでのタップ入力時に外側の二重枠が出ない M3 Outlined 相当の 2px 枠強調とした（`aria-invalid="true"` 時はエラー色を維持）。
+- **非操作見出し・スライダー・選択カードの整理**: 画面遷移時のプログラム的フォーカス先である [PageHeading](../../packages/ui/src/components/app-navigation.module.css)（`h1[tabindex="-1"]`）の視覚枠を抑止し、Brewlog [Slider](../../apps/brewlog/src/components/ui/slider.module.css) のドラッグ中表現を State Layer ハローへ分離（通常枠は `--cl-size-slider-thumb-border` へ分離）、[Card](../../packages/ui/src/components/card.module.css) の選択枠色を `--cl-color-action-primary` へ分離した。
+- **検証の追加**: [トークン検証テスト](../../scripts/check-design-tokens.test.mjs)・[UI検証スクリプト](../../scripts/ui/baseline.mjs)・[画面回帰検証](../../scripts/ui/review-regressions.mjs) にフォーカス幅・色コントラスト・入力欄内側アウトライン・見出し非表示枠の検査を追加した。
+
 ## 2026年12月1日　M3 Styles Phase 3（数値整列・画面遷移・高コントラスト・狭幅耐性仕上げ）
 
 - **`tabular-nums` による数値・日付・件数・評価の整列**: 共通 UI（[LogListControls](../../packages/ui/src/components/log-list-controls.module.css)・[StoreHistory](../../packages/ui/src/components/store-history.module.css)・[RecentRecords](../../packages/ui/src/components/recent-records.module.css)）および Brewlog・Cafelog の数値・日付・件数・金額・評価表示に `font-variant-numeric: tabular-nums` を適用し、一覧や詳細での桁ズレを防止した。

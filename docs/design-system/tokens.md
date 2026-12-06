@@ -21,6 +21,7 @@
 | Error / Error Container / On Error Container | エラー・破壊的操作の強調色と、エラー面・メッセージ用のコンテナ配色。 |
 | Inverse Surface / Inverse On Surface / Inverse Primary | 反転面（スナックバーや暗色オーバーレイ上の要素）の背景・文字・操作色。 |
 | Outline / Outline Variant | 入力欄やチェックボックスなど、境界が操作の手がかりになる場合は Outline。カード、区切り線、ラベルやアイコンで識別できる補助操作の枠は Outline Variant を使う。 |
+| Focus | キーボード操作や入力欄のフォーカス表示には `--cl-focus-width`（2px）と、各サーフェスに対して 3.5〜5:1 程度の落ち着いたコントラストを持つ `--cl-color-focus` を使う。 |
 | Scrim・State Layer・Disabled | モーダル背面の遮蔽には Scrim、ホバー・フォーカス・押下・ドラッグ状態には State Layer（不透明度・`color-mix()`）、無効状態には Disabled コンテナ・コンテンツ用トークンを使う。 |
 
 ## Elevation・Shape・Motion・Typography の体系

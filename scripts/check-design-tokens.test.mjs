@@ -178,6 +178,24 @@ test("theme text pairs and input boundaries meet contrast requirements", async (
         contrast(color("color-outline"), color(background)) >= 3,
         `${theme}: color-outline/${background}`,
       );
+    for (const background of [
+      "color-surface",
+      "color-surface-container-lowest",
+      "color-surface-container-low",
+      "color-surface-container",
+      "color-surface-container-high",
+      "color-surface-container-highest",
+      "color-surface-tonal",
+      "color-primary-container",
+      "color-tertiary-container",
+    ]) {
+      const ratio = contrast(color("color-focus"), color(background));
+      assert.ok(
+        ratio >= 3.5 && ratio <= 5,
+        `${theme}: color-focus/${background} (${ratio.toFixed(2)})`,
+      );
+    }
+    assert.equal(values.get("--cl-focus-width"), "2px");
     assert.equal(color("color-border-input"), color("color-outline"));
     assert.equal(color("color-border-decorative"), color("color-outline-variant"));
   }

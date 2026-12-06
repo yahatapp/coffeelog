@@ -53,15 +53,19 @@
   .thumb {
     width: var(--cl-size-slider-thumb);
     height: var(--cl-size-slider-thumb);
-    border: var(--cl-focus-width) solid var(--cl-color-surface-container-lowest);
+    border: var(--cl-size-slider-thumb-border) solid var(--cl-color-surface-container-lowest);
     border-radius: var(--cl-radius-action);
     background: var(--cl-color-action-primary);
     box-shadow: var(--cl-shadow-card);
   }
-  .thumb:has(:focus-visible),
-  .thumb[data-dragging] {
+  .thumb:has(:focus-visible) {
     outline: var(--cl-focus-width) solid var(--cl-color-focus);
     outline-offset: var(--cl-focus-offset);
+  }
+  .thumb[data-dragging] {
+    box-shadow:
+      var(--cl-shadow-card),
+      0 0 0 var(--cl-space-field-gap) var(--cl-color-state-primary-pressed);
   }
   .tick {
     position: absolute;
