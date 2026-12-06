@@ -70,7 +70,9 @@ export async function verifyReviewNavigation(page, { app, baseURL, output, width
   await target.focus();
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL(baseURL + "/logs/" + id);
-  await expect(main.getByRole("heading", { level: 1 })).toBeFocused();
+  const detailHeading = main.getByRole("heading", { level: 1 });
+  await expect(detailHeading).toBeFocused();
+  await expect(detailHeading).toHaveCSS("outline-style", "none");
   await expect(page).toHaveTitle(brew ? "抽出記録詳細 | Brewlog" : "記録の詳細 | Cafelog");
 
   await page.goBack({ waitUntil: "commit" });

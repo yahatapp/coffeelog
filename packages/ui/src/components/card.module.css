@@ -53,7 +53,7 @@
     padding: 0 var(--_card-padding) var(--_card-padding);
   }
   .selected {
-    border-color: var(--cl-color-focus);
+    border-color: var(--cl-color-action-primary);
     background: var(--cl-color-surface-tonal);
   }
   @media (min-width: 40rem) {

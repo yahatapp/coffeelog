@@ -650,10 +650,10 @@ try {
             const inputHeight = await page
               .locator("#catalog-input")
               .evaluate((el) => el.getBoundingClientRect().height);
-            const [outline, outlineVariant, error] = await page.evaluate(() => {
+            const [outline, outlineVariant, error, focusColor] = await page.evaluate(() => {
               const theme = getComputedStyle(document.documentElement);
               const swatch = document.createElement("span");
-              return ["outline", "outline-variant", "error"].map((role) => {
+              return ["outline", "outline-variant", "error", "focus"].map((role) => {
                 swatch.style.color = theme.getPropertyValue(`--cl-color-${role}`);
                 return swatch.style.color;
               });
@@ -662,6 +662,20 @@ try {
             await expect(page.locator("#catalog-select")).toHaveCSS("border-top-color", outline);
             await expect(page.locator("#catalog-note")).toHaveCSS("border-top-color", outline);
             await expect(page.locator("#catalog-invalid")).toHaveCSS("border-top-color", error);
+            for (const selector of ["#catalog-input", "#catalog-select", "#catalog-note"]) {
+              const control = page.locator(selector);
+              await control.focus();
+              await expect(control).toHaveCSS("outline-style", "solid");
+              await expect(control).toHaveCSS("outline-width", "2px");
+              await expect(control).toHaveCSS("outline-offset", "-2px");
+              await expect(control).toHaveCSS("outline-color", focusColor);
+            }
+            const invalidControl = page.locator("#catalog-invalid");
+            await invalidControl.focus();
+            await expect(invalidControl).toHaveCSS("outline-style", "solid");
+            await expect(invalidControl).toHaveCSS("outline-width", "2px");
+            await expect(invalidControl).toHaveCSS("outline-offset", "-2px");
+            await expect(invalidControl).toHaveCSS("outline-color", error);
             const outlinedButton = page.getByRole("button", {
               name: "outline-variant",
               exact: true,
@@ -818,8 +832,9 @@ try {
               .toBe(expectedPrimaryHover);
             await expect(primary).not.toHaveCSS("box-shadow", "none");
             await primary.focus();
-            if ((await primary.evaluate((el) => parseFloat(getComputedStyle(el).outlineWidth))) < 2)
-              throw new Error("Focus outline missing");
+            await expect(primary).toHaveCSS("outline-style", "solid");
+            await expect(primary).toHaveCSS("outline-width", "2px");
+            await expect(primary).toHaveCSS("outline-color", focusColor);
 
             await page.screenshot({
               path: resolve(output, `${app}-catalog-${width}.png`),

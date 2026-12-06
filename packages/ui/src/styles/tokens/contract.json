@@ -235,6 +235,10 @@
     "type": "length",
     "required": true
   },
+  "--cl-size-slider-thumb-border": {
+    "type": "length",
+    "required": true
+  },
   "--cl-size-slider-track": {
     "type": "length",
     "required": true

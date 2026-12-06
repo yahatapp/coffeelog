@@ -41,7 +41,7 @@
     --cl-color-outline-variant: #ced4ca;
     --cl-color-border-decorative: var(--cl-color-outline-variant);
     --cl-color-border-input: var(--cl-color-outline);
-    --cl-color-focus: var(--cl-ref-brand-primary);
+    --cl-color-focus: #567d40;
 
     /* Inverse roles */
     --cl-color-inverse-surface: #2e322c;
