@@ -22,8 +22,8 @@
     "zod": "catalog:"
   },
   "devDependencies": {
-    "@electric-sql/pglite": "0.5.17",
-    "@types/node": "26.6.6",
+    "@electric-sql/pglite": "0.6.1",
+    "@types/node": "26.6.11",
     "drizzle-kit": "catalog:",
     "typescript": "catalog:",
     "vite": "catalog:",
