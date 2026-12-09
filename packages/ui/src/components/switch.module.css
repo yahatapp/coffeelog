@@ -1,0 +1,82 @@
+@layer components {
+  .target {
+    position: relative;
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    inline-size: var(--cl-size-switch-track-inline);
+    min-block-size: var(--cl-size-target-min);
+    border-radius: var(--cl-radius-action);
+    vertical-align: middle;
+  }
+  .input {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+  .track {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    inline-size: 100%;
+    block-size: var(--cl-size-switch-track-block);
+    padding-inline: var(--cl-space-tight);
+    border: var(--cl-border-switch) solid var(--cl-color-outline);
+    border-radius: inherit;
+    background: var(--cl-color-surface-container-highest);
+    color: var(--cl-color-outline);
+    pointer-events: none;
+  }
+  .thumb {
+    inline-size: var(--cl-size-switch-thumb);
+    block-size: var(--cl-size-switch-thumb);
+    border-radius: inherit;
+    background: currentColor;
+  }
+  .input:checked + .track {
+    justify-content: flex-end;
+    border-color: var(--cl-color-action-primary);
+    background: var(--cl-color-action-primary);
+    color: var(--cl-color-on-action-primary);
+  }
+  .input:checked + .track > .thumb {
+    inline-size: var(--cl-size-switch-thumb-checked);
+    block-size: var(--cl-size-switch-thumb-checked);
+  }
+  @media (hover: hover) {
+    .target:has(.input:hover:not(:disabled)) {
+      background: var(--cl-color-state-hover);
+    }
+    .target:has(.input:checked:hover:not(:disabled)) {
+      background: var(--cl-color-state-primary-hover);
+    }
+  }
+  .target:has(.input:active:not(:disabled)) {
+    background: var(--cl-color-state-pressed);
+  }
+  .target:has(.input:checked:active:not(:disabled)) {
+    background: var(--cl-color-state-primary-pressed);
+  }
+  .target:has(.input:focus-visible) {
+    outline: var(--cl-focus-width) solid var(--cl-color-focus);
+    outline-offset: var(--cl-focus-offset);
+  }
+  .input:disabled {
+    cursor: not-allowed;
+  }
+  .input:disabled + .track {
+    border-color: var(--cl-color-disabled-content);
+    background: var(--cl-color-disabled-container);
+    color: var(--cl-color-disabled-content);
+  }
+  @media (forced-colors: active) {
+    .thumb {
+      border: var(--cl-border-switch) solid currentColor;
+    }
+  }
+}

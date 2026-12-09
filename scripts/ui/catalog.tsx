@@ -10,6 +10,7 @@ import {
   Textarea,
   Select,
   Checkbox,
+  Switch,
   Chip,
   ChipButton,
   ChipLink,
@@ -177,6 +178,20 @@ function Catalog() {
               <Checkbox id="catalog-check" />
               確認済み
             </Label>
+            <div id="catalog-switches" className={styles.section}>
+              <Label htmlFor="catalog-switch-off" className={styles.switchSample}>
+                <Switch id="catalog-switch-off" />
+                オフ
+              </Label>
+              <Label htmlFor="catalog-switch-on" className={styles.switchSample}>
+                <Switch id="catalog-switch-on" defaultChecked />
+                オン
+              </Label>
+              <Label htmlFor="catalog-switch-disabled" className={styles.switchSample}>
+                <Switch id="catalog-switch-disabled" disabled />
+                無効
+              </Label>
+            </div>
             <Segment
               ariaLabel="提供温度"
               value={value}

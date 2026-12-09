@@ -8,6 +8,7 @@ export {
   type CardProps,
   type CardVariant,
 } from "./components/card";
+export { Switch } from "./components/switch";
 export { Checkbox } from "./components/checkbox";
 export { Chip, ChipButton, ChipLink, type ChipProps } from "./components/chip";
 export {

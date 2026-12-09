@@ -151,6 +151,26 @@
     "type": "length",
     "required": true
   },
+  "--cl-size-switch-track-inline": {
+    "type": "length",
+    "required": true
+  },
+  "--cl-size-switch-track-block": {
+    "type": "length",
+    "required": true
+  },
+  "--cl-size-switch-thumb": {
+    "type": "length",
+    "required": true
+  },
+  "--cl-size-switch-thumb-checked": {
+    "type": "length",
+    "required": true
+  },
+  "--cl-border-switch": {
+    "type": "length",
+    "required": true
+  },
   "--cl-size-input": {
     "type": "length",
     "required": true

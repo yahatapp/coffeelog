@@ -50,6 +50,11 @@
   /* Sizing */
   --cl-size-content-max: 28rem;
   --cl-size-target-min: 3rem;
+  --cl-size-switch-track-inline: 3.25rem;
+  --cl-size-switch-track-block: 2rem;
+  --cl-size-switch-thumb: 1rem;
+  --cl-size-switch-thumb-checked: 1.5rem;
+  --cl-border-switch: 2px;
   --cl-size-input: 2.75rem;
   --cl-size-nav: 4.5rem;
   --cl-size-textarea-min: 6rem;

@@ -8,7 +8,7 @@
 | 主要な追加導線（一覧） | [FloatingActionButton](../../packages/ui/src/components/fab.tsx)                                                                                                          | Primary Container・右下のSafe Area＋ナビ上固定配置。配置画面はAppShellに`hasFab`を渡す        |
 | アイコン               | [Icon](../../packages/ui/src/components/icons.tsx)                                                                                                                        | Material Symbols Roundedの共通SVG。装飾時は`label`を省き、単独意味アイコンのみ`label`を付ける |
 | 入力                   | [Field](../../packages/ui/src/components/field.tsx)と[Input](../../packages/ui/src/components/input.tsx)・[Textarea](../../packages/ui/src/components/textarea.tsx)       | Fieldのrender propsを入力へ渡し、id・説明・エラーを結ぶ                                       |
-| 選択                   | [Select](../../packages/ui/src/components/select.tsx)・[Segment](../../packages/ui/src/components/segment.tsx)・[Checkbox](../../packages/ui/src/components/checkbox.tsx) | 選択肢の名前、選択中、disabledを確認する                                                      |
+| 選択                   | [Select](../../packages/ui/src/components/select.tsx)・[Segment](../../packages/ui/src/components/segment.tsx)・[Checkbox](../../packages/ui/src/components/checkbox.tsx)・[Switch](../../packages/ui/src/components/switch.tsx) | 選択肢の名前、選択中、disabledを確認する                                                      |
 | 情報のまとまり         | [Card](../../packages/ui/src/components/card.tsx)                                                                                                                         | `variant`（outlined / filled / elevated）と標準Header・Content・Footerを使う                  |
 | 非操作ラベル           | [Tag](../../packages/ui/src/components/tag.tsx)                                                                                                                           | アーカイブ・デフォルト・温度等の小さな表示専用ラベルに使う（4px角丸・48px領域なし）           |
 | 操作付きチップ・リンク | [Chip・ChipButton・ChipLink](../../packages/ui/src/components/chip.tsx)                                                                                                   | 定型文入力・外部リンク等の操作対象に使う（8px角丸・最小12px・18pxアイコン・48px以上）         |
@@ -18,6 +18,7 @@
 - `Card`の`variant`は既定が`outlined`（Outline Variant枠・影なし）で、強調面には`filled`、浮き上がり面には`elevated`を使う。余白はCompact幅（640px未満）で16px、それ以上で24pxになる。CardContentはカードの先頭に置くと全方向に余白が入り、CardHeaderの後では上の余白を省く。
 - `FloatingActionButton`は一覧画面（`/beans`, `/logs`）の主要追加操作として右下に配置し、`AppShell`（内部の`PageLayout`）に`hasFab`を指定して一覧末尾の重なりを防ぐ。
 - iconボタンには操作名を付ける。装飾アイコンは`label`を指定せず`aria-hidden="true"`として読み上げ対象から外す。
+- Switchはリンスや加水などのオン・オフに使う。ラベルのクリックとSpaceキーで切り替えられる。つまみの位置で状態を示し、操作領域は48px以上を確保する。
 - Checkboxは見た目と操作領域を分ける。小さな枠の周囲も48px以上の範囲で操作でき、ラベルのクリックとSpaceキーで切り替えられる。
 - ButtonにclassNameを渡して見た目を変える前に、既存の型付きAPIで表せるか確認する。Hover/ActiveはM3 State Layer（8% / 10%）、無効状態はM3 Disabled（12% / 38%）を使う。
 - Buttonの`outline-variant`は、ラベルやアイコンが背景に対して4.5:1以上あり、それだけで操作対象が分かる場合に使う。

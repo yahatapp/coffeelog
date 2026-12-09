@@ -60,6 +60,7 @@ export function createBrewFixtures() {
     tempType: "hot",
     iceAmount: null,
     drawdownTime: 120,
+    hasRinse: null,
     hasBypass: false,
     pours: [],
     method: null,

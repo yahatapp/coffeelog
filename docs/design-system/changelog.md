@@ -1,5 +1,9 @@
 # デザインシステムの変更記録
 
+## 2026年12月10日　抽出フォームのスイッチ（#194）
+
+- [Switch](../../packages/ui/src/components/switch.tsx)を共通部品に追加。Brewlogの新規・編集フォームでリンスと加水に使い、両テーマの部品一覧でオン・オフ・無効・キーボード操作を確認する。
+
 ## 2026年12月6日　フォーカス表示の調整（#185）
 
 - **フォーカストークンの見直し**: [semantic.css](../../packages/ui/src/styles/tokens/semantic.css) の `--cl-focus-width` を `3px` から `2px` に調整し、[brewlog.css](../../packages/ui/src/styles/themes/brewlog.css)（`#8f6c52`）と [cafelog.css](../../packages/ui/src/styles/themes/cafelog.css)（`#567d40`）の `--cl-color-focus` を各サーフェス面に対して 3.5〜5:1 程度の落ち着いたブランド調和トーンへ調整した。

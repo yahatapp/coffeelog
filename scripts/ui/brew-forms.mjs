@@ -149,9 +149,13 @@ export async function verifyBrewForms(
     .first()
     .selectOption("center_only");
   await page.getByRole("button", { name: "評価上げる", exact: true }).click();
-  const bypass = page.getByRole("checkbox", { name: "加水した", exact: true });
+  const rinse = page.getByRole("switch", { name: "リンス", exact: true });
+  const bypass = page.getByRole("switch", { name: "加水", exact: true });
+  await expect(rinse).not.toBeChecked();
+  await rinse.press("Space");
+  await expect(rinse).toBeChecked();
   await expect(bypass).not.toBeChecked();
-  await page.getByText("加水した", { exact: true }).click();
+  await page.getByText("加水", { exact: true }).click();
   await expect(bypass).toBeChecked();
   const brewComment = page.getByRole("textbox", { name: "抽出コメント", exact: true });
   const firstPourPreset = page.getByRole("button", { name: "一投目ステア", exact: true });
@@ -194,6 +198,7 @@ export async function verifyBrewForms(
     },
     preserve: async () => {
       await expect(page.getByRole("alert")).toContainText("入力内容は保持されています");
+      await expect(rinse).toBeChecked();
       await expect(bypass).toBeChecked();
       await expect(brewComment).toHaveValue(savedComment);
     },
@@ -203,6 +208,8 @@ export async function verifyBrewForms(
     page.getByRole("region", { name: "操作結果の通知" }).getByText("抽出記録を保存しました。"),
   ).toBeVisible();
   await page.getByRole("link", { name: /アイス/ }).click();
+  const rinseDetail = page.getByText("リンス", { exact: true }).locator("..").locator("dd");
+  await expect(rinseDetail).toHaveText("あり");
   const bypassDetail = page.getByText("加水", { exact: true }).locator("..").locator("dd");
   await expect(bypassDetail).toHaveText("あり");
   const commentDetail = page.getByRole("heading", { name: "抽出コメント", exact: true });
@@ -213,6 +220,9 @@ export async function verifyBrewForms(
   await fourthPourPreset.click();
   await expect(brewComment).toHaveValue(`${savedComment}\n四投目75度\n`);
   await expect(bypass).toBeChecked();
+  await expect(rinse).toBeChecked();
+  await rinse.click();
+  await expect(rinse).not.toBeChecked();
   await bypass.press("Space");
   await expect(bypass).not.toBeChecked();
   await page
@@ -237,6 +247,7 @@ export async function verifyBrewForms(
     },
   });
   await save({ success: true, path: logPath });
+  await expect(rinseDetail).toHaveText("なし");
   await expect(bypassDetail).toHaveText("なし");
   await expect(page.getByText("編集したノート")).toBeVisible();
   await expect(page.getByText(/仕上がり量/)).toHaveCount(0);

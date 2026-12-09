@@ -115,6 +115,7 @@ export type LogFormValues = {
   tempType: "hot" | "ice";
   iceAmount: number | "";
   drawdownTime: number | "";
+  hasRinse: boolean | null;
   hasBypass: boolean;
   pours: PourFormValue[];
 };
@@ -135,6 +136,7 @@ export const toLogCreateInput = (values: LogFormValues): LogCreateInput => ({
   dripperId: values.dripperId || null,
   grinderId: values.grinderId || null,
   tempType: values.tempType,
+  hasRinse: values.hasRinse,
   hasBypass: values.hasBypass,
   iceAmount: values.tempType === "ice" ? numberOrNull(values.iceAmount) : null,
   drawdownTime: numberOrNull(values.drawdownTime),

@@ -60,6 +60,7 @@ const toFormValues = (log: BrewLogResponse): LogFormValues => ({
   tempType: parseTempType(log.tempType),
   iceAmount: log.iceAmount ?? "",
   drawdownTime: log.drawdownTime ?? "",
+  hasRinse: log.hasRinse ?? null,
   hasBypass: log.hasBypass ?? false,
   pours:
     log.pours?.map((pour) => ({
@@ -84,6 +85,7 @@ const dirtyFieldLabels: Record<keyof LogFormValues, string> = {
   tempType: "抽出タイプ",
   iceAmount: "氷の量",
   drawdownTime: "落ち切り時間",
+  hasRinse: "リンス",
   hasBypass: "加水",
   pours: "注ぎ方",
 };

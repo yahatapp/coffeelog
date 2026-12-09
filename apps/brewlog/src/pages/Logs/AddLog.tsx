@@ -81,6 +81,7 @@ const AddLog = () => {
     tempType: "hot",
     iceAmount: "",
     drawdownTime: "",
+    hasRinse: false,
     hasBypass: false,
     pours: [],
   }));
