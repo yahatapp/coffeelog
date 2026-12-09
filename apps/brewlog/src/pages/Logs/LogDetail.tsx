@@ -208,6 +208,12 @@ const LogDetail = () => {
               </div>
             )}
             <div className={styles.detailRow}>
+              <dt>リンス</dt>
+              <dd>
+                {typeof log.hasRinse === "boolean" ? (log.hasRinse ? "あり" : "なし") : "未記録"}
+              </dd>
+            </div>
+            <div className={styles.detailRow}>
               <dt>加水</dt>
               <dd>{log.hasBypass ? "あり" : "なし"}</dd>
             </div>

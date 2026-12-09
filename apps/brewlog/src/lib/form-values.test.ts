@@ -46,6 +46,7 @@ describe("抽出記録フォームの変換", () => {
       tempType: "hot",
       iceAmount: "",
       drawdownTime: "",
+      hasRinse: false,
       hasBypass: false,
       pours: [
         { pourNumber: 1, waterAmount: 30, duration: 35, pourType: "center_only" },

@@ -1,6 +1,6 @@
 import styles from "./forms.module.css";
 import { getFirstValidationError } from "./formValidation";
-import { Checkbox, ChipButton, Field, Icon, Label, Select, Textarea } from "@yahatapp/ui";
+import { ChipButton, Field, Icon, Label, Select, Switch, Textarea } from "@yahatapp/ui";
 import { Button, cn } from "../ui/button";
 import { Input } from "../ui/input";
 import { Card } from "../ui/card";
@@ -707,21 +707,34 @@ export const BrewLogFields = ({
                   </div>
                 </div>
               </div>
-              <form.Field name="hasBypass">
-                {(field) => (
-                  <div className={styles.divider}>
-                    <Label className={cn(styles.row, styles.label)}>
-                      <Checkbox
-                        name="hasBypass"
-                        checked={field.state.value}
-                        onChange={(event) => field.handleChange(event.target.checked)}
-                        onBlur={field.handleBlur}
-                      />
-                      加水した
-                    </Label>
-                  </div>
-                )}
-              </form.Field>
+              <div className={styles.divider}>
+                <div className={styles.field}>
+                  {(
+                    [
+                      ["hasRinse", "リンス"],
+                      ["hasBypass", "加水"],
+                    ] as const
+                  ).map(([name, label]) => (
+                    <form.Field key={name} name={name}>
+                      {(field) => (
+                        <Label
+                          htmlFor={`brewlogfields-${name}`}
+                          className={cn(styles.spread, styles.label)}
+                        >
+                          {label}
+                          <Switch
+                            id={`brewlogfields-${name}`}
+                            name={name}
+                            checked={field.state.value === true}
+                            onChange={(event) => field.handleChange(event.currentTarget.checked)}
+                            onBlur={field.handleBlur}
+                          />
+                        </Label>
+                      )}
+                    </form.Field>
+                  ))}
+                </div>
+              </div>
               <form.Field name="brewComment">
                 {(field) => (
                   <div className={styles.divider}>

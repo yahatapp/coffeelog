@@ -251,3 +251,32 @@ describe("Brewlogの抽出コメントAPI", () => {
     });
   });
 });
+
+describe("BrewlogのリンスAPI", () => {
+  it("リンスの未記録・あり・なしを区別して保存する", async () => {
+    const bean = beanSchema.parse(
+      await (
+        await request("/api/beans", "POST", { name: "Rinse bean", coffeeType: "specialty" })
+      ).json(),
+    );
+    const logSchema = z.object({ id: z.uuid(), hasRinse: z.boolean().nullable() });
+    const legacy = await request("/api/logs", "POST", { beanId: bean.id });
+    expect(legacy.status).toBe(200);
+    const { id: legacyId, hasRinse } = logSchema.parse(await legacy.json());
+    expect(hasRinse).toBeNull();
+    const legacyEdit = await request(`/api/logs/${legacyId}`, "PATCH", { note: "既存記録を編集" });
+    expect(legacyEdit.status).toBe(200);
+    expect(logSchema.parse(await legacyEdit.json()).hasRinse).toBeNull();
+
+    const created = await request("/api/logs", "POST", { beanId: bean.id, hasRinse: true });
+    expect(created.status).toBe(200);
+    const log = logSchema.parse(await created.json());
+    expect(log.hasRinse).toBe(true);
+    const path = `/api/logs/${log.id}`;
+    expect(logSchema.parse(await (await request(path)).json()).hasRinse).toBe(true);
+    const updated = await request(path, "PATCH", { hasRinse: false });
+    expect(updated.status).toBe(200);
+    expect(logSchema.parse(await updated.json()).hasRinse).toBe(false);
+    expect(logSchema.parse(await (await request(path)).json()).hasRinse).toBe(false);
+  });
+});

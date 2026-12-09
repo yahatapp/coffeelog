@@ -243,6 +243,9 @@ export async function verifyBrewPages(page, { baseURL, output, width, ids, reset
   ];
   await visit(`/logs/${ids.log}`);
   await audit("log-detail-timeline");
+  await expect(page.getByText("リンス", { exact: true }).locator("..").locator("dd")).toHaveText(
+    "未記録",
+  );
   await expect(
     page
       .locator("dl > div")

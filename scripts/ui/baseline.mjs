@@ -698,6 +698,19 @@ try {
             await expect(checkbox).not.toBeChecked();
             await expect(checkbox.locator("..")).toHaveCSS("outline-style", "solid");
             await expect(page.locator("#catalog-disabled-check")).toBeDisabled();
+            const toggle = page.getByRole("switch", { name: "オフ", exact: true });
+            const toggleTarget = await toggle.boundingBox();
+            expect(toggleTarget.width).toBeGreaterThanOrEqual(48);
+            expect(toggleTarget.height).toBeGreaterThanOrEqual(48);
+            await expect(toggle.locator("+ span")).toHaveCSS("border-top-color", outline);
+            await expect(toggle).not.toBeChecked();
+            await page.locator('label[for="catalog-switch-off"]').click();
+            await expect(toggle).toBeChecked();
+            await toggle.press("Space");
+            await expect(toggle).not.toBeChecked();
+            await expect(toggle.locator("..")).toHaveCSS("outline-style", "solid");
+            await expect(page.getByRole("switch", { name: "オン", exact: true })).toBeChecked();
+            await expect(page.getByRole("switch", { name: "無効", exact: true })).toBeDisabled();
             for (const select of await page.locator("select").all()) {
               expect(await select.evaluate((el) => el.getBoundingClientRect().height)).toBe(
                 inputHeight,
