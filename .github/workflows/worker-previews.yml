@@ -1,0 +1,135 @@
+name: Worker Previews
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, reopened, synchronize, ready_for_review, closed]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+defaults:
+  run:
+    shell: bash
+
+concurrency:
+  group: worker-preview-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+
+jobs:
+  preview:
+    if: >-
+      vars.WORKER_PREVIEWS_ENABLED == 'true' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.user.login != 'dependabot[bot]' &&
+      (github.event.action == 'closed' || !github.event.pull_request.draft)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: worker-previews
+    env:
+      PR_NUMBER: ${{ github.event.pull_request.number }}
+      PREVIEW_NAME: pr-${{ github.event.pull_request.number }}
+    steps:
+      - name: Check current PR state
+        id: current
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_ACTION: ${{ github.event.action }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          pr="$(gh pr view "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --json state,isDraft,headRefOid)"
+          if [[ "$PR_ACTION" == closed ]]; then
+            if jq -e '.state != "OPEN"' <<< "$pr" >/dev/null; then
+              echo "cleanup=true" >> "$GITHUB_OUTPUT"
+            fi
+          elif jq -e --arg head "$PR_HEAD" '.state == "OPEN" and (.isDraft | not) and .headRefOid == $head' <<< "$pr" >/dev/null; then
+            echo "deploy=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Check out repository
+        if: steps.current.outputs.deploy == 'true' || steps.current.outputs.cleanup == 'true'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ steps.current.outputs.cleanup == 'true' && github.event.pull_request.base.sha || github.sha }}
+          persist-credentials: false
+
+      - name: Install Nix
+        if: steps.current.outputs.deploy == 'true' || steps.current.outputs.cleanup == 'true'
+        uses: DeterminateSystems/nix-installer-action@3138316df39ed29be04236d7ffc686fa525866aa # v23
+
+      - name: Install dependencies
+        if: steps.current.outputs.deploy == 'true' || steps.current.outputs.cleanup == 'true'
+        run: nix develop --command pnpm install --frozen-lockfile
+
+      - name: Build both apps with Preview LIFF IDs
+        if: steps.current.outputs.deploy == 'true'
+        env:
+          BREWLOG_LIFF_ID: ${{ vars.BREWLOG_PREVIEW_LIFF_ID }}
+          CAFELOG_LIFF_ID: ${{ vars.CAFELOG_PREVIEW_LIFF_ID }}
+        run: |
+          : "${BREWLOG_LIFF_ID:?Set BREWLOG_PREVIEW_LIFF_ID in worker-previews}"
+          : "${CAFELOG_LIFF_ID:?Set CAFELOG_PREVIEW_LIFF_ID in worker-previews}"
+          VITE_LIFF_ID="$BREWLOG_LIFF_ID" nix develop --command pnpm --filter brewlog build
+          VITE_LIFF_ID="$CAFELOG_LIFF_ID" nix develop --command pnpm --filter cafelog build
+
+      - name: Deploy Worker Previews
+        id: previews
+        if: steps.current.outputs.deploy == 'true'
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          : "${CLOUDFLARE_ACCOUNT_ID:?Set CLOUDFLARE_ACCOUNT_ID in worker-previews}"
+          : "${CLOUDFLARE_API_TOKEN:?Set CLOUDFLARE_API_TOKEN in worker-previews}"
+          output_dir="$(mktemp -d)"
+          trap 'rm -rf "$output_dir"' EXIT
+          for app in brewlog cafelog; do
+            output_file="$output_dir/$app.json"
+            WRANGLER_OUTPUT_FILE_PATH="$output_file" nix develop --command \
+              pnpm --filter "$app" exec wrangler preview --name "$PREVIEW_NAME"
+            if ! url="$(jq -er 'select(.type == "preview") | .preview_urls[0] | strings | select(test("^https://[a-zA-Z0-9.-]+/?$"))' "$output_file")"; then
+              echo "::error::No HTTPS Preview URL for $app. Enable Preview URLs in Cloudflare."
+              exit 1
+            fi
+            printf '%s=%s\n' "$app" "$url" >> "$GITHUB_OUTPUT"
+            printf -- '- %s Preview <%s>\n' "$app" "$url" >> "$GITHUB_STEP_SUMMARY"
+          done
+
+      - name: Update Preview links on the PR
+        if: steps.current.outputs.deploy == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BREWLOG_URL: ${{ steps.previews.outputs.brewlog }}
+          CAFELOG_URL: ${{ steps.previews.outputs.cafelog }}
+        run: |
+          marker='<!-- coffeelog-worker-previews -->'
+          body="$(printf '%s\n\n### Workers Previews\n\n- Brewlog <%s>\n- Cafelog <%s>\n\nLINE から確認する場合は、各検証用 LIFF のエンドポイント URL を上記の URL に設定してください。\n' "$marker" "$BREWLOG_URL" "$CAFELOG_URL")"
+          comment_id="$(gh api --paginate "repos/$GITHUB_REPOSITORY/issues/$PR_NUMBER/comments" \
+            --jq '.[] | select(.user.login == "github-actions[bot]" and (.body | startswith("<!-- coffeelog-worker-previews -->"))) | .id')"
+          if [[ -n "$comment_id" ]]; then
+            gh api --method PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$comment_id" -f body="$body" --silent
+          else
+            gh pr comment "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --body "$body"
+          fi
+
+      - name: Delete closed PR Previews
+        if: steps.current.outputs.cleanup == 'true'
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          : "${CLOUDFLARE_ACCOUNT_ID:?Set CLOUDFLARE_ACCOUNT_ID in worker-previews}"
+          : "${CLOUDFLARE_API_TOKEN:?Set CLOUDFLARE_API_TOKEN in worker-previews}"
+          status=0
+          for app in brewlog cafelog; do
+            if output="$(nix develop --command pnpm --silent --filter "$app" exec wrangler preview delete --name "$PREVIEW_NAME" --skip-confirmation 2>&1)"; then
+              printf '%s\n' "$output"
+            elif [[ "$output" =~ \[code:\ (10007|10025|10090)\] ]]; then
+              echo "$app Preview already absent."
+            else
+              printf '%s\n' "$output" >&2
+              status=1
+            fi
+          done
+          exit "$status"

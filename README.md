@@ -53,6 +53,8 @@ Create these GitHub Environments in the monorepo repository before enabling depl
 
 The deploy workflows apply the shared, Cafelog and Brewlog database migrations together, then deploy only that application's Worker. The migration command uses a transaction advisory lock to serialize concurrent deployments and preserve consistency across the shared store history. A change under `packages/` or to root build configuration intentionally triggers both deployments.
 
+Brewlog と Cafelog を PR で確認するための初期設定と使い方は [Workers Previews](docs/worker-previews.md) を参照してください。
+
 店舗登録・共有とデータ移行の詳細は [docs/stores.md](docs/stores.md) を参照してください。
 
 GA4とClarityの設定・同意・検証手順は [docs/analytics.md](docs/analytics.md) を参照してください。

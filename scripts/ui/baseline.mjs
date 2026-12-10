@@ -828,11 +828,13 @@ try {
               page.getByRole("button", { name: "利用不可のチップ", exact: true }),
             ).toBeDisabled();
             const primary = page.getByRole("button", { name: "primary", exact: true });
-            const expectedPrimaryHover = await primary.evaluate(() => {
-              const theme = getComputedStyle(document.documentElement);
+            const expectedPrimaryHover = await primary.evaluate((button) => {
               const swatch = document.createElement("span");
-              document.body.appendChild(swatch);
-              swatch.style.backgroundColor = `color-mix(in srgb, ${theme.getPropertyValue("--cl-color-on-action-primary")} ${theme.getPropertyValue("--cl-state-hover-percent")}, ${theme.getPropertyValue("--cl-color-action-primary")})`;
+              // The reduced-motion stylesheet still allows a 0.01ms transition.
+              swatch.style.transitionProperty = "none";
+              swatch.style.backgroundColor =
+                "color-mix(in srgb, var(--cl-color-on-action-primary) var(--cl-state-hover-percent), var(--cl-color-action-primary))";
+              button.after(swatch);
               const color = getComputedStyle(swatch).backgroundColor;
               swatch.remove();
               return color;
