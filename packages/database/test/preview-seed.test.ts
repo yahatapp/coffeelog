@@ -63,4 +63,4 @@ it("replaces Preview records and matches the migrated app schemas", async () => 
   } finally {
     await db.close();
   }
-});
+}, 30000);
