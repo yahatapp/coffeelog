@@ -12,6 +12,7 @@
     "guard:betterleaks-canary": "./scripts/check-betterleaks-canary.sh",
     "guard:secrets:ci": "./scripts/check-secrets-ci.sh",
     "db:migrate": "node scripts/db-migrate.mjs all",
+    "db:seed:preview": "node scripts/db-seed-preview.mjs",
     "hooks:install": "lefthook install",
     "deploy:brewlog": "pnpm --filter brewlog deploy",
     "deploy:cafelog": "pnpm --filter cafelog deploy",
