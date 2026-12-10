@@ -17,4 +17,12 @@
       "preview_bucket_name": "cafelog-images-preview",
     },
   ],
+  "previews": {
+    "r2_buckets": [
+      {
+        "binding": "CAFELOG_IMAGES",
+        "bucket_name": "cafelog-images-preview",
+      },
+    ],
+  },
 }
