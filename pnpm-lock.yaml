@@ -55,8 +55,8 @@ catalogs:
       specifier: 0.45.4
       version: 0.45.4
     hono:
-      specifier: 4.13.19
-      version: 4.13.19
+      specifier: 4.13.26
+      version: 4.13.26
     jose:
       specifier: 6.2.18
       version: 6.2.18
@@ -146,7 +146,7 @@ importers:
         version: 1.9.0(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@hono/zod-validator':
         specifier: 'catalog:'
-        version: 0.9.1(hono@4.13.19)(zod@4.6.7)
+        version: 0.9.1(hono@4.13.26)(zod@4.6.7)
       '@line/liff':
         specifier: 'catalog:'
         version: 2.32.0
@@ -182,7 +182,7 @@ importers:
         version: 0.45.4(@cloudflare/workers-types@5.20261119.1)(@electric-sql/pglite@0.5.17)(postgres@4.1.1)
       hono:
         specifier: 'catalog:'
-        version: 4.13.19
+        version: 4.13.26
       jose:
         specifier: 'catalog:'
         version: 6.2.18
@@ -246,7 +246,7 @@ importers:
         version: 1.9.0(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@hono/zod-validator':
         specifier: 'catalog:'
-        version: 0.9.1(hono@4.13.19)(zod@4.6.7)
+        version: 0.9.1(hono@4.13.26)(zod@4.6.7)
       '@line/liff':
         specifier: 'catalog:'
         version: 2.32.0
@@ -282,7 +282,7 @@ importers:
         version: 0.45.4(@cloudflare/workers-types@5.20261119.1)(@electric-sql/pglite@0.5.17)(postgres@4.1.1)
       hono:
         specifier: 'catalog:'
-        version: 4.13.19
+        version: 4.13.26
       jose:
         specifier: 'catalog:'
         version: 6.2.18
@@ -2569,8 +2569,8 @@ packages:
     resolution: {integrity: sha512-T2UbfbBEF32wiepXIsMlTW9+dDYC6wMh/t/vYA4tuOMKqWz/n3vr1NFSxQiyP+zk2mXsoMA/i/7qV6LKut1t1A==}
     engines: {node: '>= 0.4'}
 
-  hono@4.13.19:
-    resolution: {integrity: sha512-KmXvQAXwcAHV+muzbIwoJ23niEB5nMoDVr9WcRkU8mvjUECm/1+7v4Jgp7P7a+H6MLFrh+vXrGonGrGS+RQfkA==}
+  hono@4.13.26:
+    resolution: {integrity: sha512-VHFrQfA69ha3J0bpxZ0P0GgoKVv6vMH6kmhYC5jmWfRrDt3z5GspR7UrCSyDAc63reI9VvsfdWvPUXjzNU3xYQ==}
     engines: {node: '>=16.9.0'}
 
   https-proxy-agent@5.0.1:
@@ -3585,9 +3585,9 @@ snapshots:
 
   '@floating-ui/utils@0.2.12': {}
 
-  '@hono/zod-validator@0.9.1(hono@4.13.19)(zod@4.6.7)':
+  '@hono/zod-validator@0.9.1(hono@4.13.26)(zod@4.6.7)':
     dependencies:
-      hono: 4.13.19
+      hono: 4.13.26
       zod: 4.6.7
 
   '@img/colour@1.1.0': {}
@@ -5052,7 +5052,7 @@ snapshots:
     dependencies:
       function-bind: 1.1.2
 
-  hono@4.13.19: {}
+  hono@4.13.26: {}
 
   https-proxy-agent@5.0.1:
     dependencies:
