@@ -55,15 +55,41 @@
             runHook postInstall
           '';
         };
-        pnpmPinned = (pkgs.pnpm.override { nodejs-slim = nodejsPinned; }).overrideAttrs (
-          finalAttrs: _previousAttrs: {
-            version = "11.11.0";
-            src = pkgs.fetchurl {
-              url = "https://registry.npmjs.org/pnpm/-/pnpm-${finalAttrs.version}.tgz";
-              hash = "sha256-he8u/yFqGukIBMAMjfv6ZoU1NkRlDRCQaok8Ba7c2IQ=";
-            };
-          }
-        );
+        pnpmVersion = "12.30.1";
+        # Official standalone release archives match package.json and .codex/setup-portable.sh.
+        pnpmSources = {
+          aarch64-darwin = {
+            platform = "darwin-arm64";
+            hash = "sha256-sSJoDNKgxieFZ9AzGDSNS8cjb1nVG06HXuQzOGpt90c=";
+          };
+          x86_64-linux = {
+            platform = "linux-x64";
+            hash = "sha256-SbtSb7wnNTi+czdG0ESsAW8gsSx0v1fdNfUpbEM8osI=";
+          };
+        };
+        pnpmSource = pnpmSources.${system};
+        pnpmPinned = pkgs.stdenvNoCC.mkDerivation {
+          pname = "pnpm";
+          version = pnpmVersion;
+          src = pkgs.fetchurl {
+            url = "https://github.com/pnpm/pnpm/releases/download/v${pnpmVersion}/pnpm-${pnpmSource.platform}.tar.gz";
+            inherit (pnpmSource) hash;
+          };
+          nativeBuildInputs = pkgs.lib.optionals pkgs.stdenv.isLinux [ pkgs.autoPatchelfHook ];
+          buildInputs = pkgs.lib.optionals pkgs.stdenv.isLinux [ pkgs.stdenv.cc.cc.lib ];
+          dontUnpack = true;
+          dontBuild = true;
+          dontStrip = true;
+          dontPatchShebangs = true;
+          installPhase = ''
+            runHook preInstall
+            mkdir -p "$out/libexec/pnpm" "$out/bin"
+            tar -xzf "$src" -C "$out/libexec/pnpm"
+            chmod +x "$out/libexec/pnpm/pnpm"
+            ln -s ../libexec/pnpm/pnpm "$out/bin/pnpm"
+            runHook postInstall
+          '';
+        };
       in
       {
         devShells.default = pkgs.mkShell {
