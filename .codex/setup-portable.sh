@@ -8,8 +8,7 @@ readonly REPO_ROOT="$(git rev-parse --show-toplevel)"
 readonly TOOL_ROOT="${REPO_ROOT}/.codex/.runtime"
 readonly NODE_VERSION="$(cat "${REPO_ROOT}/.node-version")"
 readonly NODE_ROOT="${TOOL_ROOT}/node-v${NODE_VERSION}"
-readonly PNPM_VERSION="11.11.0" # Keep aligned with package.json and flake.nix.
-readonly PNPM_SHA256="85ef2eff216a1ae90804c00c8dfbfa6685353644650d10906a893c05aedcd884"
+readonly PNPM_VERSION="12.30.1" # Keep aligned with package.json and flake.nix.
 readonly BETTERLEAKS_VERSION="1.4.1" # Matches the nixpkgs revision in flake.lock.
 
 cd "${REPO_ROOT}"
@@ -19,11 +18,13 @@ case "$(uname -m)" in
   x86_64)
     ARCH=x64
     NODE_SHA256=d28a96af6c38596f6d9d97c0ee531c13d238d757742387d1928de822d959e997
+    PNPM_SHA256=49bb526fbc273538be733746d044ac016f20b12c74bf57dd35f5296c433ca2c2
     BETTERLEAKS_SHA256=2635ff988d9194cd3070155138589081a54a3438d79ca9b83268addd2fd844cc
     ;;
   aarch64)
     ARCH=arm64
     NODE_SHA256=406fe3fbde1c054adff8b297c16fdb5af6659db327c1ac8acd46b56ef1af9a92
+    PNPM_SHA256=678a1e17b3c7e2c47222b6b0c64e461bac9aa5a392c093fe86842591a9c48322
     BETTERLEAKS_SHA256=23ed05ce217c21d39e723c6d970a9fd0b9e9b686eae1aebf9d778fb7a77acc92
     ;;
   *) echo "Unsupported Linux architecture: $(uname -m)" >&2; exit 1 ;;
@@ -50,14 +51,16 @@ export PATH="${NODE_ROOT}/bin:${PATH}"
   exit 1
 }
 
-if [[ ! -f "${TOOL_ROOT}/pnpm/bin/pnpm.cjs" ]] ||
-  [[ "$(node "${TOOL_ROOT}/pnpm/bin/pnpm.cjs" --version)" != "${PNPM_VERSION}" ]]; then
-  curl -fsSL --retry 3 "https://registry.npmjs.org/pnpm/-/pnpm-${PNPM_VERSION}.tgz" -o "${DOWNLOAD_DIR}/pnpm.tgz"
-  printf '%s  %s\n' "${PNPM_SHA256}" "${DOWNLOAD_DIR}/pnpm.tgz" | sha256sum -c -
-  tar -xzf "${DOWNLOAD_DIR}/pnpm.tgz" -C "${TOOL_ROOT}/pnpm" --strip-components=1
+if [[ ! -x "${TOOL_ROOT}/pnpm/pnpm" ]] ||
+  [[ "$("${TOOL_ROOT}/pnpm/pnpm" --pm-on-fail=ignore --version 2>/dev/null || true)" != "${PNPM_VERSION}" ]]; then
+  curl -fsSL --retry 3 "https://github.com/pnpm/pnpm/releases/download/v${PNPM_VERSION}/pnpm-linux-${ARCH}.tar.gz" -o "${DOWNLOAD_DIR}/pnpm.tar.gz"
+  printf '%s  %s\n' "${PNPM_SHA256}" "${DOWNLOAD_DIR}/pnpm.tar.gz" | sha256sum -c -
+  rm -rf "${TOOL_ROOT}/pnpm"
+  mkdir -p "${TOOL_ROOT}/pnpm"
+  tar -xzf "${DOWNLOAD_DIR}/pnpm.tar.gz" -C "${TOOL_ROOT}/pnpm"
 fi
-chmod +x "${TOOL_ROOT}/pnpm/bin/pnpm.cjs"
-ln -sfn ../pnpm/bin/pnpm.cjs "${TOOL_ROOT}/bin/pnpm"
+chmod +x "${TOOL_ROOT}/pnpm/pnpm"
+ln -sfn ../pnpm/pnpm "${TOOL_ROOT}/bin/pnpm"
 
 if [[ ! -x "${TOOL_ROOT}/bin/betterleaks" ]] ||
   [[ "$("${TOOL_ROOT}/bin/betterleaks" version)" != "${BETTERLEAKS_VERSION}" ]]; then
