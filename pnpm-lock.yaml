@@ -55,8 +55,8 @@ catalogs:
       specifier: 0.45.4
       version: 0.45.4
     hono:
-      specifier: 4.13.26
-      version: 4.13.26
+      specifier: 5.0.5
+      version: 5.0.5
     jose:
       specifier: 6.3.1
       version: 6.3.1
@@ -146,7 +146,7 @@ importers:
         version: 1.10.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@hono/zod-validator':
         specifier: 'catalog:'
-        version: 0.9.2(hono@4.13.26)(zod@4.6.7)
+        version: 0.9.2(hono@5.0.5)(zod@4.6.7)
       '@line/liff':
         specifier: 'catalog:'
         version: 2.32.1
@@ -182,7 +182,7 @@ importers:
         version: 0.45.4(@cloudflare/workers-types@5.20261217.1)(@electric-sql/pglite@0.6.4)(postgres@4.3.0)
       hono:
         specifier: 'catalog:'
-        version: 4.13.26
+        version: 5.0.5
       jose:
         specifier: 'catalog:'
         version: 6.3.1
@@ -246,7 +246,7 @@ importers:
         version: 1.10.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@hono/zod-validator':
         specifier: 'catalog:'
-        version: 0.9.2(hono@4.13.26)(zod@4.6.7)
+        version: 0.9.2(hono@5.0.5)(zod@4.6.7)
       '@line/liff':
         specifier: 'catalog:'
         version: 2.32.1
@@ -282,7 +282,7 @@ importers:
         version: 0.45.4(@cloudflare/workers-types@5.20261217.1)(@electric-sql/pglite@0.6.4)(postgres@4.3.0)
       hono:
         specifier: 'catalog:'
-        version: 4.13.26
+        version: 5.0.5
       jose:
         specifier: 'catalog:'
         version: 6.3.1
@@ -2466,9 +2466,9 @@ packages:
   get-tsconfig@4.14.3:
     resolution: {integrity: sha512-++QEw4DIY7WGoukz+/+A/8dGYPT9l9yIadnmSgZ8Rjr3YVSVDipQSO9CdnJo9ePqFqUUqh+wk9uIaoiAwsiPkA==}
 
-  hono@4.13.26:
-    resolution: {integrity: sha512-VHFrQfA69ha3J0bpxZ0P0GgoKVv6vMH6kmhYC5jmWfRrDt3z5GspR7UrCSyDAc63reI9VvsfdWvPUXjzNU3xYQ==}
-    engines: {node: '>=16.9.0'}
+  hono@5.0.5:
+    resolution: {integrity: sha512-mvf36xYOsOlniL5LK7y1wyFKoF3YjoMDn82/IXNgTsYy9XXkpgr3/sfasrgo+ezNMwFjdS9uTOIjiHvtSztumw==}
+    engines: {node: '>=22.12.0'}
 
   ignore@7.0.18:
     resolution: {integrity: sha512-bI/oTzsM5+A0ZoAToYlhqkGAsbmxf8P2umUxhZXW12h2OzBYmy5BqRITFzd7FIzbS7fK15X4t6JmyzXgzdel+g==}
@@ -3443,9 +3443,9 @@ snapshots:
 
   '@floating-ui/utils@0.2.12': {}
 
-  '@hono/zod-validator@0.9.2(hono@4.13.26)(zod@4.6.7)':
+  '@hono/zod-validator@0.9.2(hono@5.0.5)(zod@4.6.7)':
     dependencies:
-      hono: 4.13.26
+      hono: 5.0.5
       zod: 4.6.7
 
   '@img/colour@1.1.0': {}
@@ -4770,7 +4770,7 @@ snapshots:
     dependencies:
       resolve-pkg-maps: 1.0.0
 
-  hono@4.13.26: {}
+  hono@5.0.5: {}
 
   ignore@7.0.18: {}
 
