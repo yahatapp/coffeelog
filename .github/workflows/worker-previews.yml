@@ -62,16 +62,13 @@ jobs:
         if: steps.current.outputs.deploy == 'true' || steps.current.outputs.cleanup == 'true'
         run: nix develop --command pnpm install --frozen-lockfile
 
-      - name: Build both apps with Preview LIFF IDs
+      - name: Build both apps for Web Preview
         if: steps.current.outputs.deploy == 'true'
         env:
-          BREWLOG_LIFF_ID: ${{ vars.BREWLOG_PREVIEW_LIFF_ID }}
-          CAFELOG_LIFF_ID: ${{ vars.CAFELOG_PREVIEW_LIFF_ID }}
+          VITE_PREVIEW_AUTH_BYPASS: "true"
         run: |
-          : "${BREWLOG_LIFF_ID:?Set BREWLOG_PREVIEW_LIFF_ID in worker-previews}"
-          : "${CAFELOG_LIFF_ID:?Set CAFELOG_PREVIEW_LIFF_ID in worker-previews}"
-          VITE_LIFF_ID="$BREWLOG_LIFF_ID" nix develop --command pnpm --filter brewlog build
-          VITE_LIFF_ID="$CAFELOG_LIFF_ID" nix develop --command pnpm --filter cafelog build
+          nix develop --command pnpm --filter brewlog build
+          nix develop --command pnpm --filter cafelog build
 
       - name: Deploy Worker Previews
         id: previews
@@ -104,7 +101,7 @@ jobs:
           CAFELOG_URL: ${{ steps.previews.outputs.cafelog }}
         run: |
           marker='<!-- coffeelog-worker-previews -->'
-          body="$(printf '%s\n\n### Workers Previews\n\n- Brewlog <%s>\n- Cafelog <%s>\n\nLINE から確認する場合は、各検証用 LIFF のエンドポイント URL を上記の URL に設定してください。\n' "$marker" "$BREWLOG_URL" "$CAFELOG_URL")"
+          body="$(printf '%s\n\n### Workers Previews\n\n- Brewlog <%s>\n- Cafelog <%s>\n\nブラウザから直接開いて確認できます（LINE ログインなし・固定の検証ユーザーで起動します）。\n' "$marker" "$BREWLOG_URL" "$CAFELOG_URL")"
           comment_id="$(gh api --paginate "repos/$GITHUB_REPOSITORY/issues/$PR_NUMBER/comments" \
             --jq '.[] | select(.user.login == "github-actions[bot]" and (.body | startswith("<!-- coffeelog-worker-previews -->"))) | .id')"
           if [[ -n "$comment_id" ]]; then

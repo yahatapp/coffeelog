@@ -2,16 +2,13 @@ import { readFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 
 const databaseUrl = process.env.PREVIEW_DATABASE_URL;
-const brewlogLineUserId = process.env.PREVIEW_BREWLOG_LINE_USER_ID?.trim();
-const cafelogLineUserId = process.env.PREVIEW_CAFELOG_LINE_USER_ID?.trim();
-if (!databaseUrl || !brewlogLineUserId || !cafelogLineUserId) {
-  console.error(
-    "Set PREVIEW_DATABASE_URL, PREVIEW_BREWLOG_LINE_USER_ID and PREVIEW_CAFELOG_LINE_USER_ID.",
-  );
+const previewUserId = (process.env.PREVIEW_USER_ID ?? "preview-user").trim();
+if (!databaseUrl) {
+  console.error("Set PREVIEW_DATABASE_URL.");
   process.exit(1);
 }
-if ([brewlogLineUserId, cafelogLineUserId].some((id) => !/^U[0-9a-f]{32}$/u.test(id))) {
-  console.error("Use the LINE user ID for the tester in each Preview LINE Login channel.");
+if (!previewUserId || previewUserId === "preview-partner" || previewUserId === "preview-other") {
+  console.error("Use a non-empty PREVIEW_USER_ID other than preview-partner or preview-other.");
   process.exit(1);
 }
 
@@ -38,10 +35,10 @@ try {
     await tx`SELECT pg_advisory_xact_lock(880088)`;
     await tx`
       SELECT
-        set_config('coffeelog.preview_brewlog_line_user_id', ${brewlogLineUserId}, true),
-        set_config('coffeelog.preview_cafelog_line_user_id', ${cafelogLineUserId}, true)
+        set_config('coffeelog.preview_brewlog_line_user_id', ${previewUserId}, true),
+        set_config('coffeelog.preview_cafelog_line_user_id', ${previewUserId}, true)
     `;
-    // The checked-in SQL reads the tester IDs from transaction-local settings.
+    // The checked-in SQL reads the preview user ID from transaction-local settings.
     await tx.unsafe(fixtureSql);
   });
   console.log("Preview database reset and seeded.");
@@ -49,10 +46,7 @@ try {
   const message = error instanceof Error ? error.message : String(error);
   console.error(
     "Preview seed failed:",
-    message
-      .replaceAll(databaseUrl, "[REDACTED_DATABASE_URL]")
-      .replaceAll(brewlogLineUserId, "[REDACTED_LINE_USER_ID]")
-      .replaceAll(cafelogLineUserId, "[REDACTED_LINE_USER_ID]"),
+    message.replaceAll(databaseUrl, "[REDACTED_DATABASE_URL]"),
   );
   process.exitCode = 1;
 } finally {

@@ -17,8 +17,21 @@ interface Household {
   createdAt: string;
 }
 
+const PREVIEW_DISPLAY_NAME = "検証ユーザー";
+
+class BackendInitError extends Error {
+  constructor(
+    readonly status: number,
+    message: string,
+  ) {
+    super(message);
+    this.name = "BackendInitError";
+  }
+}
+
 // モジュールレベルで初期化Promiseを管理して、React 18の二重初期化を防ぐ
 let liffInitPromise: Promise<void> | null = null;
+let previewInitPromise: Promise<{ profile: BackendProfile; household: Household }> | null = null;
 
 interface LiffContextType {
   liff: Liff | null;
@@ -69,6 +82,49 @@ export const LiffProvider = ({ children }: { children: ReactNode }) => {
   useEffect(() => {
     const initLiff = async () => {
       try {
+        if (import.meta.env.VITE_PREVIEW_AUTH_BYPASS === "true") {
+          setApiToken(null);
+          if (!previewInitPromise) {
+            previewInitPromise = (async () => {
+              const res = await api.api.auth.init.$post({
+                json: {
+                  displayName: PREVIEW_DISPLAY_NAME,
+                  avatarUrl: null,
+                },
+              });
+              if (!res.ok) {
+                throw new BackendInitError(res.status, await res.text());
+              }
+              return (await res.json()) as { profile: BackendProfile; household: Household };
+            })();
+          }
+
+          try {
+            const data = await previewInitPromise;
+            setIsLoggedIn(true);
+            setBackendProfile(data.profile);
+            setHousehold(data.household);
+            setProfile({
+              userId: data.profile.lineUserId,
+              displayName: data.profile.displayName,
+              pictureUrl: data.profile.avatarUrl ?? undefined,
+            });
+          } catch (err: unknown) {
+            previewInitPromise = null;
+            console.error("Backend init failed", err);
+            if (err instanceof BackendInitError && err.status === 401) {
+              setError("セッションの有効期限が切れました。もう一度ログインしてください。");
+            } else if (err instanceof BackendInitError && err.status === 403) {
+              setError(
+                "アクセス権限がありません。許可されたLINEアカウントでログインしてください。",
+              );
+            } else {
+              setError("セッションの初期化に失敗しました。通信状況を確認し、再度お試しください。");
+            }
+          }
+          return;
+        }
+
         const liffId = import.meta.env.VITE_LIFF_ID || "";
 
         // すでに実行中の初期化処理があればそれを待つ

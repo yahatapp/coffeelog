@@ -7,14 +7,13 @@ it("replaces Preview records and matches the migrated app schemas", async () => 
   try {
     const fixtures = new URL("../db/preview-seed/", import.meta.url);
     const sql = await readFile(new URL("data.sql", fixtures), "utf8");
-    const brewUser = "U00000000000000000000000000000001";
-    const cafeUser = "U00000000000000000000000000000002";
+    const previewUser = "preview-user";
     const seed = () =>
       db.transaction(async (tx) => {
         await tx.query(
           `SELECT set_config('coffeelog.preview_brewlog_line_user_id', $1, true),
                   set_config('coffeelog.preview_cafelog_line_user_id', $2, true)`,
-          [brewUser, cafeUser],
+          [previewUser, previewUser],
         );
         await tx.exec(sql);
       });
@@ -41,8 +40,8 @@ it("replaces Preview records and matches the migrated app schemas", async () => 
     }
 
     for (const [table, userId] of [
-      ["brewlog.brew_logs", brewUser],
-      ["cafelog.cafe_logs", cafeUser],
+      ["brewlog.brew_logs", previewUser],
+      ["cafelog.cafe_logs", previewUser],
     ] as const) {
       const { rows } = await db.query<{ count: number }>(
         `SELECT count(*)::int AS count FROM ${table} WHERE user_id = $1`,
