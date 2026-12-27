@@ -37,9 +37,18 @@ try {
           locale: "ja-JP",
           timezoneId: "Asia/Tokyo",
         });
-        await context.tracing.start({ screenshots: true, snapshots: true, sources: true });
+        const traceEnabled = process.env.UI_TRACE === "1";
+        if (traceEnabled) {
+          await context.tracing.start({ screenshots: true, snapshots: true, sources: true });
+        }
         const page = await context.newPage();
         const errors = [];
+        let pendingReads = [];
+        const releasePendingReads = () => {
+          const pending = pendingReads;
+          pendingReads = [];
+          for (const resolve of pending) resolve();
+        };
         try {
           await page.clock.setFixedTime(new Date("2026-10-31T03:00:00Z"));
           if (process.env.UI_SHELL === "1") {
@@ -57,6 +66,10 @@ try {
             saveCount = 0,
             releaseSave = null,
             readMode = "success";
+          const setReadMode = (value) => {
+            readMode = value;
+            if (value !== "loading") releasePendingReads();
+          };
           page.on("pageerror", (error) => {
             errors.push(error.message);
             console.log("browser error", error.message);
@@ -80,7 +93,11 @@ try {
               route.request().method() === "GET" &&
               path !== "/api/auth/init"
             ) {
-              if (readMode === "loading") await new Promise((resolve) => setTimeout(resolve, 2000));
+              if (readMode === "loading") {
+                await new Promise((resolve) => pendingReads.push(resolve));
+                await route.abort().catch(() => {});
+                return;
+              }
               if (readMode === "all-error") {
                 await route.fulfill({
                   status: 500,
@@ -135,8 +152,11 @@ try {
             if (process.env.UI_CAFE_FORMS === "1" && app === "cafelog" && fixturePhase === "data") {
               const method = route.request().method();
               if (path !== "/api/auth/init" && method === "GET") {
-                if (readMode === "loading")
-                  await new Promise((resolve) => setTimeout(resolve, 2000));
+                if (readMode === "loading") {
+                  await new Promise((resolve) => pendingReads.push(resolve));
+                  await route.abort().catch(() => {});
+                  return;
+                }
                 if (
                   readMode === "all-error" ||
                   (readMode === "images-error" && path.includes("/images"))
@@ -391,7 +411,8 @@ try {
                 if (!saveBox || saveBox.y + saveBox.height > page.viewportSize().height)
                   throw new Error("Save action obscured by viewport");
               }
-              await page.waitForTimeout(700);
+              await page.waitForLoadState("networkidle");
+              await page.evaluate(() => document.fonts.ready);
               await page.screenshot({
                 path: resolve(output, `${app}-${name}-${width}.png`),
                 fullPage: true,
@@ -525,9 +546,7 @@ try {
                 if (!releaseSave) throw new Error("No pending save");
                 await releaseSave(status);
               },
-              readMode: (value) => {
-                readMode = value;
-              },
+              readMode: setReadMode,
             });
             results.push({ app, width, path: "brew-forms", verified: true, errors: [...errors] });
           }
@@ -541,12 +560,10 @@ try {
               reset: () => {
                 brewFixtures = createBrewFixtures();
                 saveMode = "success";
-                readMode = "success";
+                setReadMode("success");
                 return brewFixtures;
               },
-              readMode: (value) => {
-                readMode = value;
-              },
+              readMode: setReadMode,
             });
             results.push({ app, width, path: "brew-pages", routes, errors: [...errors] });
           }
@@ -563,7 +580,7 @@ try {
               photo: cafePhoto,
               reset: () => {
                 cafeFixtures = createCafeFixtures();
-                readMode = "success";
+                setReadMode("success");
                 saveMode = "success";
                 return cafeFixtures;
               },
@@ -574,9 +591,7 @@ try {
               mode: (value) => {
                 saveMode = value;
               },
-              readMode: (value) => {
-                readMode = value;
-              },
+              readMode: setReadMode,
               count: () => saveCount,
               release: async (status) => {
                 if (!releaseSave) throw new Error("No pending save");
@@ -599,13 +614,11 @@ try {
               ids: cafeIds,
               reset: () => {
                 cafeFixtures = createCafeFixtures();
-                readMode = "success";
+                setReadMode("success");
                 saveMode = "success";
                 return cafeFixtures;
               },
-              readMode: (value) => {
-                readMode = value;
-              },
+              readMode: setReadMode,
               hold: () => {
                 saveMode = "hold";
                 releaseSave = null;
@@ -622,7 +635,7 @@ try {
           if (process.env.UI_ALL === "1") {
             brewFixtures = createBrewFixtures();
             cafeFixtures = createCafeFixtures();
-            readMode = "success";
+            setReadMode("success");
             saveMode = "success";
             const data = app === "brewlog" ? brewFixtures : cafeFixtures;
             addReviewLogFixtures(app, data);
@@ -828,11 +841,13 @@ try {
               page.getByRole("button", { name: "利用不可のチップ", exact: true }),
             ).toBeDisabled();
             const primary = page.getByRole("button", { name: "primary", exact: true });
-            const expectedPrimaryHover = await primary.evaluate(() => {
-              const theme = getComputedStyle(document.documentElement);
+            const expectedPrimaryHover = await primary.evaluate((button) => {
               const swatch = document.createElement("span");
-              document.body.appendChild(swatch);
-              swatch.style.backgroundColor = `color-mix(in srgb, ${theme.getPropertyValue("--cl-color-on-action-primary")} ${theme.getPropertyValue("--cl-state-hover-percent")}, ${theme.getPropertyValue("--cl-color-action-primary")})`;
+              // The reduced-motion stylesheet still allows a 0.01ms transition.
+              swatch.style.transitionProperty = "none";
+              swatch.style.backgroundColor =
+                "color-mix(in srgb, var(--cl-color-on-action-primary) var(--cl-state-hover-percent), var(--cl-color-action-primary))";
+              button.after(swatch);
               const color = getComputedStyle(swatch).backgroundColor;
               swatch.remove();
               return color;
@@ -857,7 +872,9 @@ try {
             results.push({ app, width, path: "catalog", verified: true, errors: [...errors] });
           }
           if (errors.length) throw new Error("Unhandled browser errors: " + errors.join("; "));
-          await context.tracing.stop();
+          if (traceEnabled) {
+            await context.tracing.stop();
+          }
         } catch (error) {
           await writeFile(
             resolve(output, `${app}-${width}-failure.json`),
@@ -870,9 +887,12 @@ try {
           await page
             .screenshot({ path: resolve(output, `${app}-${width}-failure.png`), timeout: 5000 })
             .catch(() => {});
-          await context.tracing.stop({ path: resolve(output, `${app}-${width}-trace.zip`) });
+          if (traceEnabled) {
+            await context.tracing.stop({ path: resolve(output, `${app}-${width}-trace.zip`) });
+          }
           throw error;
         } finally {
+          releasePendingReads();
           await context.close();
         }
       }
@@ -893,7 +913,7 @@ try {
         browser: browser.version(),
         locale: "ja-JP",
         timezone: "Asia/Tokyo",
-        viewports: [320, 390],
+        viewports: process.env.UI_WIDTH ? [Number(process.env.UI_WIDTH)] : [320, 390],
       },
       null,
       2,
