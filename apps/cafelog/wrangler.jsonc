@@ -17,4 +17,16 @@
       "preview_bucket_name": "cafelog-images-preview",
     },
   ],
+  "previews": {
+    "vars": {
+      "PREVIEW_AUTH_BYPASS": "true",
+      "PREVIEW_USER_ID": "preview-user",
+    },
+    "r2_buckets": [
+      {
+        "binding": "CAFELOG_IMAGES",
+        "bucket_name": "cafelog-images-preview",
+      },
+    ],
+  },
 }
