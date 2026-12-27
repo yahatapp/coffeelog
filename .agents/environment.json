@@ -1,0 +1,3 @@
+{
+  "install": "sed -i '/case \\$- in/,/esac/d' \"$HOME/.bashrc\" 2>/dev/null || true && bash .codex/setup.sh && if [ -r .codex/.runtime/env.sh ]; then . .codex/.runtime/env.sh; elif [ -r \"$HOME/.cache/coffeelog-nix-env.sh\" ]; then . \"$HOME/.cache/coffeelog-nix-env.sh\"; fi && pnpm --filter brewlog browser:install"
+}
