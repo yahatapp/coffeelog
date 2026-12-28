@@ -31,9 +31,8 @@ Preview 用の `PREVIEW_AUTH_BYPASS` と `PREVIEW_USER_ID` は各アプリの `w
 
 ### GitHub
 
-1. **Settings → Environments** に `worker-previews` を作成します。
-2. Environment secrets に `CLOUDFLARE_ACCOUNT_ID` と `CLOUDFLARE_API_TOKEN` を登録します。トークンには対象アカウントの `Workers Scripts:Edit` が必要です。この権限は対象アカウント内の Worker に及ぶため、本番と権限を分ける場合は Preview 専用アカウントを使ってください。[Cloudflare の GitHub Actions 設定例](https://developers.cloudflare.com/workers/previews/examples/#github-actions)
-3. 設定後、リポジトリ変数 `WORKER_PREVIEWS_ENABLED` を `true` にします。すでに開いている PR は **Actions** から対象の **Worker Previews** を再実行するか、新しいコミットを push してください。
+1. Organization secrets または Repository secrets に `CLOUDFLARE_ACCOUNT_ID` と `CLOUDFLARE_API_TOKEN` を登録します。トークンには対象アカウントの `Workers Scripts:Edit` が必要です。この権限は対象アカウント内の Worker に及ぶため、本番と権限を分ける場合は Preview 専用アカウントを使ってください。[Cloudflare の GitHub Actions 設定例](https://developers.cloudflare.com/workers/previews/examples/#github-actions)
+2. 設定後、リポジトリ変数 `WORKER_PREVIEWS_ENABLED` を `true` にします。すでに開いている PR は **Actions** から対象の **Worker Previews** を再実行するか、新しいコミットを push してください。
 
 Preview 用 LIFF の変数（`BREWLOG_PREVIEW_LIFF_ID` / `CAFELOG_PREVIEW_LIFF_ID`）は不要です。
 
