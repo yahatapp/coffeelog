@@ -84,8 +84,9 @@ jobs:
           trap 'rm -rf "$output_dir"' EXIT
           for app in brewlog cafelog; do
             output_file="$output_dir/$app.json"
-            nix develop --command \
-              pnpm --silent --filter "$app" exec cf previews deploy --prebuilt --preview-name "$PREVIEW_NAME" > "$output_file"
+            nix develop --command bash -c \
+              'pnpm --silent --filter "$1" exec cf previews deploy --prebuilt --preview-name "$2" > "$3"' \
+              _ "$app" "$PREVIEW_NAME" "$output_file"
             if ! url="$(jq -er '.preview_urls[0] | strings | select(test("^https://[a-zA-Z0-9.-]+/?$"))' "$output_file")"; then
               echo "::error::No HTTPS Preview URL for $app. Enable Preview URLs in Cloudflare."
               exit 1
