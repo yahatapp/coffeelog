@@ -135,6 +135,55 @@ export async function verifyBrewPages(page, { baseURL, output, width, ids, reset
   await visit(`/beans/${ids.bean}`);
   await page.getByRole("button", { name: "編集", exact: true }).click();
   await expect(page).toHaveURL(baseURL + `/beans/${ids.bean}/edit`);
+  await expect(page.getByRole("textbox", { name: "豆の名前", exact: true })).toHaveValue(
+    "検証用コーヒー豆",
+  );
+  await expect(page.getByRole("combobox", { name: "産地", exact: true })).toHaveValue("エチオピア");
+  await expect(page.getByRole("textbox", { name: "地域", exact: true })).toHaveValue("シダマ");
+  await expect(page.getByRole("textbox", { name: "品種", exact: true })).toHaveValue("ゲイシャ");
+  await expect(page.getByRole("textbox", { name: "農園", exact: true })).toHaveValue("検証用農園");
+  await expect(page.getByRole("textbox", { name: "生産者", exact: true })).toHaveValue(
+    "検証用生産者",
+  );
+  await expect(page.getByRole("combobox", { name: "購入店 (任意)", exact: true })).toHaveValue(
+    ids.store,
+  );
+  await expect(page.getByRole("slider", { name: "焙煎度", exact: true })).toHaveAttribute(
+    "aria-valuenow",
+    "3",
+  );
+  await expect(page.getByLabel("焙煎日", { exact: true })).toHaveValue("2026-10-25");
+  await expect(page.getByLabel("購入日", { exact: true })).toHaveValue("2026-10-31");
+  await expect(page.getByRole("textbox", { name: "メモ", exact: true })).toHaveValue(
+    "検証用のメモ",
+  );
+  await page.screenshot({
+    path: resolve(output, `brewlog-bean-edit-from-detail-${width}.png`),
+    fullPage: true,
+    animations: "allow",
+    timeout: 30000,
+  });
+  await page.getByRole("button", { name: "戻る", exact: true }).click();
+  await expect(page).toHaveURL(baseURL + `/beans/${ids.bean}`);
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await page.getByRole("link", { name: "バージョン追加", exact: true }).click();
+  await expect(page).toHaveURL(baseURL + `/beans/new?parentBeanId=${ids.bean}`);
+  const versionBeanName = page.getByRole("textbox", { name: "豆の名前", exact: true });
+  await expect(versionBeanName).toHaveValue("検証用コーヒー豆");
+  await expect(versionBeanName).toBeDisabled();
+  const versionOrigin = page.getByRole("combobox", { name: "産地", exact: true });
+  await expect(versionOrigin).toHaveValue("エチオピア");
+  await expect(versionOrigin).toBeDisabled();
+  const versionStore = page.getByRole("combobox", { name: "購入店 (任意)", exact: true });
+  await expect(versionStore).toHaveValue(ids.store);
+  await expect(versionStore).toBeDisabled();
+  await page.waitForTimeout(300);
+  await page.screenshot({
+    path: resolve(output, `brewlog-bean-version-from-detail-${width}.png`),
+    fullPage: true,
+    animations: "allow",
+    timeout: 30000,
+  });
   await visit(`/beans/${ids.bean}`);
   await page.getByRole("button", { name: "淹れる", exact: true }).click();
   await expect(page).toHaveURL(baseURL + `/logs/new?beanId=${ids.bean}`);

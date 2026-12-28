@@ -1,8 +1,11 @@
 import { describe, expect, it } from "vitest";
 import {
+  createBeanFormValues,
   toBeanCreateInput,
+  toBeanEditFormValues,
   toBeanUpdateInput,
   toLogCreateInput,
+  type BeanFormSource,
   type BeanFormValues,
   type LogFormValues,
 } from "./form-values";
@@ -132,5 +135,141 @@ describe("豆フォームの変換", () => {
     expect(() =>
       toBeanCreateInput({ ...beanValues("regular"), storeId: "new" }, null),
     ).not.toThrow();
+  });
+});
+
+describe("豆フォーム初期値の生成", () => {
+  const sourceBean: BeanFormSource = {
+    name: "エチオピア イルガチェフェ",
+    coffeeType: "specialty",
+    origin: "エチオピア",
+    region: "シダマ",
+    variety: "ゲイシャ",
+    farm: "ベンサ農園",
+    producer: "アセファ・ドゥカモ",
+    purchaseStore: "検証用の店舗",
+    storeId: "00000000-0000-4000-8000-000000000005",
+    roastLevel: 2,
+    roastDate: "2026-10-25",
+    purchaseDate: "2026-10-31",
+    processMethod: "ウォッシュド",
+    note: "フローラルな香り",
+    version: "2026.10.31",
+    isArchived: true,
+  };
+
+  it("編集フォーム初期値に既存の豆情報をすべて反映する", () => {
+    expect(toBeanEditFormValues(sourceBean)).toEqual({
+      name: "エチオピア イルガチェフェ",
+      coffeeType: "specialty",
+      origin: "エチオピア",
+      region: "シダマ",
+      variety: "ゲイシャ",
+      farm: "ベンサ農園",
+      producer: "アセファ・ドゥカモ",
+      purchaseStore: "検証用の店舗",
+      storeId: "00000000-0000-4000-8000-000000000005",
+      storeName: "",
+      storePrefecture: "",
+      storeLinks: [""],
+      roastLevel: 2,
+      roastDate: "2026-10-25",
+      purchaseDate: "2026-10-31",
+      processMethod: "ウォッシュド",
+      note: "フローラルな香り",
+      version: "2026.10.31",
+      isArchived: true,
+    });
+  });
+
+  it("編集フォーム初期値でnull項目を空文字・デフォルト焙煎度へ変換する", () => {
+    const nullableBean: BeanFormSource = {
+      name: "ブレンド",
+      coffeeType: "regular",
+      origin: null,
+      region: null,
+      variety: null,
+      farm: null,
+      producer: null,
+      purchaseStore: null,
+      storeId: null,
+      roastLevel: null,
+      roastDate: null,
+      purchaseDate: null,
+      processMethod: null,
+      note: null,
+      version: null,
+      isArchived: false,
+    };
+
+    expect(toBeanEditFormValues(nullableBean)).toEqual({
+      name: "ブレンド",
+      coffeeType: "regular",
+      origin: "",
+      region: "",
+      variety: "",
+      farm: "",
+      producer: "",
+      purchaseStore: "",
+      storeId: "",
+      storeName: "",
+      storePrefecture: "",
+      storeLinks: [""],
+      roastLevel: 3,
+      roastDate: "",
+      purchaseDate: "",
+      processMethod: "",
+      note: "",
+      version: "",
+      isArchived: false,
+    });
+  });
+
+  it("新規登録フォーム初期値は空の入力欄と当日の購入日・バージョンを返す", () => {
+    expect(createBeanFormValues(undefined, "2026-12-28")).toEqual({
+      name: "",
+      coffeeType: "regular",
+      origin: "",
+      region: "",
+      variety: "",
+      farm: "",
+      producer: "",
+      purchaseStore: "",
+      storeId: "",
+      storeName: "",
+      storePrefecture: "",
+      storeLinks: [""],
+      roastLevel: 3,
+      roastDate: "",
+      purchaseDate: "2026-12-28",
+      processMethod: "",
+      note: "",
+      version: "2026.12.28",
+      isArchived: false,
+    });
+  });
+
+  it("バージョン追加フォーム初期値は親の豆情報を引き継ぎ、焙煎日・メモ・アーカイブ状態を初期化する", () => {
+    expect(createBeanFormValues(sourceBean, "2026-12-28")).toEqual({
+      name: "エチオピア イルガチェフェ",
+      coffeeType: "specialty",
+      origin: "エチオピア",
+      region: "シダマ",
+      variety: "ゲイシャ",
+      farm: "ベンサ農園",
+      producer: "アセファ・ドゥカモ",
+      purchaseStore: "検証用の店舗",
+      storeId: "00000000-0000-4000-8000-000000000005",
+      storeName: "",
+      storePrefecture: "",
+      storeLinks: [""],
+      roastLevel: 2,
+      roastDate: "",
+      purchaseDate: "2026-12-28",
+      processMethod: "ウォッシュド",
+      note: "",
+      version: "2026.12.28",
+      isArchived: false,
+    });
   });
 });

@@ -32,6 +32,89 @@ export type BeanFormValues = {
   isArchived: boolean;
 };
 
+export type BeanFormSource = {
+  name: string;
+  coffeeType: CoffeeType;
+  origin: string | null;
+  region: string | null;
+  variety: string | null;
+  farm: string | null;
+  producer: string | null;
+  purchaseStore: string | null;
+  storeId: string | null;
+  roastLevel: number | null;
+  roastDate: string | null;
+  purchaseDate: string | null;
+  processMethod: string | null;
+  note: string | null;
+  version: string | null;
+  isArchived: boolean;
+};
+
+export const toBeanEditFormValues = (bean: BeanFormSource): BeanFormValues => ({
+  name: bean.name,
+  coffeeType: bean.coffeeType,
+  origin: bean.origin ?? "",
+  region: bean.region ?? "",
+  variety: bean.variety ?? "",
+  farm: bean.farm ?? "",
+  producer: bean.producer ?? "",
+  purchaseStore: bean.purchaseStore ?? "",
+  storeId: bean.storeId ?? "",
+  storeName: "",
+  storePrefecture: "",
+  storeLinks: [""],
+  roastLevel: bean.roastLevel ?? 3,
+  roastDate: bean.roastDate ?? "",
+  purchaseDate: bean.purchaseDate ?? "",
+  processMethod: bean.processMethod ?? "",
+  note: bean.note ?? "",
+  version: bean.version ?? "",
+  isArchived: bean.isArchived,
+});
+
+export const createBeanFormValues = (
+  parentBean?: BeanFormSource,
+  today = getTodayJSTString(),
+): BeanFormValues => {
+  const base: BeanFormValues = {
+    name: "",
+    coffeeType: "regular",
+    origin: "",
+    region: "",
+    variety: "",
+    farm: "",
+    producer: "",
+    purchaseStore: "",
+    storeId: "",
+    storeName: "",
+    storePrefecture: "",
+    storeLinks: [""],
+    roastLevel: 3,
+    roastDate: "",
+    purchaseDate: today,
+    processMethod: "",
+    note: "",
+    version: today.replace(/-/g, "."),
+    isArchived: false,
+  };
+  if (!parentBean) return base;
+  return {
+    ...base,
+    name: parentBean.name,
+    coffeeType: parentBean.coffeeType,
+    origin: parentBean.origin ?? "",
+    region: parentBean.region ?? "",
+    variety: parentBean.variety ?? "",
+    farm: parentBean.farm ?? "",
+    producer: parentBean.producer ?? "",
+    purchaseStore: parentBean.purchaseStore ?? "",
+    storeId: parentBean.storeId ?? "",
+    roastLevel: parentBean.roastLevel ?? 3,
+    processMethod: parentBean.processMethod ?? "",
+  };
+};
+
 const beanStoreInput = (
   values: BeanFormValues,
 ): Pick<BeanCreateInput, "purchaseStore" | "storeId" | "store"> => {

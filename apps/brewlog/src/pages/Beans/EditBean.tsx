@@ -8,29 +8,30 @@ import {
 } from "@yahatapp/ui";
 import styles from "../form-page.module.css";
 import { mutationNotices } from "@/lib/mutationNotices";
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { useForm } from "@tanstack/react-form";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useNavigate, useParams } from "react-router-dom";
 import { beanUpdateSchema } from "@/contracts";
-import { beanQueries, mutations, queryKeys } from "@/lib/queries";
-import { toBeanUpdateInput, type BeanFormValues } from "@/lib/form-values";
+import { beanQueries, mutations, queryKeys, type BeanResponse } from "@/lib/queries";
+import { toBeanEditFormValues, toBeanUpdateInput, type BeanFormValues } from "@/lib/form-values";
 import { BeanFields } from "@/components/forms/BeanFields";
 import { Button } from "@/components/ui/button";
-const EditBean = () => {
-  const { id } = useParams<{
-    id: string;
-  }>();
-  const goBack = useAppBack(id ? `/beans/${id}` : "/beans");
+
+type EditBeanFormProps = {
+  id: string;
+  bean: BeanResponse;
+};
+
+const EditBeanForm = ({ id, bean }: EditBeanFormProps) => {
+  const goBack = useAppBack(`/beans/${id}`);
   const navigate = useNavigate();
   const queryClient = useQueryClient();
-  const beanQuery = useQuery(beanQueries.detail(id ?? ""));
   const saved = useRef(false);
-  const initializedBeanId = useRef<string | null>(null);
+  const [originalValues] = useState<BeanFormValues>(() => toBeanEditFormValues(bean));
   const updateMutation = useMutation({
     meta: mutationNotices.updateBean,
     mutationFn: (values: BeanFormValues) => {
-      if (!id) throw new Error("豆IDがありません。");
       const payload = toBeanUpdateInput(values);
       const parsed = beanUpdateSchema.safeParse(payload);
       if (!parsed.success) throw new Error("入力内容を確認してください。");
@@ -41,8 +42,8 @@ const EditBean = () => {
         json: parsed.data,
       });
     },
-    onSuccess: async (bean) => {
-      queryClient.setQueryData(queryKeys.bean(bean.id), bean);
+    onSuccess: async (updatedBean) => {
+      queryClient.setQueryData(queryKeys.bean(updatedBean.id), updatedBean);
       await queryClient.invalidateQueries({
         queryKey: queryKeys.beans,
       });
@@ -56,84 +57,17 @@ const EditBean = () => {
       void navigate("/beans");
     },
   });
-  const [defaultValues] = useState<BeanFormValues>(() => ({
-    name: "",
-    coffeeType: "regular",
-    origin: "",
-    region: "",
-    variety: "",
-    farm: "",
-    producer: "",
-    purchaseStore: "",
-    storeId: "",
-    storeName: "",
-    storePrefecture: "",
-    storeLinks: [""],
-    roastLevel: 3,
-    roastDate: "",
-    purchaseDate: "",
-    processMethod: "",
-    note: "",
-    version: "",
-    isArchived: false,
-  }));
-  const initialValues = useRef(defaultValues);
   const form = useForm({
-    defaultValues,
+    defaultValues: originalValues,
     onSubmit: async ({ value }) => {
       await updateMutation.mutateAsync(value);
     },
   });
-  useEffect(() => {
-    if (!beanQuery.data) return;
-    if (initializedBeanId.current === beanQuery.data.id) return;
-    initializedBeanId.current = beanQuery.data.id;
-    const loadedValues: BeanFormValues = {
-      name: beanQuery.data.name,
-      coffeeType: beanQuery.data.coffeeType,
-      origin: beanQuery.data.origin ?? "",
-      region: beanQuery.data.region ?? "",
-      variety: beanQuery.data.variety ?? "",
-      farm: beanQuery.data.farm ?? "",
-      producer: beanQuery.data.producer ?? "",
-      purchaseStore: beanQuery.data.purchaseStore ?? "",
-      storeId: beanQuery.data.storeId ?? "",
-      storeName: "",
-      storePrefecture: "",
-      storeLinks: [""],
-      roastLevel: beanQuery.data.roastLevel ?? 3,
-      roastDate: beanQuery.data.roastDate ?? "",
-      purchaseDate: beanQuery.data.purchaseDate ?? "",
-      processMethod: beanQuery.data.processMethod ?? "",
-      note: beanQuery.data.note ?? "",
-      version: beanQuery.data.version ?? "",
-      isArchived: beanQuery.data.isArchived,
-    };
-    initialValues.current = loadedValues;
-    form.reset(loadedValues);
-  }, [beanQuery.data, form]);
   const { confirmation } = useUnsavedChanges(
-    () => JSON.stringify(form.state.values) !== JSON.stringify(initialValues.current),
+    () => JSON.stringify(form.state.values) !== JSON.stringify(originalValues),
     () => form.state.isSubmitting || updateMutation.isPending,
     saved,
   );
-  if (beanQuery.isPending) {
-    return (
-      <PageStatus>
-        <Loading />
-      </PageStatus>
-    );
-  }
-  if (beanQuery.isError || !beanQuery.data) {
-    return (
-      <PageStatus>
-        <div className={styles.fallback}>
-          <p>豆が見つかりませんでした。</p>
-          <Button onClick={() => void navigate("/beans")}>豆一覧へ戻る</Button>
-        </div>
-      </PageStatus>
-    );
-  }
   return (
     <div className={styles.page}>
       <div className={styles.row}>
@@ -186,5 +120,41 @@ const EditBean = () => {
       </form>
     </div>
   );
+};
+
+const EditBean = () => {
+  const { id } = useParams<{
+    id: string;
+  }>();
+  const navigate = useNavigate();
+  const beanQuery = useQuery(beanQueries.detail(id ?? ""));
+  if (!id) {
+    return (
+      <PageStatus>
+        <div className={styles.fallback}>
+          <p>豆が見つかりませんでした。</p>
+          <Button onClick={() => void navigate("/beans")}>豆一覧へ戻る</Button>
+        </div>
+      </PageStatus>
+    );
+  }
+  if (beanQuery.isPending) {
+    return (
+      <PageStatus>
+        <Loading />
+      </PageStatus>
+    );
+  }
+  if (beanQuery.isError || !beanQuery.data) {
+    return (
+      <PageStatus>
+        <div className={styles.fallback}>
+          <p>豆が見つかりませんでした。</p>
+          <Button onClick={() => void navigate("/beans")}>豆一覧へ戻る</Button>
+        </div>
+      </PageStatus>
+    );
+  }
+  return <EditBeanForm key={beanQuery.data.id} id={beanQuery.data.id} bean={beanQuery.data} />;
 };
 export default EditBean;
