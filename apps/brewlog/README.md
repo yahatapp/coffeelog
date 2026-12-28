@@ -37,7 +37,7 @@ LIFFアプリとしてローカルで動作確認を行うには、バックエ�
 Cloudflare Workersをローカルで起動します。
 
 ```bash
-wrangler dev
+pnpm run dev
 ```
 
 デフォルトでは `http://localhost:8787` で起動します。
@@ -145,9 +145,9 @@ nix develop --command pnpm audit --prod --audit-level moderate
    渡す必要はありません。
 
 ```bash
-pnpm exec wrangler secret put DATABASE_URL
-pnpm exec wrangler secret put LINE_CHANNEL_ID
-pnpm exec wrangler secret put ALLOWED_LINE_USER_IDS
+pnpm exec cf workers secrets update DATABASE_URL --worker brewlog --text "<value>"
+pnpm exec cf workers secrets update LINE_CHANNEL_ID --worker brewlog --text "<value>"
+pnpm exec cf workers secrets update ALLOWED_LINE_USER_IDS --worker brewlog --text "<value>"
 ```
 
 #### Cloudflare Account API tokenの最小権限
@@ -161,18 +161,18 @@ pnpm exec wrangler secret put ALLOWED_LINE_USER_IDS
 | Token name  | `brewlog-github-actions-deploy`など任意の名前 |
 | Permissions | **Account → Workers Scripts → Edit**          |
 
-このリポジトリの`wrangler.jsonc`はWorkers RoutesやKV、R2、D1を使用していないため、
-現在の`wrangler deploy`にZone権限や各ストレージ製品の権限は不要です。Account API tokenは
+このリポジトリの`cloudflare.config.ts`はWorkers RoutesやKV、R2、D1を使用していないため、
+現在の`cf deploy`にZone権限や各ストレージ製品の権限は不要です。Account API tokenは
 作成元アカウントに紐づきます。`Workers Scripts:Edit`はそのアカウント内のWorkerに対する
 権限であり、特定のWorker名だけには限定できません。
 
 作成したtokenを`production` Environmentの`CLOUDFLARE_API_TOKEN`へ、そのアカウントIDを
 `CLOUDFLARE_ACCOUNT_ID`へ登録します。token自体は表示時に一度だけコピーし、リポジトリや
 ログへ保存しないでください。登録後は、ローカルで環境変数を設定して次のコマンドを実行すると、
-Wranglerが`Account API Token`として認識していることを確認できます。
+`cf`が`Account API Token`として認識していることを確認できます。
 
 ```bash
-pnpm exec wrangler whoami
+pnpm exec cf auth whoami
 ```
 
 Account API tokenは個人ユーザーの所属状態に依存しないため、CI/CDのような機械アクセスに

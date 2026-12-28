@@ -18,8 +18,8 @@ Brewlog と Cafelog が使う検証専用の PostgreSQL を用意します。接
 
 1. 対象アカウントで `workers.dev` のサブドメインを設定し、`brewlog` と `cafelog` の **Domains → Worker URL → Preview** を有効にします。[Preview URL の設定](https://developers.cloudflare.com/workers/previews/custom-domains/)
 2. **Cloudflare Access（必須）** — Preview はアプリ内の LINE ログインをバイパスするため、必ず Cloudflare Access で閲覧者を制限します。Free プランは 50 ユーザーまで無料です。各 Worker の **Workers & Pages → `<Worker>` → Access → Protect this Worker behind Access → Previews only** を有効にするか、アカウント全体の **Workers & Pages → Protect all Workers → Previews only** を有効にし、許可するユーザーのみアクセスできるようポリシーを設定してください。[Cloudflare Access の設定](https://developers.cloudflare.com/workers/configuration/cloudflare-access/)
-3. Cafelog の画像用に非公開の R2 バケット `cafelog-images-preview` を用意します。名前が異なる場合は Cafelog の `wrangler.jsonc` で `previews.r2_buckets` のバケット名を合わせてください。
-4. 各 Worker の **Settings → Variables and secrets → Previews Base** に、下表の検証用 secret を登録します。Base の変更は新規 Preview から反映されます。作成済みの Preview に反映するには、対象アプリのディレクトリで `pnpm exec wrangler preview secret put <名前> --name pr-<PR 番号>` を実行します。[Previews の secret](https://developers.cloudflare.com/workers/previews/configuration/#secrets)
+3. Cafelog の画像用に非公開の R2 バケット `cafelog-images-preview` を用意します。名前が異なる場合は Cafelog の `cloudflare.config.ts` で `ctx.isPreview` 分岐の R2 バケット名を合わせてください。
+4. 各 Worker の **Settings → Variables and secrets → Previews Base** に、下表の検証用 secret を登録します。Base の変更は新規 Preview から反映されます。作成済みの Preview に反映するには、対象アプリのディレクトリで `pnpm exec cf previews deploy --preview-name pr-<PR 番号> --secrets-file <パス>` を実行するか（または `npx wrangler preview secret put <名前> --name pr-<PR 番号>`）、Dashboard から設定します。[Previews の secret](https://developers.cloudflare.com/workers/previews/configuration/#secrets)
 
 | Secret | 値 |
 | --- | --- |
@@ -27,7 +27,7 @@ Brewlog と Cafelog が使う検証専用の PostgreSQL を用意します。接
 
 `LINE_CHANNEL_ID` と `ALLOWED_LINE_USER_IDS` は Previews Base に **設定しないでください**。誤設定による本番混入を防ぐ安全策として、Preview バイパス有効時にこれらの変数が設定されていると API は HTTP 500 で停止します。
 
-Preview 用の `PREVIEW_AUTH_BYPASS` と `PREVIEW_USER_ID` は各アプリの `wrangler.jsonc` の `previews.vars` に定義済みのため、ダッシュボードでの手動登録は不要です。
+Preview 用の `PREVIEW_AUTH_BYPASS` と `PREVIEW_USER_ID` は各アプリの `cloudflare.config.ts` の `ctx.isPreview` 分岐に定義済みのため、ダッシュボードでの手動登録は不要です。
 
 ### GitHub
 
@@ -56,7 +56,7 @@ PR のコメントに出る Brewlog / Cafelog の Preview URL をブラウザで
    | `PREVIEW_DATABASE_URL` | 必須 | 検証用 PostgreSQL の接続 URL |
    | `PREVIEW_USER_ID` | 任意 | 検証用ユーザー ID（既定: `preview-user`） |
 
-   `PREVIEW_USER_ID` を変更する場合は、両アプリの `wrangler.jsonc` にある `previews.vars.PREVIEW_USER_ID` と同じ値にしてください。
+   `PREVIEW_USER_ID` を変更する場合は、両アプリの `cloudflare.config.ts` にある `ctx.isPreview` 分岐の `PREVIEW_USER_ID` と同じ値にしてください。
 
 3. Cafelog の写真を確認する場合は、[検証用 JPEG](../packages/database/db/preview-seed/images/) を R2 の `cafelog-images-preview` バケットにアップロードします。キーは `preview-seed/hot.jpg` と `preview-seed/iced.jpg` です。投入コマンドが入れ替えるのは DB のデータです。検証中にアップロードしたファイルは R2 に残り、写真付きのサンプルを削除した場合は JPEG の再アップロードが必要です。
 

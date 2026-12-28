@@ -15,9 +15,8 @@
     },
     "build": {
       "dependsOn": ["^build"],
-      "env": ["VITE_LIFF_ID", "VITE_PREVIEW_AUTH_BYPASS"],
-      "passThroughEnv": ["WRANGLER_LOG_PATH"],
-      "outputs": ["dist/**"]
+      "env": ["CLOUDFLARE_PREVIEW_BUILD", "VITE_LIFF_ID", "VITE_PREVIEW_AUTH_BYPASS"],
+      "outputs": ["dist/**", ".cloudflare/output/**"]
     },
     "guard:changes": {
       "cache": false

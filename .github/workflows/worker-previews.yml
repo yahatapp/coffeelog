@@ -64,6 +64,7 @@ jobs:
       - name: Build both apps for Web Preview
         if: steps.current.outputs.deploy == 'true'
         env:
+          CLOUDFLARE_PREVIEW_BUILD: "true"
           VITE_PREVIEW_AUTH_BYPASS: "true"
         run: |
           nix develop --command pnpm --filter brewlog build
@@ -73,6 +74,7 @@ jobs:
         id: previews
         if: steps.current.outputs.deploy == 'true'
         env:
+          CF_SEND_TELEMETRY: "false"
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: |
@@ -82,9 +84,9 @@ jobs:
           trap 'rm -rf "$output_dir"' EXIT
           for app in brewlog cafelog; do
             output_file="$output_dir/$app.json"
-            WRANGLER_OUTPUT_FILE_PATH="$output_file" nix develop --command \
-              pnpm --filter "$app" exec wrangler preview --name "$PREVIEW_NAME"
-            if ! url="$(jq -er 'select(.type == "preview") | .preview_urls[0] | strings | select(test("^https://[a-zA-Z0-9.-]+/?$"))' "$output_file")"; then
+            nix develop --command \
+              pnpm --silent --filter "$app" exec cf previews deploy --prebuilt --preview-name "$PREVIEW_NAME" > "$output_file"
+            if ! url="$(jq -er '.preview_urls[0] | strings | select(test("^https://[a-zA-Z0-9.-]+/?$"))' "$output_file")"; then
               echo "::error::No HTTPS Preview URL for $app. Enable Preview URLs in Cloudflare."
               exit 1
             fi
@@ -112,6 +114,7 @@ jobs:
       - name: Delete closed PR Previews
         if: steps.current.outputs.cleanup == 'true'
         env:
+          CF_SEND_TELEMETRY: "false"
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: |
@@ -119,9 +122,9 @@ jobs:
           : "${CLOUDFLARE_API_TOKEN:?Set CLOUDFLARE_API_TOKEN in GitHub Actions secrets}"
           status=0
           for app in brewlog cafelog; do
-            if output="$(nix develop --command pnpm --silent --filter "$app" exec wrangler preview delete --name "$PREVIEW_NAME" --skip-confirmation 2>&1)"; then
+            if output="$(nix develop --command pnpm --silent --filter "$app" exec cf previews delete "$PREVIEW_NAME" --worker "$app" --force 2>&1)"; then
               printf '%s\n' "$output"
-            elif [[ "$output" =~ \[code:\ (10007|10025|10090)\] ]]; then
+            elif [[ "$output" =~ (10007|10025|10090|404|[Nn]ot [Ff]ound) ]]; then
               echo "$app Preview already absent."
             else
               printf '%s\n' "$output" >&2

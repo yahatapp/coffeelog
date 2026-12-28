@@ -15,8 +15,8 @@
     "guard:secrets:ci": "./scripts/check-secrets-ci.sh",
     "hooks:install": "lefthook install",
     "test": "vp test",
-    "deploy": "pnpm run build && wrangler deploy",
-    "deploy:built": "wrangler deploy",
+    "deploy": "pnpm run build && cf deploy --prebuilt",
+    "deploy:built": "cf deploy --prebuilt",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "node ../../scripts/db-migrate.mjs cafelog"
   },
@@ -49,11 +49,11 @@
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
     "@vitejs/plugin-react": "catalog:",
+    "cf": "catalog:",
     "drizzle-kit": "catalog:",
     "lefthook": "catalog:",
     "typescript": "catalog:",
     "vite": "catalog:",
-    "vitest": "catalog:",
-    "wrangler": "catalog:"
+    "vitest": "catalog:"
   }
 }

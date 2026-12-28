@@ -90,7 +90,7 @@ ChromiumとLinux依存パッケージも導入し、ヘッドレス起動を確�
 1. Cloudflare Dashboard の **R2 Object Storage** を開き、請求情報の登録を求められた場合は登録します。
 2. **Create bucket** から Standard ストレージの `cafelog-images` を作成します。バケットは公開せず、カスタムドメインや `r2.dev` も有効にしません。
 3. プレビュー環境も利用する場合は、同じ手順で非公開の `cafelog-images-preview` を作成します。
-4. Workers & Pages から Cafelog Worker を開き、**Settings > Bindings > Add binding > R2 bucket** で、変数名 `CAFELOG_IMAGES` と `cafelog-images` を関連付けます。通常は `wrangler.jsonc` を含むデプロイで同じバインディングが自動設定されますが、Dashboard からデプロイ設定を管理している場合はこの操作が必要です。
+4. Workers & Pages から Cafelog Worker を開き、**Settings > Bindings > Add binding > R2 bucket** で、変数名 `CAFELOG_IMAGES` と `cafelog-images` を関連付けます。通常は `cloudflare.config.ts` を含むデプロイで同じバインディングが自動設定されますが、Dashboard からデプロイ設定を管理している場合はこの操作が必要です。
 5. Supabase にDBマイグレーションを適用してからWorkerをデプロイします。
 
 画像は認証済みWorker経由でのみ読み書きします。R2 APIトークン、公開バケット、CORS設定は不要です。
@@ -100,9 +100,9 @@ ChromiumとLinux依存パッケージも導入し、ヘッドレス起動を確�
 pnpm run deploy
 
 # シークレットの設定（初回のみ）
-wrangler secret put DATABASE_URL
-wrangler secret put LINE_CHANNEL_ID
-wrangler secret put ALLOWED_LINE_USER_IDS
+pnpm exec cf workers secrets update DATABASE_URL --worker cafelog --text "<value>"
+pnpm exec cf workers secrets update LINE_CHANNEL_ID --worker cafelog --text "<value>"
+pnpm exec cf workers secrets update ALLOWED_LINE_USER_IDS --worker cafelog --text "<value>"
 ```
 
 ## Environment Variables
