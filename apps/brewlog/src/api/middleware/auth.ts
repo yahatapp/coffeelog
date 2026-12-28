@@ -8,6 +8,22 @@ const JWKS_URL = new URL("https://api.line.me/oauth2/v2.1/certs");
 const JWKS = createRemoteJWKSet(JWKS_URL);
 
 export const authMiddleware = createMiddleware<Env>(async (c, next) => {
+  if (import.meta.env.VITE_PREVIEW_AUTH_BYPASS === "true" && c.env.PREVIEW_AUTH_BYPASS === "true") {
+    const previewUserId = c.env.PREVIEW_USER_ID?.trim();
+    const hasLineAuthConfig = Boolean(
+      c.env.LINE_CHANNEL_ID?.trim() || c.env.ALLOWED_LINE_USER_IDS?.trim(),
+    );
+    if (!previewUserId || hasLineAuthConfig) {
+      console.error("Invalid preview auth bypass configuration");
+      throw new HTTPException(500, {
+        message: "Internal Server Error: Invalid preview auth configuration",
+      });
+    }
+    c.set("lineUserId", previewUserId);
+    await next();
+    return;
+  }
+
   const authHeader = c.req.header("Authorization");
 
   if (!authHeader || !authHeader.startsWith("Bearer ")) {
@@ -17,10 +33,15 @@ export const authMiddleware = createMiddleware<Env>(async (c, next) => {
   const idToken = authHeader.split(" ")[1];
 
   try {
+    const lineChannelId = c.env.LINE_CHANNEL_ID?.trim();
+    if (!lineChannelId) {
+      throw new HTTPException(500, { message: "Internal Server Error: Missing configuration" });
+    }
+
     // 1. 署名とペイロードの検証
     const { payload } = await jwtVerify(idToken, JWKS, {
       issuer: "https://access.line.me",
-      audience: c.env.LINE_CHANNEL_ID,
+      audience: lineChannelId,
     });
 
     const sub = payload.sub;

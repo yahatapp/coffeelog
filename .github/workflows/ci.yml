@@ -14,6 +14,9 @@ concurrency:
   group: ci-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
+env:
+  pnpm_config_store_dir: /home/runner/.pnpm-store
+
 jobs:
   VerifyPortable:
     if: github.event_name == 'push' || github.event.pull_request.draft == false
@@ -33,10 +36,72 @@ jobs:
           test "$(node --version)" = "v$(cat .node-version)"
           test "$(pnpm exec node --version)" = "v$(cat .node-version)"
 
-  Verify:
+  Changes:
     if: github.event_name == 'push' || github.event.pull_request.draft == false
+    name: Detect UI changes
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 5
+    outputs:
+      run_ui: ${{ steps.detect.outputs.run_ui }}
+    steps:
+      - name: Check out repository
+        if: github.event_name == 'pull_request'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Detect whether UI tests are affected
+        id: detect
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          if [[ "$EVENT_NAME" == "push" ]]; then
+            echo "run_ui=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          if ! files="$(git diff --name-only "$BASE_SHA" "$HEAD_SHA")"; then
+            echo "run_ui=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          if [[ -z "$files" ]]; then
+            echo "run_ui=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          run_ui=false
+          while IFS= read -r file; do
+            [[ -z "$file" ]] && continue
+            if [[ "$file" =~ ^(package\.json|pnpm-lock\.yaml|pnpm-workspace\.yaml|flake\.nix|flake\.lock|\.node-version|\.github/workflows/ci\.yml)$ ]]; then
+              run_ui=true
+              break
+            fi
+            if [[ "$file" =~ ^(packages/(ui|analytics|coffee-reference)/|scripts/ui/) ]]; then
+              run_ui=true
+              break
+            fi
+            if [[ "$file" =~ ^packages/database/(package\.json|src/) && ! "$file" =~ \.test\.[jt]sx?$ ]]; then
+              run_ui=true
+              break
+            fi
+            if [[ "$file" =~ ^apps/(brewlog|cafelog)/(index\.html|vite\.config\.ts|tsconfig\.json|package\.json|public/|src/) ]]; then
+              if [[ ! "$file" =~ ^apps/(brewlog|cafelog)/src/api/ && ! "$file" =~ \.test\.[jt]sx?$ ]]; then
+                run_ui=true
+                break
+              fi
+            fi
+          done <<< "$files"
+
+          echo "run_ui=$run_ui" >> "$GITHUB_OUTPUT"
+
+  Checks:
+    if: github.event_name == 'push' || github.event.pull_request.draft == false
+    name: Checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -49,8 +114,18 @@ jobs:
       - name: Cache Nix store
         uses: DeterminateSystems/magic-nix-cache-action@84c0677f58dcedf3b91f8223ce36a9ea5b3c84b7 # v15
 
+      - name: Cache pnpm store
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: /home/runner/.pnpm-store
+          key: pnpm-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
+          restore-keys: pnpm-${{ runner.os }}-
+
       - name: Install dependencies
         run: nix develop --command pnpm install --frozen-lockfile
+
+      - name: Audit production dependencies
+        run: nix develop --command pnpm audit --prod --audit-level moderate
 
       - name: Verify secret scanner
         run: nix develop --command pnpm run guard:betterleaks-canary
@@ -60,11 +135,6 @@ jobs:
           BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
         run: nix develop --command pnpm run guard:secrets:ci -- "$BASE_SHA" "$HEAD_SHA"
-
-      - name: Check, test, and build affected packages
-        env:
-          TURBO_SCM_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
-        run: nix develop --command pnpm turbo run check test build --affected
 
       # These checks also run for guide-only changes, independent of --affected.
       - name: Check design system and guide contracts
@@ -76,17 +146,71 @@ jobs:
       - name: Test deployment access checks
         run: nix develop --command pnpm test:deploy
 
-      - name: Install UI test browser
-        run: nix develop --command pnpm --filter brewlog browser:install:with-deps
+      - name: Check, test, and build affected packages
+        env:
+          TURBO_SCM_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: nix develop --command pnpm turbo run check test build --affected
 
-      - name: Verify both themes and application workflows
+  UI:
+    needs: [Changes]
+    if: needs.Changes.outputs.run_ui == 'true'
+    name: UI (${{ matrix.app }} ${{ matrix.width }}px)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        app: [brewlog, cafelog]
+        width: [320, 390]
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install Nix
+        uses: DeterminateSystems/nix-installer-action@3138316df39ed29be04236d7ffc686fa525866aa # v23
+
+      - name: Cache Nix store
+        uses: DeterminateSystems/magic-nix-cache-action@84c0677f58dcedf3b91f8223ce36a9ea5b3c84b7 # v15
+
+      - name: Cache pnpm store
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: /home/runner/.pnpm-store
+          key: pnpm-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
+          restore-keys: pnpm-${{ runner.os }}-
+
+      - name: Install dependencies
+        run: nix develop --command pnpm install --frozen-lockfile
+
+      - name: Cache Playwright browsers
+        id: playwright-cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
+          restore-keys: playwright-${{ runner.os }}-
+
+      - name: Install UI test browser
+        env:
+          PLAYWRIGHT_CACHE_HIT: ${{ steps.playwright-cache.outputs.cache-hit }}
+        run: |
+          if [[ "$PLAYWRIGHT_CACHE_HIT" == "true" ]]; then
+            nix develop --command pnpm --filter brewlog exec playwright install-deps chromium
+          else
+            nix develop --command pnpm --filter brewlog browser:install:with-deps
+          fi
+
+      - name: Verify ${{ matrix.app }} (${{ matrix.width }}px)
+        env:
+          UI_APP: ${{ matrix.app }}
+          UI_WIDTH: ${{ matrix.width }}
         run: nix develop --command pnpm test:ui
 
       - name: Upload UI results and visual comparison
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: design-system-ui
+          name: design-system-ui-${{ matrix.app }}-${{ matrix.width }}
           path: |
             test-results/ui/
             docs/design-system/evidence/reference/
@@ -94,5 +218,33 @@ jobs:
           retention-days: 7
           if-no-files-found: warn
 
-      - name: Audit production dependencies
-        run: nix develop --command pnpm audit --prod --audit-level moderate
+  Verify:
+    needs: [Changes, Checks, UI]
+    if: always() && (github.event_name == 'push' || github.event.pull_request.draft == false)
+    name: Verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check job results
+        env:
+          CHANGES_RESULT: ${{ needs.Changes.result }}
+          RUN_UI: ${{ needs.Changes.outputs.run_ui }}
+          CHECKS_RESULT: ${{ needs.Checks.result }}
+          UI_RESULT: ${{ needs.UI.result }}
+        run: |
+          echo "Changes: $CHANGES_RESULT (run_ui=$RUN_UI)"
+          echo "Checks: $CHECKS_RESULT"
+          echo "UI: $UI_RESULT"
+          if [[ "$CHANGES_RESULT" != "success" ]]; then
+            exit 1
+          fi
+          if [[ "$CHECKS_RESULT" != "success" ]]; then
+            exit 1
+          fi
+          if [[ "$RUN_UI" == "false" ]]; then
+            if [[ "$UI_RESULT" != "skipped" && "$UI_RESULT" != "success" ]]; then
+              exit 1
+            fi
+          elif [[ "$UI_RESULT" != "success" ]]; then
+            exit 1
+          fi

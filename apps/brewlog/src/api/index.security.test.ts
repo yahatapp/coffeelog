@@ -1,12 +1,19 @@
+import { Hono } from "hono";
 import { describe, expect, it, vi } from "vitest";
 import app from "./index";
+import { authMiddleware } from "./middleware/auth";
 import type { Env } from "./types";
 
-const bindings: Env["Bindings"] = {
+const bindings = {
   DATABASE_URL: "postgres://guardrail.invalid/brewlog",
   LINE_CHANNEL_ID: "guardrail-channel-id",
   ALLOWED_LINE_USER_IDS: "guardrail-user-id",
-};
+} satisfies Env["Bindings"];
+
+const createAuthTestApp = () =>
+  new Hono<Env>()
+    .use("/*", authMiddleware)
+    .get("/ok", (c) => c.json({ lineUserId: c.get("lineUserId") }));
 
 const concretePath = (path: string) =>
   path.replaceAll(/:[^/]+/g, "00000000-0000-4000-8000-000000000000");
@@ -49,6 +56,98 @@ describe("API authentication boundary", () => {
       expect(body).toBe("Unauthorized: Invalid ID Token");
     } finally {
       consoleError.mockRestore();
+    }
+  });
+
+  it("ignores runtime preview bypass vars when build flag is not enabled", async () => {
+    for (const extra of [
+      bindings,
+      { DATABASE_URL: bindings.DATABASE_URL },
+    ] satisfies Env["Bindings"][]) {
+      const response = await app.request(
+        "/api/beans",
+        {},
+        {
+          ...extra,
+          PREVIEW_AUTH_BYPASS: "true",
+          PREVIEW_USER_ID: "preview-user",
+        },
+      );
+      expect(response.status).toBe(401);
+    }
+  });
+
+  it("fails closed when preview bypass is enabled alongside LINE auth config", async () => {
+    const consoleError = vi.spyOn(console, "error").mockImplementation(() => undefined);
+    vi.stubEnv("VITE_PREVIEW_AUTH_BYPASS", "true");
+    try {
+      for (const lineConfig of [
+        { LINE_CHANNEL_ID: "guardrail-channel-id" },
+        { ALLOWED_LINE_USER_IDS: "guardrail-user-id" },
+        {
+          LINE_CHANNEL_ID: "guardrail-channel-id",
+          ALLOWED_LINE_USER_IDS: "guardrail-user-id",
+        },
+      ]) {
+        const response = await createAuthTestApp().request(
+          "/ok",
+          {},
+          {
+            DATABASE_URL: bindings.DATABASE_URL,
+            PREVIEW_AUTH_BYPASS: "true",
+            PREVIEW_USER_ID: "preview-user",
+            ...lineConfig,
+          },
+        );
+        const body = await response.text();
+        expect(response.status).toBe(500);
+        expect(body).not.toContain("guardrail-channel-id");
+        expect(body).not.toContain("guardrail-user-id");
+      }
+    } finally {
+      vi.unstubAllEnvs();
+      consoleError.mockRestore();
+    }
+  });
+
+  it("fails closed when preview bypass is enabled without a valid PREVIEW_USER_ID", async () => {
+    const consoleError = vi.spyOn(console, "error").mockImplementation(() => undefined);
+    vi.stubEnv("VITE_PREVIEW_AUTH_BYPASS", "true");
+    try {
+      for (const previewUserId of [undefined, "", "   "]) {
+        const response = await createAuthTestApp().request(
+          "/ok",
+          {},
+          {
+            DATABASE_URL: bindings.DATABASE_URL,
+            PREVIEW_AUTH_BYPASS: "true",
+            PREVIEW_USER_ID: previewUserId,
+          },
+        );
+        expect(response.status).toBe(500);
+      }
+    } finally {
+      vi.unstubAllEnvs();
+      consoleError.mockRestore();
+    }
+  });
+
+  it("sets lineUserId when all preview bypass guards are satisfied", async () => {
+    vi.stubEnv("VITE_PREVIEW_AUTH_BYPASS", "true");
+    try {
+      const response = await createAuthTestApp().request(
+        "/ok",
+        {},
+        {
+          DATABASE_URL: bindings.DATABASE_URL,
+          PREVIEW_AUTH_BYPASS: "true",
+          PREVIEW_USER_ID: "preview-user",
+        },
+      );
+      expect(response.status).toBe(200);
+      await expect(response.json()).resolves.toEqual({ lineUserId: "preview-user" });
+    } finally {
+      vi.unstubAllEnvs();
     }
   });
 });

@@ -20,6 +20,8 @@ class BackendInitError extends Error {
   }
 }
 
+const PREVIEW_DISPLAY_NAME = "検証ユーザー";
+
 // モジュールレベルで初期化Promiseを管理して、React 18の二重初期化を防ぐ
 let liffInitPromise: Promise<void> | null = null;
 let backendInitPromise: Promise<BackendProfile> | null = null;
@@ -70,6 +72,50 @@ export const LiffProvider = ({ children }: { children: ReactNode }) => {
   useEffect(() => {
     const initLiff = async () => {
       try {
+        if (import.meta.env.VITE_PREVIEW_AUTH_BYPASS === "true") {
+          setApiToken(null);
+          if (!backendInitPromise) {
+            backendInitPromise = (async () => {
+              const res = await api.api.auth.init.$post({
+                json: {
+                  displayName: PREVIEW_DISPLAY_NAME,
+                  avatarUrl: null,
+                },
+              });
+              if (!res.ok) {
+                const errorText = await res.text();
+                throw new BackendInitError(res.status, errorText);
+              }
+              const data = await res.json();
+              return data.profile as BackendProfile;
+            })();
+          }
+
+          try {
+            const profileData = await backendInitPromise;
+            setIsLoggedIn(true);
+            setBackendProfile(profileData);
+            setProfile({
+              userId: profileData.lineUserId,
+              displayName: profileData.displayName,
+              pictureUrl: profileData.avatarUrl ?? undefined,
+            });
+          } catch (err: unknown) {
+            backendInitPromise = null; // Allow retry on failure
+            console.error("Backend init failed", err);
+            if (err instanceof BackendInitError && err.status === 401) {
+              setError("セッションの有効期限が切れました。もう一度ログインしてください。");
+            } else if (err instanceof BackendInitError && err.status === 403) {
+              setError(
+                "アクセス権限がありません。許可されたLINEアカウントでログインしてください。",
+              );
+            } else {
+              setError("セッションの初期化に失敗しました。通信状況を確認し、再度お試しください。");
+            }
+          }
+          return;
+        }
+
         const liffId = import.meta.env.VITE_LIFF_ID || "";
 
         // すでに実行中の初期化処理があればそれを待つ

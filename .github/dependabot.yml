@@ -18,6 +18,11 @@ updates:
       development-dependencies:
         dependency-type: development
         update-types: [minor, patch]
+    ignore:
+      # Vite+ requires vite-plus and the pnpm catalog vite alias
+      # (@voidzero-dev/vite-plus-core) to be updated together via `vp migrate`.
+      - dependency-name: "vite-plus"
+      - dependency-name: "@voidzero-dev/vite-plus-core"
 
   - package-ecosystem: github-actions
     directory: /
