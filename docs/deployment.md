@@ -26,10 +26,10 @@ main の `b2c2862` では、両アプリともビルド・テスト・依存監�
 
 ## トークンの更新
 
-CI はローカルの `wrangler login` を使わず、各 GitHub Environment の Secret で認証する。[Cloudflare の CI 認証手順](https://developers.cloudflare.com/workers/ci-cd/external-cicd/github-actions/)も参照する。
+CI はローカルの `cf auth login` を使わず、各 GitHub Environment の Secret で認証する。[Cloudflare の CI 認証手順](https://developers.cloudflare.com/cf/ci/)も参照する。
 
 1. Cloudflare でデプロイ用 API トークンの状態・期限・対象アカウント・権限を確認する。必要なら再発行する。
-2. 対象 Worker の公開に必要な権限を確認する。[Workers の権限](https://developers.cloudflare.com/workers/authorization/workers/#wrangler)に加え、Cafelog の `CAFELOG_IMAGES` は R2 を使うため、binding に必要な権限も確認する。
+2. 対象 Worker の公開に必要な権限を確認する。[Workers の権限](https://developers.cloudflare.com/workers/authorization/workers/)に加え、Cafelog の `CAFELOG_IMAGES` は R2 を使うため、binding に必要な権限も確認する。
 3. GitHub の [production-brewlog](https://github.com/yahatapp/coffeelog/settings/environments) と [production-cafelog](https://github.com/yahatapp/coffeelog/settings/environments) で、それぞれ `CLOUDFLARE_API_TOKEN` を更新する。`CLOUDFLARE_ACCOUNT_ID` がトークンの対象アカウントと一致することも確認する。
 
 - トークンの値は Secret の入力欄に直接設定する。リポジトリ、PR、チャット、ログには書かない。
@@ -39,7 +39,7 @@ CI はローカルの `wrangler login` を使わず、各 GitHub Environment の
 ## 再実行
 
 1. Actions の `Deploy Brewlog` と `Deploy Cafelog` を main で実行する。Secret だけを更新した場合は、両ワークフローの `Run workflow` から起動できる。
-2. アクセス確認、DB マイグレーション、Wrangler 公開がすべて成功したことを確認する。
+2. アクセス確認、DB マイグレーション、`cf deploy --prebuilt` がすべて成功したことを確認する。
 3. Cloudflare で新バージョンの公開とトラフィック100%を確認する。アプリの初期表示と操作も確認する。
 
 - レート制限が続く場合は API 利用量と制限の解除を確認してから再実行する。

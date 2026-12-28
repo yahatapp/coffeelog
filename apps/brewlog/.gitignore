@@ -48,3 +48,7 @@ Thumbs.db
 
 # antigravity
 .antigravitycli/
+
+.dev.vars*
+!.dev.vars.example
+.cloudflare/

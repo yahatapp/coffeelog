@@ -6,6 +6,7 @@ pnpm-debug.log*
 # Build and test artifacts
 dist/
 dist-ssr/
+.cloudflare/
 .wrangler/
 .turbo/
 playwright-report/
