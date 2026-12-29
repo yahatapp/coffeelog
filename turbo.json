@@ -15,17 +15,14 @@
     },
     "build": {
       "dependsOn": ["^build"],
-      "env": ["CLOUDFLARE_PREVIEW_BUILD", "VITE_LIFF_ID", "VITE_PREVIEW_AUTH_BYPASS"],
+      "env": [
+        "CLOUDFLARE_PREVIEW_BUILD",
+        "VITE_LINE_MINI_APP_LIFF_ID",
+        "VITE_GA4_MEASUREMENT_ID",
+        "VITE_CLARITY_PROJECT_ID",
+        "VITE_PREVIEW_AUTH_BYPASS"
+      ],
       "outputs": ["dist/**", ".cloudflare/output/**"]
-    },
-    "guard:changes": {
-      "cache": false
-    },
-    "guard:betterleaks-canary": {
-      "cache": false
-    },
-    "guard:secrets:ci": {
-      "cache": false
     },
     "deploy": {
       "dependsOn": ["build"],

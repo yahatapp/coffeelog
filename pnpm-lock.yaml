@@ -273,8 +273,6 @@ overrides:
   '@esbuild-kit/core-utils>esbuild': 0.25.12
   vitest@*: 5.1.0
 
-packageExtensionsChecksum: sha256-9TshY3AV+X+qboMem9HaNEUrntyojan5y2MZbyonHtc=
-
 importers:
 
   .:
@@ -400,9 +398,6 @@ importers:
       drizzle-kit:
         specifier: 'catalog:'
         version: 0.31.11
-      lefthook:
-        specifier: 'catalog:'
-        version: 2.3.3
       typescript:
         specifier: 'catalog:'
         version: 7.1.2
@@ -500,9 +495,6 @@ importers:
       drizzle-kit:
         specifier: 'catalog:'
         version: 0.31.11
-      lefthook:
-        specifier: 'catalog:'
-        version: 2.3.3
       typescript:
         specifier: 'catalog:'
         version: 7.1.2

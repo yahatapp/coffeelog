@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from "react";
-import { useLiff } from "@/hooks/useLiff";
+import { useLineMiniApp } from "@/hooks/useLineMiniApp";
 import { Link } from "react-router-dom";
 import {
   Button,
@@ -16,7 +16,7 @@ import { analytics } from "@/lib/analytics";
 import styles from "./content.module.css";
 
 const SettingsPage = () => {
-  const { profile, relogin } = useLiff();
+  const { profile, relogin } = useLineMiniApp();
   const analyticsConsent = useSyncExternalStore(analytics.subscribe, analytics.getConsent);
   const isAnalyticsEnabled = analyticsConsent === "enabled";
 

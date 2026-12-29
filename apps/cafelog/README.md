@@ -1,15 +1,15 @@
 # Cafelog ☕
 
-カフェで飲んだコーヒーの評価を記録する LINE LIFF App。
+カフェで飲んだコーヒーの評価を記録する LINEミニアプリ（未認証）。
 
 ## Tech Stack
 
 | Layer               | Technology                                                         |
 | ------------------- | ------------------------------------------------------------------ |
-| **Frontend**        | React 19 + Vite 8 + TailwindCSS v4                                 |
+| **Frontend**        | React 19 + Vite 8 + `@yahatapp/ui` (CSS Modules / Base UI)         |
 | **Backend**         | Hono (Cloudflare Workers)                                          |
 | **Database**        | Drizzle ORM + postgres.js → Supabase PostgreSQL (`cafelog` schema) |
-| **Auth**            | LINE LIFF ID Token → jose (JWKS) + Allowlist                       |
+| **Auth**            | LINEミニアプリ ID Token → jose (JWKS) + Allowlist                  |
 | **API Client**      | Hono RPC (`hc`) for E2E type safety                                |
 | **Package Manager** | pnpm                                                               |
 | **Dev Environment** | Nix (flake.nix) + direnv                                           |
@@ -17,7 +17,7 @@
 ## Architecture
 
 ```
-LINE LIFF (React + Vite)
+LINEミニアプリ (@line/liff, React + Vite)
     ↕ Hono RPC (E2E Type Safe)
 Cloudflare Workers (Hono API)
     ↕ Drizzle ORM
@@ -27,37 +27,37 @@ Supabase PostgreSQL (cafelog schema)
 ## Relation to Brewlog
 
 - **同じ Supabase DB** を使用（`cafelog` スキーマで分離）
-- **同じ LINE プロバイダ**（別チャネル・別LIFF App）
+- **同じ LINE プロバイダ**（別LINEミニアプリチャネル）
 - **別の Cloudflare Worker**（`cafelog`）
 
 ## Getting Started
 
 ### Prerequisites
 
-- Nix + direnv（Node.js、pnpm、Betterleaksを`flake.nix`から提供）
+- Nix + direnv（Node.js、pnpm、Betterleaksをルートの`flake.nix`から提供）
 - Supabase PostgreSQL DB（Brewlogと共有）
-- LINE Developers アカウント（新規チャネル作成済み）
+- LINE Developers アカウント（LINEミニアプリチャネル作成済み）
 
 ### Setup
 
 ```bash
-# 1. Nix 開発環境を有効化
+# 1. リポジトリルートで Nix 開発環境を有効化
 direnv allow
 
 # 2. 依存関係のインストール（固定されたVite+を含む）
-pnpm install
+pnpm install --frozen-lockfile
 pnpm run hooks:install
 
 # 3. 環境変数の設定
-cp .env.example .env
-# .env, .env.development, .dev.vars を編集
+cp apps/cafelog/.env.example apps/cafelog/.env
+# apps/cafelog/.env, .env.development, .dev.vars を編集（開発用内部チャネルの値を設定）
 
 # 4. DB スキーマ作成 & マイグレーション
-pnpm run db:generate
-pnpm run db:migrate
+pnpm --filter cafelog db:generate
+pnpm --filter cafelog db:migrate
 
 # 5. 開発サーバー起動
-pnpm run dev
+pnpm --filter cafelog dev
 ```
 
 ### Security checks
@@ -65,7 +65,7 @@ pnpm run dev
 commit 時には、Betterleaksでstaged差分だけを対象に秘密情報を検査し、あわせて秘密鍵、
 500 KiB 超のファイル、format/lint/type エラーを検査します。Pull RequestのCIではbaseから
 headまでの全コミットを検査するため、PR内で追加後に削除された秘密も検出しますが、既存履歴
-全体は走査しません。CI と同じ主要チェックは手動でも実行できます。
+全体は走査しません。CI と同じ主要チェックはリポジトリルートから手動でも実行できます。
 
 ```bash
 pnpm run guard:changes
@@ -80,8 +80,8 @@ pnpm audit --prod --audit-level moderate
 Codex Cloudの`.codex/setup.sh`も同じ`flake.nix`内でセットアップを実行し、評価済みの
 dev shell環境を後続のエージェントシェルへ引き継ぎます。セットアップ時にはPlaywrightの
 ChromiumとLinux依存パッケージも導入し、ヘッドレス起動を確認します。Chromiumだけを手動で
-再導入する場合は`pnpm run browser:install`、Linux依存パッケージも含める場合は
-`pnpm run browser:install:with-deps`を実行してください。
+再導入する場合は`pnpm --filter cafelog browser:install`、Linux依存パッケージも含める場合は
+`pnpm --filter cafelog browser:install:with-deps`を実行してください。
 
 ### Deploy
 
@@ -97,11 +97,11 @@ ChromiumとLinux依存パッケージも導入し、ヘッドレス起動を確�
 
 ```bash
 # Cloudflare Workers にデプロイ
-pnpm run deploy
+pnpm --filter cafelog deploy
 
-# シークレットの設定（初回のみ）
+# シークレットの設定（本番用内部チャネルの値を設定）
 pnpm exec cf workers secrets update DATABASE_URL --worker cafelog --text "<value>"
-pnpm exec cf workers secrets update LINE_CHANNEL_ID --worker cafelog --text "<value>"
+pnpm exec cf workers secrets update LINE_MINI_APP_CHANNEL_ID --worker cafelog --text "<value>"
 pnpm exec cf workers secrets update ALLOWED_LINE_USER_IDS --worker cafelog --text "<value>"
 ```
 

@@ -1,0 +1,4 @@
+title = "Coffeelog Gitleaks configuration"
+
+[extend]
+useDefault = true

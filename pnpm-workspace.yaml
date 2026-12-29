@@ -12,15 +12,6 @@ allowBuilds:
   sharp: true
   workerd: true
 
-packageExtensions:
-  # LIFF 2.31.2 omits these runtime imports from its published manifests.
-  "@liff/extensions@2.31.2":
-    dependencies:
-      "@liff/use": 2.31.2
-  "@liff/iap@2.31.2":
-    dependencies:
-      "@liff/server-api": 2.31.2
-
 overrides:
   # Keep transitive Node types aligned with the Node.js 26 runtime in flake.nix.
   "@types/node": 26.6.6

@@ -75,7 +75,7 @@ jobs:
           run_ui=false
           while IFS= read -r file; do
             [[ -z "$file" ]] && continue
-            if [[ "$file" =~ ^(package\.json|pnpm-lock\.yaml|pnpm-workspace\.yaml|flake\.nix|flake\.lock|\.node-version|\.github/workflows/ci\.yml)$ ]]; then
+            if [[ "$file" =~ ^(package\.json|pnpm-lock\.yaml|pnpm-workspace\.yaml|tsconfig\.base\.json|flake\.nix|flake\.lock|\.node-version|\.github/workflows/ci\.yml)$ ]]; then
               run_ui=true
               break
             fi

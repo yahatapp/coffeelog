@@ -15,12 +15,12 @@ import {
   formatDisplayDate,
 } from "@yahatapp/ui";
 import { OriginFlag } from "@/components/OriginFlag";
-import { useLiff } from "@/hooks/useLiff";
+import { useLineMiniApp } from "@/hooks/useLineMiniApp";
 import { cafelogQueries } from "@/lib/queries";
 import styles from "./content.module.css";
 
 const HomePage = () => {
-  const { profile } = useLiff();
+  const { profile } = useLineMiniApp();
   const logsQuery = useQuery({
     ...cafelogQueries.logs(),
     select: (logs) => logs.slice(0, 4),

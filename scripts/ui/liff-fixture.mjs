@@ -12,6 +12,11 @@ const liff = {
     pictureUrl: "https://example.com/avatar.svg",
   }),
   getIDToken: () => "fixture-token",
+  getDecodedIDToken: () => ({
+    sub: "fixture-user",
+    name: "確認用ユーザー",
+    picture: "https://example.com/avatar.svg",
+  }),
   login: () => {
     globalThis.__uiLoginCount = (globalThis.__uiLoginCount ?? 0) + 1;
   },

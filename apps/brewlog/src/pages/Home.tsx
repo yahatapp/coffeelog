@@ -12,12 +12,12 @@ import {
 import styles from "./content.module.css";
 import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
-import { useLiff } from "../hooks/useLiff";
+import { useLineMiniApp } from "../hooks/useLineMiniApp";
 import { logQueries, type BrewLog } from "@/lib/queries";
 import { CoffeeBeansIcon } from "../components/ui/CoffeeBeansIcon";
 import { Card, CardContent } from "../components/ui/card";
 const Home = () => {
-  const { profile } = useLiff();
+  const { profile } = useLineMiniApp();
   const logsQuery = useQuery({
     ...logQueries.all(),
     select: (logs): BrewLog[] => logs.slice(0, 3),

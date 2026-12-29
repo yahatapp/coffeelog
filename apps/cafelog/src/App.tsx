@@ -16,7 +16,7 @@ import {
   useLocation,
   type RouteObject,
 } from "react-router-dom";
-import { LiffProvider, useLiff } from "./hooks/useLiff";
+import { LineMiniAppProvider, useLineMiniApp } from "./hooks/useLineMiniApp";
 import { analytics } from "./lib/analytics";
 
 // Pages
@@ -108,12 +108,12 @@ const routes: RouteObject[] = [
   },
 ];
 
-// LIFF can update the address during initialization. Read it after authentication.
+// LINE MINI App (LIFF) can update the address during initialization. Read it after authentication.
 let router: ReturnType<typeof createBrowserRouter> | undefined;
 const getRouter = () => (router ??= createBrowserRouter(routes));
 
 const AppContent = () => {
-  const { isLoading, error, relogin } = useLiff();
+  const { isLoading, error, relogin } = useLineMiniApp();
 
   if (isLoading) return <SessionState status="loading" />;
   if (error)
@@ -130,9 +130,9 @@ const AppContent = () => {
 
 function App() {
   return (
-    <LiffProvider>
+    <LineMiniAppProvider>
       <AppContent />
-    </LiffProvider>
+    </LineMiniAppProvider>
   );
 }
 

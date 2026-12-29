@@ -6,7 +6,7 @@ import type { Env } from "./types";
 
 const bindings = {
   DATABASE_URL: "postgres://guardrail.invalid/brewlog",
-  LINE_CHANNEL_ID: "guardrail-channel-id",
+  LINE_MINI_APP_CHANNEL_ID: "guardrail-channel-id",
   ALLOWED_LINE_USER_IDS: "guardrail-user-id",
 } satisfies Env["Bindings"];
 
@@ -36,7 +36,7 @@ describe("API authentication boundary", () => {
 
       expect(response.status).toBe(401);
       expect(body).not.toContain(bindings.DATABASE_URL);
-      expect(body).not.toContain(bindings.LINE_CHANNEL_ID);
+      expect(body).not.toContain(bindings.LINE_MINI_APP_CHANNEL_ID);
       expect(body).not.toContain(bindings.ALLOWED_LINE_USER_IDS);
     });
   }
@@ -82,10 +82,10 @@ describe("API authentication boundary", () => {
     vi.stubEnv("VITE_PREVIEW_AUTH_BYPASS", "true");
     try {
       for (const lineConfig of [
-        { LINE_CHANNEL_ID: "guardrail-channel-id" },
+        { LINE_MINI_APP_CHANNEL_ID: "guardrail-channel-id" },
         { ALLOWED_LINE_USER_IDS: "guardrail-user-id" },
         {
-          LINE_CHANNEL_ID: "guardrail-channel-id",
+          LINE_MINI_APP_CHANNEL_ID: "guardrail-channel-id",
           ALLOWED_LINE_USER_IDS: "guardrail-user-id",
         },
       ]) {

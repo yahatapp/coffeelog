@@ -10,10 +10,6 @@
     "browser:install:with-deps": "playwright install --with-deps chromium",
     "check": "vp check",
     "check:fix": "vp check --fix",
-    "guard:changes": "./scripts/guard-changes.sh",
-    "guard:betterleaks-canary": "./scripts/check-betterleaks-canary.sh",
-    "guard:secrets:ci": "./scripts/check-secrets-ci.sh",
-    "hooks:install": "lefthook install",
     "test": "vp test",
     "deploy": "pnpm run build && cf deploy --prebuilt",
     "deploy:built": "cf deploy --prebuilt",
@@ -51,7 +47,6 @@
     "@vitejs/plugin-react": "catalog:",
     "cf": "catalog:",
     "drizzle-kit": "catalog:",
-    "lefthook": "catalog:",
     "typescript": "catalog:",
     "vite": "catalog:",
     "vitest": "catalog:"

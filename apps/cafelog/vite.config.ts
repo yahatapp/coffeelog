@@ -17,9 +17,6 @@ export default defineConfig(({ mode }) => {
     : [];
 
   return {
-    staged: {
-      "*": "vp check --fix",
-    },
     lint: {
       categories: {
         correctness: "error",
