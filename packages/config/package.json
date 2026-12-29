@@ -11,15 +11,13 @@
     "check": "tsc --noEmit",
     "build": "tsc --noEmit"
   },
-  "dependencies": {
+  "devDependencies": {
     "@cloudflare/vite-plugin": "catalog:",
+    "@types/node": "26.6.6",
     "@vitejs/plugin-react": "catalog:",
     "cf": "catalog:",
-    "vite": "catalog:"
-  },
-  "devDependencies": {
-    "@types/node": "26.6.6",
     "typescript": "catalog:",
+    "vite": "catalog:",
     "vitest": "catalog:"
   }
 }
