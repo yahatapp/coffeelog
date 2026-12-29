@@ -8,26 +8,36 @@ import {
 } from "@yahatapp/ui";
 import styles from "../form-page.module.css";
 import { mutationNotices } from "@/lib/mutationNotices";
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { useForm } from "@tanstack/react-form";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { beanCreateSchema } from "@/contracts";
-import { beanQueries, mutations, queryKeys } from "@/lib/queries";
-import { getTodayJSTString, toBeanCreateInput, type BeanFormValues } from "@/lib/form-values";
+import { beanQueries, mutations, queryKeys, type BeanResponse } from "@/lib/queries";
+import { createBeanFormValues, toBeanCreateInput, type BeanFormValues } from "@/lib/form-values";
 import { BeanFields } from "@/components/forms/BeanFields";
 import { Button } from "@/components/ui/button";
 import { analytics } from "@/lib/analytics";
-const AddBean = () => {
+
+type AddBeanFormProps = {
+  parentBeanId: string | null;
+  parentBean?: BeanResponse;
+  refetchError: boolean;
+  onRetryRefetch: () => void;
+};
+
+const AddBeanForm = ({
+  parentBeanId,
+  parentBean,
+  refetchError,
+  onRetryRefetch,
+}: AddBeanFormProps) => {
   const goBack = useAppBack("/beans");
   const navigate = useNavigate();
-  const [searchParams] = useSearchParams();
   const queryClient = useQueryClient();
-  const parentBeanId = searchParams.get("parentBeanId");
   const isVersionMode = Boolean(parentBeanId);
-  const parentQuery = useQuery(beanQueries.detail(parentBeanId ?? ""));
   const saved = useRef(false);
-  const initializedParentId = useRef<string | null>(null);
+  const [originalValues] = useState<BeanFormValues>(() => createBeanFormValues(parentBean));
   const createMutation = useMutation({
     meta: mutationNotices.createBean,
     mutationFn: (values: BeanFormValues) => {
@@ -52,80 +62,17 @@ const AddBean = () => {
       void navigate("/beans");
     },
   });
-  const [defaultValues] = useState<BeanFormValues>(() => {
-    const today = getTodayJSTString();
-    return {
-      name: "",
-      coffeeType: "regular",
-      origin: "",
-      region: "",
-      variety: "",
-      farm: "",
-      producer: "",
-      purchaseStore: "",
-      storeId: "",
-      storeName: "",
-      storePrefecture: "",
-      storeLinks: [""],
-      roastLevel: 3,
-      roastDate: "",
-      purchaseDate: today,
-      processMethod: "",
-      note: "",
-      version: today.replace(/-/g, "."),
-      isArchived: false,
-    };
-  });
-  const initialValues = useRef(defaultValues);
   const form = useForm({
-    defaultValues,
+    defaultValues: originalValues,
     onSubmit: async ({ value }) => {
       await createMutation.mutateAsync(value);
     },
   });
-  useEffect(() => {
-    if (!isVersionMode || !parentQuery.data) return;
-    if (initializedParentId.current === parentQuery.data.id) return;
-    initializedParentId.current = parentQuery.data.id;
-    const populatedValues: BeanFormValues = {
-      ...defaultValues,
-      name: parentQuery.data.name,
-      coffeeType: parentQuery.data.coffeeType,
-      origin: parentQuery.data.origin ?? "",
-      region: parentQuery.data.region ?? "",
-      variety: parentQuery.data.variety ?? "",
-      farm: parentQuery.data.farm ?? "",
-      producer: parentQuery.data.producer ?? "",
-      purchaseStore: parentQuery.data.purchaseStore ?? "",
-      storeId: parentQuery.data.storeId ?? "",
-      roastLevel: parentQuery.data.roastLevel ?? 3,
-      processMethod: parentQuery.data.processMethod ?? "",
-    };
-    initialValues.current = populatedValues;
-    form.reset(populatedValues);
-  }, [defaultValues, form, isVersionMode, parentQuery.data]);
   const { confirmation } = useUnsavedChanges(
-    () => JSON.stringify(form.state.values) !== JSON.stringify(initialValues.current),
+    () => JSON.stringify(form.state.values) !== JSON.stringify(originalValues),
     () => form.state.isSubmitting || createMutation.isPending,
     saved,
   );
-  if (isVersionMode && parentQuery.isPending) {
-    return (
-      <PageStatus>
-        <Loading />
-      </PageStatus>
-    );
-  }
-  if (isVersionMode && parentQuery.isError) {
-    return (
-      <PageStatus>
-        <div className={styles.fallback}>
-          <p>元の豆情報を取得できませんでした。</p>
-          <Button onClick={() => void parentQuery.refetch()}>再読み込み</Button>
-        </div>
-      </PageStatus>
-    );
-  }
   return (
     <div className={styles.page}>
       <div className={styles.row}>
@@ -154,6 +101,14 @@ const AddBean = () => {
         className={styles.stack}
       >
         <BeanFields form={form} isVersionMode={isVersionMode} />
+        {refetchError && (
+          <div className={styles.error} role="alert">
+            <p>元の豆情報の再取得に失敗しました。入力内容は保持されています。</p>
+            <Button type="button" variant="ghost" onClick={onRetryRefetch}>
+              再読み込み
+            </Button>
+          </div>
+        )}
         {createMutation.isError && (
           <p className={styles.error}>
             {createMutation.error instanceof Error
@@ -179,6 +134,39 @@ const AddBean = () => {
         </Button>
       </form>
     </div>
+  );
+};
+
+const AddBean = () => {
+  const [searchParams] = useSearchParams();
+  const parentBeanId = searchParams.get("parentBeanId");
+  const isVersionMode = Boolean(parentBeanId);
+  const parentQuery = useQuery(beanQueries.detail(parentBeanId ?? ""));
+  if (isVersionMode && parentQuery.isPending) {
+    return (
+      <PageStatus>
+        <Loading />
+      </PageStatus>
+    );
+  }
+  if (isVersionMode && !parentQuery.data) {
+    return (
+      <PageStatus>
+        <div className={styles.fallback}>
+          <p>元の豆情報を取得できませんでした。</p>
+          <Button onClick={() => void parentQuery.refetch()}>再読み込み</Button>
+        </div>
+      </PageStatus>
+    );
+  }
+  return (
+    <AddBeanForm
+      key={parentBeanId ?? "new"}
+      parentBeanId={parentBeanId}
+      parentBean={isVersionMode ? parentQuery.data : undefined}
+      refetchError={isVersionMode && parentQuery.isError}
+      onRetryRefetch={() => void parentQuery.refetch()}
+    />
   );
 };
 export default AddBean;
