@@ -79,7 +79,7 @@ jobs:
               run_ui=true
               break
             fi
-            if [[ "$file" =~ ^(packages/(ui|analytics|coffee-reference)/|scripts/ui/) ]]; then
+            if [[ "$file" =~ ^(packages/(ui|analytics|coffee-reference|config)/|scripts/ui/) ]]; then
               run_ui=true
               break
             fi

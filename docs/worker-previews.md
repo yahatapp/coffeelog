@@ -27,7 +27,7 @@ Brewlog と Cafelog が使う検証専用の PostgreSQL を用意します。接
 
 `LINE_MINI_APP_CHANNEL_ID` と `ALLOWED_LINE_USER_IDS` は Previews Base に **設定しないでください**。誤設定による本番混入を防ぐ安全策として、Preview バイパス有効時にこれらの変数が設定されていると API は HTTP 500 で停止します。
 
-Preview 用の `PREVIEW_AUTH_BYPASS` と `PREVIEW_USER_ID` は各アプリの `cloudflare.config.ts` の `ctx.isPreview` 分岐に定義済みのため、ダッシュボードでの手動登録は不要です。
+Preview 用の `PREVIEW_AUTH_BYPASS` と `PREVIEW_USER_ID` は共通ヘルパー `packages/config/src/cloudflare.ts`（両アプリの `cloudflare.config.ts` が利用）の `ctx.isPreview` 分岐に定義済みのため、ダッシュボードでの手動登録は不要です。
 
 ### GitHub
 
@@ -56,7 +56,7 @@ PR のコメントに出る Brewlog / Cafelog の Preview URL をブラウザで
    | `PREVIEW_DATABASE_URL` | 必須 | 検証用 PostgreSQL の接続 URL |
    | `PREVIEW_USER_ID` | 任意 | 検証用ユーザー ID（既定: `preview-user`） |
 
-   `PREVIEW_USER_ID` を変更する場合は、両アプリの `cloudflare.config.ts` にある `ctx.isPreview` 分岐の `PREVIEW_USER_ID` と同じ値にしてください。
+   `PREVIEW_USER_ID` を変更する場合は、共通ヘルパー `packages/config/src/cloudflare.ts` の `ctx.isPreview` 分岐にある `PREVIEW_USER_ID` と同じ値にしてください。
 
 3. Cafelog の写真を確認する場合は、[検証用 JPEG](../packages/database/db/preview-seed/images/) を R2 の `cafelog-images-preview` バケットにアップロードします。キーは `preview-seed/hot.jpg` と `preview-seed/iced.jpg` です。投入コマンドが入れ替えるのは DB のデータです。検証中にアップロードしたファイルは R2 に残り、写真付きのサンプルを削除した場合は JPEG の再アップロードが必要です。
 

@@ -5,7 +5,7 @@ This repository contains two independently deployed unverified LINE MINI App app
 - `apps/brewlog`: home-brewing records
 - `apps/cafelog`: café visit and coffee records
 
-pnpm workspaces manage dependencies and Turborepo orchestrates checks, tests, and builds. Each app keeps its own Cloudflare Worker (`cloudflare.config.ts`), database migrations, LINE MINI App LIFF ID, and production deployment. Repository-wide tooling and policy configs (`tsconfig.base.json`, `turbo.json`, `lefthook.yml`, `.gitleaks.toml`, `.envrc`, `.agents/hooks.json`, `SECURITY.md`, and shared guard scripts under `scripts/`) live at the repository root. `packages/database` defines both record schemas and the shared store directory.
+pnpm workspaces manage dependencies and Turborepo orchestrates checks, tests, and builds. Each app keeps its own Cloudflare Worker (`cloudflare.config.ts`), Vite entry (`vite.config.ts`), database migrations, LINE MINI App LIFF ID, and production deployment, using shared configuration helpers from `packages/config` (`@yahatapp/config`). Repository-wide tooling and policy configs (`tsconfig.base.json`, `turbo.json`, `lefthook.yml`, `.gitleaks.toml`, `.envrc`, `.agents/hooks.json`, `SECURITY.md`, and shared guard scripts under `scripts/`) live at the repository root. `packages/database` defines both record schemas and the shared store directory.
 
 ## Development
 

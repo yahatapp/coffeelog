@@ -51,14 +51,14 @@ apps/brewlog/
 ├── src/                      # React Frontend application (Vite)
 │   └── api/                  # Backend Hono API (Cloudflare Workers)
 │       └── index.ts          # Main Hono entrypoint
-├── cloudflare.config.ts      # Cloudflare Worker configuration
+├── cloudflare.config.ts      # Uses @yahatapp/config/cloudflare
 ├── drizzle.config.ts         # Drizzle configuration for Brewlog
 ├── package.json              # App workspace manifest
 ├── tsconfig.json             # Extends ../../tsconfig.base.json
-└── vite.config.ts            # Vite+ / Vite / Cloudflare plugin config
+└── vite.config.ts            # Uses @yahatapp/config/vite
 ```
 
-Shared configs (`tsconfig.base.json`, `turbo.json`, `flake.nix`, `lefthook.yml`, `.gitleaks.toml`, `.agents/hooks.json`, `SECURITY.md`) live at the repository root.
+Shared configs (`tsconfig.base.json`, `turbo.json`, `flake.nix`, `lefthook.yml`, `.gitleaks.toml`, `.agents/hooks.json`, `SECURITY.md`) live at the repository root, and shared Cloudflare/Vite config helpers live in `packages/config` (`src/cloudflare.ts`, `src/vite.ts`).
 
 ---
 
@@ -85,7 +85,7 @@ Shared configs (`tsconfig.base.json`, `turbo.json`, `flake.nix`, `lefthook.yml`,
 
 - **Strict Formatting:** Run `vp check --fix` automatically after every code change. Ensure there are no type errors, lint warnings, or formatting issues before finishing your task.
 - **Oxc Rules:** Strictly follow Oxc-based rules integrated in `Vite+` (`vp`).
-- **Security Rules:** Keep the explicit security-oriented Oxlint rules in `vite.config.ts` enabled. Do not use inline disables or unsafe type escapes to bypass them.
+- **Security Rules:** Keep the explicit security-oriented Oxlint rules in `packages/config/src/vite.ts` enabled. Do not use inline disables or unsafe type escapes to bypass them.
 - **Automatic Exit Hooks:** A `Stop` lifecycle hook is configured in [`.agents/hooks.json`](../../.agents/hooks.json) to automatically run `pnpm run guard:changes` upon agent session termination (the `Stop` hook). Nevertheless, proactively run `vp check --fix` after edits and `pnpm run guard:changes` before finishing.
 
 ---
