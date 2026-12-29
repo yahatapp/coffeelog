@@ -22,9 +22,16 @@ import { analytics } from "@/lib/analytics";
 type AddBeanFormProps = {
   parentBeanId: string | null;
   parentBean?: BeanResponse;
+  refetchError: boolean;
+  onRetryRefetch: () => void;
 };
 
-const AddBeanForm = ({ parentBeanId, parentBean }: AddBeanFormProps) => {
+const AddBeanForm = ({
+  parentBeanId,
+  parentBean,
+  refetchError,
+  onRetryRefetch,
+}: AddBeanFormProps) => {
   const goBack = useAppBack("/beans");
   const navigate = useNavigate();
   const queryClient = useQueryClient();
@@ -94,6 +101,14 @@ const AddBeanForm = ({ parentBeanId, parentBean }: AddBeanFormProps) => {
         className={styles.stack}
       >
         <BeanFields form={form} isVersionMode={isVersionMode} />
+        {refetchError && (
+          <div className={styles.error} role="alert">
+            <p>元の豆情報の再取得に失敗しました。入力内容は保持されています。</p>
+            <Button type="button" variant="ghost" onClick={onRetryRefetch}>
+              再読み込み
+            </Button>
+          </div>
+        )}
         {createMutation.isError && (
           <p className={styles.error}>
             {createMutation.error instanceof Error
@@ -134,7 +149,7 @@ const AddBean = () => {
       </PageStatus>
     );
   }
-  if (isVersionMode && (parentQuery.isError || !parentQuery.data)) {
+  if (isVersionMode && !parentQuery.data) {
     return (
       <PageStatus>
         <div className={styles.fallback}>
@@ -149,6 +164,8 @@ const AddBean = () => {
       key={parentBeanId ?? "new"}
       parentBeanId={parentBeanId}
       parentBean={isVersionMode ? parentQuery.data : undefined}
+      refetchError={isVersionMode && parentQuery.isError}
+      onRetryRefetch={() => void parentQuery.refetch()}
     />
   );
 };

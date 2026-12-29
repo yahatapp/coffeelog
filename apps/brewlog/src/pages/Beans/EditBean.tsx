@@ -21,9 +21,11 @@ import { Button } from "@/components/ui/button";
 type EditBeanFormProps = {
   id: string;
   bean: BeanResponse;
+  refetchError: boolean;
+  onRetryRefetch: () => void;
 };
 
-const EditBeanForm = ({ id, bean }: EditBeanFormProps) => {
+const EditBeanForm = ({ id, bean, refetchError, onRetryRefetch }: EditBeanFormProps) => {
   const goBack = useAppBack(`/beans/${id}`);
   const navigate = useNavigate();
   const queryClient = useQueryClient();
@@ -94,6 +96,14 @@ const EditBeanForm = ({ id, bean }: EditBeanFormProps) => {
         className={styles.stack}
       >
         <BeanFields form={form} isVersionMode={false} />
+        {refetchError && (
+          <div className={styles.error} role="alert">
+            <p>最新の豆情報の再取得に失敗しました。入力内容は保持されています。</p>
+            <Button type="button" variant="ghost" onClick={onRetryRefetch}>
+              再読み込み
+            </Button>
+          </div>
+        )}
         {updateMutation.isError && (
           <p className={styles.error}>
             {updateMutation.error instanceof Error
@@ -145,7 +155,7 @@ const EditBean = () => {
       </PageStatus>
     );
   }
-  if (beanQuery.isError || !beanQuery.data) {
+  if (!beanQuery.data) {
     return (
       <PageStatus>
         <div className={styles.fallback}>
@@ -155,6 +165,14 @@ const EditBean = () => {
       </PageStatus>
     );
   }
-  return <EditBeanForm key={beanQuery.data.id} id={beanQuery.data.id} bean={beanQuery.data} />;
+  return (
+    <EditBeanForm
+      key={beanQuery.data.id}
+      id={beanQuery.data.id}
+      bean={beanQuery.data}
+      refetchError={beanQuery.isError}
+      onRetryRefetch={() => void beanQuery.refetch()}
+    />
+  );
 };
 export default EditBean;
