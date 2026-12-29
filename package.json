@@ -8,7 +8,7 @@
     "check": "pnpm check:design && turbo run check",
     "test": "pnpm test:design && pnpm test:deploy && turbo run test",
     "test:deploy": "node --test scripts/check-cloudflare-deploy.test.mjs",
-    "guard:changes": "turbo run guard:changes",
+    "guard:changes": "./scripts/guard-changes.sh",
     "guard:betterleaks-canary": "./scripts/check-betterleaks-canary.sh",
     "guard:secrets:ci": "./scripts/check-secrets-ci.sh",
     "db:migrate": "node scripts/db-migrate.mjs all",

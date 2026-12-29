@@ -15,12 +15,12 @@ import styles from "./content.module.css";
 import menuStyles from "./settings.module.css";
 import { useQuery } from "@tanstack/react-query";
 import { Link, useNavigate } from "react-router-dom";
-import { useLiff } from "../hooks/useLiff";
+import { useLineMiniApp } from "../hooks/useLineMiniApp";
 import { Card } from "../components/ui/card";
 import { dripperQueries, grinderQueries } from "@/lib/queries";
 import { analytics } from "@/lib/analytics";
 const Settings = () => {
-  const { profile, liff } = useLiff();
+  const { profile, liff } = useLineMiniApp();
   const navigate = useNavigate();
   const drippersQuery = useQuery(dripperQueries.all());
   const grindersQuery = useQuery(grinderQueries.all());
@@ -30,10 +30,10 @@ const Settings = () => {
   const analyticsConsent = useSyncExternalStore(analytics.subscribe, analytics.getConsent);
   const isAnalyticsEnabled = analyticsConsent === "enabled";
   const handleLogout = () => {
-    if (liff?.isLoggedIn()) {
+    if (liff && !liff.isInClient() && liff.isLoggedIn()) {
       liff.logout();
-      window.location.reload();
     }
+    window.location.reload();
   };
   return (
     <div className={[styles.stack, styles.separated].join(" ")}>

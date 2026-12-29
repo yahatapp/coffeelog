@@ -12,6 +12,9 @@ export async function startUIServer({ app, port, source = repo, testing = true }
   const server = await createServer({
     configFile: false,
     root,
+    define: {
+      "import.meta.env.VITE_LINE_MINI_APP_LIFF_ID": JSON.stringify("fixture-liff-id"),
+    },
     plugins: [
       {
         name: "ui-catalog-entry",
